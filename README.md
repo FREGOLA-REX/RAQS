@@ -96,14 +96,14 @@ Deep subsystem contracts — module ownership, Plan DAG & `InputBinding`, compac
 
 ---
 
-## 30-Second Quick Start
+## Quick Start (Zero LLM Keys)
 
 ### Prerequisites
 
 - **Python 3.12+** with [`uv`](https://docs.astral.sh/uv/) and **Node.js 24+** (`npm`)
 - **OS Sandbox**: macOS built-in `sandbox-exec` (plus `brew install libomp` for LightGBM), or Linux `sudo apt install bubblewrap`
 
-### Clone, Seed a Deterministic Demo & Launch Studio
+### Clone, Seed a Deterministic Demo & Launch Studio (First Run: ~2–5 min)
 
 ```sh
 git clone https://github.com/FREGOLA-REX/RAQS.git

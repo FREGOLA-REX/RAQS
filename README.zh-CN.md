@@ -96,14 +96,14 @@ RAQS 的每项核心能力均经过配对对照（Before → After）A/B 实测�
 
 ---
 
-## 30 秒快速开始
+## 快速开始（零 LLM Key 确定性示例）
 
 ### 环境要求
 
 - **Python 3.12+**（配备 [`uv`](https://docs.astral.sh/uv/)）与 **Node.js 24+**（`npm`）
 - **操作系统沙箱**：macOS 内置 `sandbox-exec`（LightGBM 另需 `brew install libomp`），Linux 安装 `sudo apt install bubblewrap`
 
-### 克隆、生成确定性示例并启动 Studio
+### 克隆、生成确定性示例并启动 Studio（首次安装依赖约 2–5 分钟）
 
 ```sh
 git clone https://github.com/FREGOLA-REX/RAQS.git
