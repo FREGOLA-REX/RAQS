@@ -24,6 +24,13 @@
 
 </div>
 
+<details>
+<summary><b>Watch full 1080p interactive walkthrough (51s HD video)</b></summary>
+
+https://github.com/user-attachments/assets/112f17e6-55b1-4d7a-aec0-b79e5fb99ff0
+
+</details>
+
 ---
 
 ## Why RAQS

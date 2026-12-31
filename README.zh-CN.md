@@ -24,6 +24,13 @@
 
 </div>
 
+<details>
+<summary><b>观看 1080p 完整真实交互演示视频（51 秒高清）</b></summary>
+
+https://github.com/user-attachments/assets/112f17e6-55b1-4d7a-aec0-b79e5fb99ff0
+
+</details>
+
 ---
 
 ## 为什么选择 RAQS
