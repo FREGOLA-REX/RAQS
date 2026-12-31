@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 511" width="760" height="511" role="img" lang="en" aria-labelledby="title desc">
+<title id="title">How a Team Executes Inside a Parent Step</title>
+<desc id="desc">The parent coordinator starts a Team Work. The Lead stages specialist members who work independently and return published originals, Settle records outcomes to the Board, and the outer Supervisor returns the final receipt to the parent coordinator.</desc>
+<defs><marker id="arrow" orient="auto-start-reverse" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5L0 7Z" fill="#3b6670"/></marker></defs>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif; fill:#193b3c; }
+.title { font-size:23px; font-weight:650; }
+.name { font-size:16.5px; font-weight:620; }
+.note { font-size:13.5px; fill:#435e60; }
+.label { font-size:13.5px; fill:#244a51; }
+.edge { fill:none; stroke:#3b6670; stroke-width:2; stroke-linejoin:round; }
+.rail { stroke:#9daeb3; stroke-dasharray:4 5; }
+.node { fill:#eff6f4; stroke:#8baaa2; }
+</style>
+<rect width="760" height="511" fill="#fff"/>
+<text x="24" y="42" text-anchor="start" class="title">How a Team Executes Inside a Parent Step</text>
+<path d="M24 60H736" stroke="#d4dfdc"/>
+<path d="M118 134V464" class="rail"/>
+<path d="M379 134V464" class="rail"/>
+<path d="M642 134V464" class="rail"/>
+<rect x="26" y="82" width="184" height="52" rx="8" class="node"/>
+<text x="118.0" y="113.0" text-anchor="middle" class="name">Parent Coordinator</text>
+<rect x="274" y="82" width="210" height="52" rx="8" class="node"/>
+<text x="379.0" y="113.0" text-anchor="middle" class="name">Lead Session / Settle</text>
+<rect x="554" y="82" width="176" height="52" rx="8" class="node"/>
+<text x="642.0" y="113.0" text-anchor="middle" class="name">Member Work</text>
+<path d="M118 182H375" class="edge" marker-end="url(#arrow)"/>
+<text x="246" y="168" text-anchor="middle" class="label">team_start · create Team Work</text>
+<path d="M379 236H638" class="edge" marker-end="url(#arrow)"/>
+<text x="510" y="222" text-anchor="middle" class="label">team_stage · dispatch by protocol</text>
+<path d="M642 288H383" class="edge" marker-end="url(#arrow)"/>
+<text x="510" y="274" text-anchor="middle" class="label">Members return originals &amp; citations</text>
+<path d="M379 304H414V339H383" class="edge" marker-end="url(#arrow)"/>
+<text x="425" y="328" text-anchor="start" class="label">Settle to Board, notify Lead</text>
+<path d="M379 364H414V396H383" class="edge" marker-end="url(#arrow)"/>
+<text x="425" y="386" text-anchor="start" class="label">Advance stages &amp; finalize</text>
+<path d="M379 442H122" class="edge" marker-end="url(#arrow)"/>
+<text x="250" y="428" text-anchor="middle" class="label">Outer Supervisor returns receipt</text>
+<text x="32" y="487" text-anchor="start" class="note">The parent coordinator reads back cited evidence, registers the step deliverable, and decides the next action.</text>
+</svg>

@@ -10,7 +10,7 @@ RAQS is engineered around a single scientific rule: **a quantitative result is o
 
 ## 1. Bitemporal Point-in-Time (PIT) Data Discipline
 
-![Research comparison discipline](figures/research-comparison.svg)
+![Research comparison discipline](figures/en/research-comparison.svg)
 
 Every fundamental record, financial restatement, index membership change, and event pulse in `raqs/` carries two independent timestamps:
 

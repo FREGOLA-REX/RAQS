@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 458" width="760" height="458" role="img" lang="en" aria-labelledby="title desc">
+<title id="title">Studio, Quant Engine, and Two Persistence Stores</title>
+<desc id="desc">The browser sends commands to Studio and reads snapshots and SSE events. Studio persists execution state via Pi Durable and calls the Python quant engine over a private Unix socket. The engine owns domain records, market data, and immutable artifacts.</desc>
+<defs><marker id="arrow" orient="auto-start-reverse" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5L0 7Z" fill="#3b6670"/></marker></defs>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif; fill:#193b3c; }
+.title { font-size:23px; font-weight:650; }
+.name { font-size:17px; font-weight:620; }
+.note { font-size:13.5px; fill:#435e60; }
+.label { font-size:13.5px; fill:#244a51; }
+.edge { fill:none; stroke:#3b6670; stroke-width:2; stroke-linejoin:round; }
+.node { fill:#eff6f4; stroke:#8baaa2; }
+.store { fill:#eff4fa; stroke:#9aaec7; }
+</style>
+<rect width="760" height="458" fill="#fff"/>
+<text x="24" y="42" text-anchor="start" class="title">Studio, Quant Engine &amp; Two Persistence Stores</text>
+<path d="M24 60H736" stroke="#d4dfdc"/>
+<rect x="32" y="83" width="328" height="58" rx="8" class="node"/>
+<text x="196.0" y="108.0" text-anchor="middle" class="name">Browser Workbench</text>
+<text x="196.0" y="130.0" text-anchor="middle" class="note">Conversations, Projects, Strategies, Artifacts</text>
+<path d="M196 145V203" class="edge" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="211" y="178" text-anchor="start" class="label">HTTP requests, snapshots &amp; SSE events</text>
+<rect x="32" y="209" width="328" height="70" rx="8" class="node"/>
+<text x="196.0" y="240.0" text-anchor="middle" class="name">Studio · TypeScript</text>
+<text x="196.0" y="262.0" text-anchor="middle" class="note">Agents, Plan, Work, Team &amp; User Controls</text>
+<path d="M363 244H490" class="edge" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="426" y="229" text-anchor="middle" class="label">Pi Durable</text>
+<rect x="496" y="209" width="239" height="70" rx="8" class="store"/>
+<text x="615.5" y="240.0" text-anchor="middle" class="name">agent.sqlite</text>
+<text x="615.5" y="262.0" text-anchor="middle" class="note">Chats, docs, tasks &amp; receipts</text>
+<path d="M196 283V341" class="edge" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="211" y="316" text-anchor="start" class="label">Private Unix socket (JSON-RPC)</text>
+<rect x="32" y="347" width="328" height="70" rx="8" class="node"/>
+<text x="196.0" y="378.0" text-anchor="middle" class="name">Quant Engine · Python</text>
+<text x="196.0" y="400.0" text-anchor="middle" class="note">Studies, Backtests, Strategies, PIT &amp; Proofs</text>
+<path d="M363 382H490" class="edge" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="426" y="367" text-anchor="middle" class="label">Domain I/O</text>
+<rect x="496" y="347" width="239" height="70" rx="8" class="store"/>
+<text x="615.5" y="378.0" text-anchor="middle" class="name">research.sqlite &amp; files</text>
+<text x="615.5" y="400.0" text-anchor="middle" class="note">Domain ledgers, PIT data &amp; artifacts</text>
+</svg>

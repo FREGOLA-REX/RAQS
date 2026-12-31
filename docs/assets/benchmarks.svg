@@ -193,12 +193,12 @@
 
   <!-- Efficiency 5: Dual-Layer RSI -->
   <g transform="translate(628, 508)">
-    <text x="0" y="12" class="sans row-lbl">Whole-Package vs. Single-Edit RSI Gain</text>
+    <text x="0" y="12" class="sans row-lbl">Whole-Package vs. Single-Edit RSI (80-Task Design Bench)</text>
     <text x="516" y="12" text-anchor="end" class="mono row-val" fill="#34D399">9.8× (+0.010 → +0.098)</text>
     <rect x="0" y="22" width="516" height="12" rx="6" fill="#23233A"/>
     <rect x="0" y="22" width="52" height="12" rx="6" fill="#525775"/>
     <rect x="58" y="22" width="458" height="12" rx="6" fill="url(#bar-good)"/>
-    <text x="0" y="47" class="sans row-sub">300-sample sign_flip (0 mismatch) · 484-fill group replay · 4-bucket + OBF + 4-arm</text>
+    <text x="0" y="47" class="sans row-sub">RAQS live proof: 300-sample sign_flip (0 err) · 484-fill group replay · 4-arm ablation</text>
   </g>
 
   <!-- Footer -->

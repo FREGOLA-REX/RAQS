@@ -179,12 +179,12 @@
   </g>
 
   <g transform="translate(628, 508)">
-    <text x="0" y="12" class="sans row-lbl">整包演进 vs 单点修改 RSI 实测增益</text>
+    <text x="0" y="12" class="sans row-lbl">整包演进 vs 单点修改（80 题封存架构基准）</text>
     <text x="516" y="12" text-anchor="end" class="mono row-val" fill="#34D399">9.8× (+0.010 → +0.098)</text>
     <rect x="0" y="22" width="516" height="12" rx="6" fill="#23233A"/>
     <rect x="0" y="22" width="52" height="12" rx="6" fill="#525775"/>
     <rect x="58" y="22" width="458" height="12" rx="6" fill="url(#bar-good)"/>
-    <text x="0" y="47" class="sans row-sub">300 样本 sign_flip (0 误差) · 484 成交群体回放 · 四桶 + OBF + 四臂消融</text>
+    <text x="0" y="47" class="sans row-sub">RAQS 实机验证：300 样本 sign_flip (0 误差) · 484 成交群体回放 · 四臂消融</text>
   </g>
 
   <!-- Footer -->

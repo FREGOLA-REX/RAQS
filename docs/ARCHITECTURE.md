@@ -8,7 +8,7 @@
 
 ## 1. Two-Plane Architecture
 
-![RAQS system boundaries](figures/system-boundaries.svg)
+![RAQS system boundaries](figures/en/system-boundaries.svg)
 
 ```mermaid
 flowchart TB
@@ -61,7 +61,7 @@ flowchart TB
 
 ## 3. Request Lifecycle: From Question to Immutable Deliverable
 
-![Team handoff and delivery flow](figures/team-handoff.svg)
+![Team handoff and delivery flow](figures/en/team-handoff.svg)
 
 1. **Frame & Plan**: A user states a hypothesis or uploads a broker report. Simple questions answer directly; multi-step studies enter **Plan Mode** with explicit item-level `InputBinding` dependencies and an independent planner review.
 2. **Host-Driven DAG Execution**: Studio dispatches independent plan items as durable work units to role-specialized agents (e.g., Factor Researcher, Strategy & Backtest Engineer, Risk & Cost Reviewer) with pinned skill versions.
@@ -83,7 +83,7 @@ Long quantitative studies easily accumulate hundreds of thousands of tokens of t
 
 ## 5. Dual-Layer Self-Improvement Architecture
 
-![Dual-layer RSI evidence loop](figures/rsi-evidence.svg)
+![Dual-layer RSI evidence loop](figures/en/rsi-evidence.svg)
 
 RAQS strictly separates two learning loops that never overwrite each other:
 

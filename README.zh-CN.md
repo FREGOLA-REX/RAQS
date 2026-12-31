@@ -10,6 +10,7 @@
 
 [**English**](README.md) · [**简体中文**](README.zh-CN.md) · [**快速开始**](docs/zh-CN/GETTING-STARTED.md) · [**系统架构**](docs/zh-CN/ARCHITECTURE.md) · [**基准与验证**](docs/zh-CN/BENCHMARKS.md) · [**更新日志**](CHANGELOG.md)
 
+[![CI](https://github.com/FREGOLA-REX/RAQS/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/FREGOLA-REX/RAQS/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-2563EB?style=flat-square)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-339933?style=flat-square&logo=node.js&logoColor=white)](studio/package.json)
@@ -76,7 +77,7 @@ RAQS 的每项核心能力均经过配对对照（Before → After）A/B 实测�
 | **双引擎量化数值一致性**（`Qlib ↔ Backtrader Cerebro` · `607` 股动态 A 股 PIT 面板） | 单向量化引擎假设 | 终值净值偏差 **`2.3e-8`** | 覆盖公司行为复权、退市清算、A 股印花税、`sqrt_adv` 冲击与参与率上限 |
 | **量表分析型 SQL**（`L0 DuckDB` 配对 A/B · `4,680` 根 K 线 + `307` 笔成交 · `0` 工具名提示） | 精确完成 `0/4` · `501.3s` · `3.15M` tokens | **`4/4 (100%)`** · **`163.4s`** · **`398K`** tokens | 精确率 **`+100%`** · 耗时 **`-67.4%`** · Token **`-87.4%`** · `0` 留出期泄露 |
 | **长财报检索与章节树导航**（`Hybrid+` 本地 MLX + `PageIndex L1` · `4` 份真实 SEC 10-Q 财报 + `180` 条查询） | `R@5` `0.858 / 0.605` · 多章节 `5/8` · 负例 `0/2` | **`R@5` `0.975 / 0.944`** · **`13/13 (100%) Rank #1`** · **`8/8`** 多章节 · **`2/2`** 负例 | **`MRR` `0.681/0.485 → 0.936/0.879`** · Token **`-21.9%` 至 `-50.5%`** · 耗时最高 **`-51.4%`** |
-| **双层 RSI 自我演进实证**（`300` 样本 `sign_flip` + `484` 笔真实成交群体回放 + 2×2 四臂消融） | 单点修改 `+0.010` | 整包演进 **`+0.098`** · `sign_flip` 核验 **`0`** 误差 | **`9.8×`** 增益 · 真实诊断并回放验证缺失专家技能挂载（四桶保护 + OBF α 消耗控制） |
+| **双层 RSI 自我演进**（80 题封存 RSI 架构对比基准 + RAQS 实机 `300` 样本 `sign_flip` 与 `484` 笔成交群体回放） | 单点修改 `+0.010`（80 题架构基准） | 整包演进 **`+0.098`**（`9.8×`，80 题架构基准）· RAQS 实机 `sign_flip` **`0/300`** 误差与 **`484` 笔成交**群体回放 | 在四桶保护 + OBF α 消耗 + 2×2 四臂消融下，实机端到端诊断并回放验证缺失专家技能挂载 |
 | **自适应作用域记忆与技能路由**（`20` 条零重叠留出查询 + `20` 次真实路由运行） | 全文召回 `11/16 (68.8%)` · 多记忆 `0/5` · 噪声 `1.00` · Top-1 `92.3%` | **`16/16 (100%)`** · **`5/5`** 多记忆 · **`0.00`** 噪声 · Top-1 **`100%`**（首轮 `All@4` **`8/8`**） | 全文召回 **`+31.2 pp`** · 无关噪声清零 · **`0`** 误读与 **`0`** 版本泄露 |
 | **上下文微压缩与操作系统沙箱压测**（长程多轮会话与恶意自定义因子压测） | 原始未压缩载荷 / 裸子进程 | 最高 **`97.7%`** 微压缩缩减 · **`120 万` NaN** 越权套件通过 | 无损片段召回；**macOS Seatbelt** 真机内核 fail-closed 实证（**Linux `bwrap`** 已实现并契约验证）；封存 OOS `holdout_uses = 0` |
 
