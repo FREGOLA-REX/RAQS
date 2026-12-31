@@ -169,6 +169,20 @@ For full setup instructions (optional SearXNG + Jina Reader web snapshots, custo
 
 ---
 
+## Roadmap
+
+We welcome design feedback, RFCs, and pull requests across the next milestones:
+
+- [x] **v0.5.0** — Bitemporal PIT engine, Qlib ↔ Backtrader Cerebro parity (`2.3e-8`), 9-layer OS sandbox (Seatbelt & `bwrap`), L0–L4 filing library, compaction with `18/18` exact recall, sealed OOS & Dual-Layer RSI
+- [ ] **Pluggable Paper-Trading & Broker Connector Adapters** — Unified opt-in `ExecutionAdapter` interface for simulated live paper trading and external broker/exchange gateways (e.g., IBKR, Alpaca, Futu, QMT/CTP) *(RFC & PRs welcome)*
+- [ ] **Full-Market Streaming Panel Engine** — Out-of-core streaming execution for 5,000+ stock multi-decade panels with low resident memory
+- [ ] **Built-In Starter Strategy & Factor Templates** — Ready-to-run cross-sectional, trend, and event-driven research baselines *(Good first PRs)*
+- [ ] **Community Market & Fundamental Data Connectors** — Additional public, macro, and international data adapters *(PRs welcome)*
+
+Want to shape or build one of these? Browse [`help wanted`](https://github.com/FREGOLA-REX/RAQS/labels/help%20wanted) issues, join [Discussions](https://github.com/FREGOLA-REX/RAQS/discussions), or read [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
 ## Documentation
 
 | Guide | What You'll Learn |
@@ -192,4 +206,4 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 ## Disclaimer
 
-RAQS is a **local quantitative research and simulation workbench** intended solely for research, backtesting, and educational analysis. It does **not** perform cloud execution, brokerage order routing, or live trading, and nothing produced by RAQS constitutes investment advice, solicitation, or a guarantee of future performance. Historical and simulated metrics are subject to model, data, liquidity, and market-regime risks.
+RAQS **v0.5.0** is a **local quantitative research and simulation workbench** intended solely for research, backtesting, and educational analysis. The current release does **not** perform cloud execution, brokerage order routing, or live trading. Any future optional paper-trading or external broker connector adapters will be strictly user-configured, opt-in extensions where all order routing, compliance, risk control, and financial outcomes remain solely the user's responsibility. Nothing produced by RAQS constitutes investment advice, solicitation, or a guarantee of future performance. Historical and simulated metrics are subject to model, data, liquidity, and market-regime risks.

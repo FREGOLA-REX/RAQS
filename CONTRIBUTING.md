@@ -42,6 +42,16 @@ npm run build
 node scripts/run-tests-warm.mjs
 ```
 
+## Where Contributions Are Most Welcome
+
+We actively welcome RFCs and PRs in the following high-impact areas (check open [`help wanted`](https://github.com/FREGOLA-REX/RAQS/labels/help%20wanted) and [`good first issue`](https://github.com/FREGOLA-REX/RAQS/labels/good%20first%20issue) issues before starting large work):
+
+- **Pluggable Paper-Trading & Broker Connector Adapters**: Opt-in `ExecutionAdapter` implementations for simulated live paper trading and external broker/exchange gateways (IBKR, Alpaca, Futu, QMT/CTP, etc.) keeping the core research engine strictly decoupled and fail-closed.
+- **Public & Fundamental Data Connectors**: Additional PIT-safe market, macro, and international data providers with bitemporal `effective_at` / `available_at` stamps.
+- **Starter Research Templates & Evaluators**: Reproducible example strategy templates, factor diagnostics, and portfolio risk allocators.
+- **Full-Market Streaming Performance**: Out-of-core memory optimizations for 5,000+ stock multi-decade backtests.
+- **Documentation & UI Localization**: Guides, runnable examples, and additional UI locales.
+
 ## Pull Request Guidelines
 
 - Keep PRs focused on one clear problem or capability.
