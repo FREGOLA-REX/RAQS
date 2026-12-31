@@ -1,0 +1,54 @@
+/* The getting-started guide (platform design §236): Home's list and the spotlight card. Tokens only, so every theme,
+   material and shape applies. */
+
+/* Home: the five steps, under the composer, as wide as the rest of Home's sections. */
+.start-guide { max-width: 800px; margin: 28px auto 0; padding: 16px 16px 8px; border: 1px solid var(--line-subtle); border-radius: var(--radius-l); corner-shape: var(--cut); background: var(--surface); box-shadow: var(--shadow); }
+.start-guide-head { display: flex; align-items: center; gap: 10px; padding: 0 4px 10px; }
+.start-guide-head h2 { margin: 0; font-family: var(--font-display); font-size: 0.9375rem; line-height: 1.375rem; font-weight: 600; letter-spacing: calc(-0.01em * var(--tighten)); }
+.start-guide-count { color: var(--text-3); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.start-guide-head .icon-button { margin-left: auto; }
+.start-guide-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.start-guide-step { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-top: 1px solid var(--line-subtle); }
+.start-guide-check { flex: none; display: grid; place-items: center; min-width: 1.5rem; min-height: 1.5rem; padding: 0 0.25rem; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text-2); font-size: 0.75rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.start-guide-step.next .start-guide-check { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.start-guide-check.done { border-color: transparent; color: var(--on-accent); background: var(--accent-fill); }
+.start-guide-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.start-guide-name { margin: 0; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: var(--text); }
+.start-guide-hint { margin: 0; font-size: 0.8125rem; line-height: 1.125rem; color: var(--text-2); }
+.start-guide-step.done .start-guide-name { color: var(--text-2); }
+.start-guide-step .button { flex: none; }
+.start-guide-done { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+.start-guide-settings { gap: 12px; flex-wrap: wrap; }
+
+/* The spotlight: the page stays live under it; only the card takes the pointer. */
+.coach { position: fixed; inset: 0; z-index: 95; pointer-events: none; --coach-dim: color-mix(in oklab, black 30%, transparent); }
+.coach-spot, .coach-dim { position: fixed; left: 0; top: 0; }
+.coach-dim { inset: 0; background: var(--coach-dim); }
+.coach-spot { border-radius: var(--radius); corner-shape: var(--cut); box-shadow: 0 0 0 2px var(--accent), 0 0 0 100vmax var(--coach-dim); transition: transform var(--dur-coach) var(--ease), width var(--dur-coach) var(--ease), height var(--dur-coach) var(--ease), opacity var(--dur) var(--ease); }
+/* One soft ring leaves the control when the spotlight lands on it. */
+.coach-spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; corner-shape: inherit; box-shadow: 0 0 0 0 var(--accent); opacity: 0; animation: coach-ring 1100ms var(--ease) 260ms 2; }
+@keyframes coach-ring { from { opacity: 0.55; box-shadow: 0 0 0 0 var(--accent); } to { opacity: 0; box-shadow: 0 0 0 12px var(--accent); } }
+
+.coach-card { position: fixed; left: 0; top: 0; width: min(320px, calc(100vw - 32px)); padding: 14px 16px 12px; pointer-events: auto; background: var(--surface); border: 1px solid var(--line-subtle); border-radius: var(--radius); corner-shape: var(--cut); box-shadow: var(--shadow-float); outline: 0; transition: transform var(--dur-coach) var(--ease), opacity var(--dur) var(--ease); }
+@starting-style { .coach-card { opacity: 0; } }
+.coach[data-state="finding"] .coach-card { opacity: 0; pointer-events: none; }
+.coach-card:focus-visible { box-shadow: var(--shadow-float), 0 0 0 3px var(--accent-soft); }
+.coach-top { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.coach-step { color: var(--text-3); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.coach-parts { display: inline-flex; gap: 4px; }
+.coach-parts > span { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); transition: background var(--dur) var(--ease), width var(--dur) var(--ease); }
+.coach-parts > span.on { width: 14px; border-radius: 3px; background: var(--accent); }
+.coach-close { margin-left: auto; margin-right: -6px; }
+.coach-title { margin: 6px 0 4px; font-family: var(--font-display); font-size: 0.9375rem; line-height: 1.375rem; font-weight: 600; letter-spacing: calc(-0.01em * var(--tighten)); color: var(--text); }
+.coach-body { margin: 0; font-size: 0.8125rem; line-height: 1.1875rem; color: var(--text-2); text-wrap: pretty; }
+.coach-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .coach-spot, .coach-card, .coach-parts > span { transition: none; }
+  .coach-spot::after { animation: none; }
+}
+
+@media (max-width: 720px) {
+  .start-guide { margin-top: 22px; padding: 12px 12px 4px; }
+  .start-guide-step { gap: 10px; }
+}

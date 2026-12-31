@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" width="760" height="490" role="img" lang="zh-CN" aria-labelledby="title desc">
+<title id="title">一次失败怎样进入两层 RSI</title>
+<desc id="desc">从用户反馈或周期检查取回本次工作的事实，区分成员工作方法与整项组织交接。候选经过回放和保护，按资产权限采用，后续工作绑定采用版本并留下实际使用证据。</desc>
+<defs><marker id="arrow" orient="auto-start-reverse" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5L0 7Z" fill="#3b6670"/></marker></defs>
+<style>
+text { font-family: 'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif; fill:#193b3c; }
+.title { font-size:26px; font-weight:650; }
+.name { font-size:19px; font-weight:620; }
+.note { font-size:16px; fill:#435e60; }
+.label { font-size:16px; fill:#244a51; }
+.edge { fill:none; stroke:#3b6670; stroke-width:2; stroke-linejoin:round; }
+.rail { stroke:#9daeb3; stroke-dasharray:4 5; }
+.node { fill:#eff6f4; stroke:#8baaa2; }
+.store { fill:#eff4fa; stroke:#9aaec7; }
+.choice { fill:#faf3e9; stroke:#bda57d; }
+</style>
+<rect width="760" height="490" fill="#fff"/>
+<text x="24" y="43" text-anchor="start" class="title">一次失败怎样进入两层 RSI</text>
+<path d="M24 60H736" stroke="#d4dfdc"/>
+<rect x="132" y="82" width="496" height="66" rx="8" class="node"/>
+<text x="380.0" y="111.0" text-anchor="middle" class="name">从整项交付倒查</text>
+<text x="380.0" y="134.0" text-anchor="middle" class="note">反馈或定期检查 → 原请求、执行、交回与综合</text>
+<path d="M380 149V170H195V188" class="edge" marker-end="url(#arrow)"/>
+<path d="M380 170H565V188" class="edge" marker-end="url(#arrow)"/>
+<rect x="29" y="194" width="332" height="68" rx="8" class="node"/>
+<text x="195.0" y="224.0" text-anchor="middle" class="name">成员方法或知识缺口</text>
+<text x="195.0" y="247.0" text-anchor="middle" class="note">个人 Playbook、知识、Skill</text>
+<rect x="399" y="194" width="332" height="68" rx="8" class="choice"/>
+<text x="565.0" y="224.0" text-anchor="middle" class="name">分工或交接缺口</text>
+<text x="565.0" y="247.0" text-anchor="middle" class="note">Planner 方法、共享读域、组织约定</text>
+<path d="M195 263V285H380V300" class="edge" marker-end="url(#arrow)"/>
+<path d="M565 263V285H380" class="edge"/>
+<rect x="132" y="306" width="496" height="63" rx="8" class="node"/>
+<text x="380.0" y="333.5" text-anchor="middle" class="name">按候选类型核验</text>
+<text x="380.0" y="356.5" text-anchor="middle" class="note">来源与留出回放、回归保护或相应的专门检查</text>
+<path d="M380 370V406" class="edge" marker-end="url(#arrow)"/>
+<rect x="132" y="412" width="496" height="63" rx="8" class="store"/>
+<text x="380.0" y="439.5" text-anchor="middle" class="name">按资产权限采用，观察后续工作</text>
+<text x="380.0" y="462.5" text-anchor="middle" class="note">记录实际读取与结果，支持按版本收回</text>
+</svg>

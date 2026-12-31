@@ -1,0 +1,27 @@
+/* Current work uses its existing actor and process control; settled history stays quiet. */
+/* One line, as chat products head a conversation: who answers (its portrait), where it belongs, its title. */
+.chat-title.with-speaker { display: flex; flex: 1; min-width: 0; align-items: center; gap: 8px; }
+.chat-title.with-speaker .title-button { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-speaker { display: inline-flex; flex: none; align-items: center; }
+.process-head.with-actor { display: flex; max-width: 100%; min-height: 64px; gap: 10px; align-items: center; text-align: left; }
+.process-avatar { display: block; width: 40px; height: 60px; flex: none; }
+.process-avatar .work-figure { display: block; width: 100%; height: 100%; }
+.process-caption { min-width: 0; }
+.process-head.with-actor .process-caption { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.process-actor-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; font-weight: 600; color: var(--text-2); }
+.process-head.with-actor .action-line { display: none; }
+.process-avatar[data-motion="false"] .work-figure *,
+.process-avatar .work-figure:not([data-figure-art="ready"]) *,
+body:has(dialog[open]) .process-avatar .work-figure * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .process-avatar .work-figure * { animation: none !important; transition: none !important; } }
+/* How long a settled turn worked, after "What it did" (§157). */
+.process-took { margin-left: 6px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.process-took::before { content: "·"; margin-right: 6px; }
+/* While the reply's words are the newest thing, the live head keeps to one line with the actor's portrait, the height
+   of the settled "What it did" head that replaces it; a turn with no steps keeps it under the words. Either way the
+   answer does not move when the turn ends (§185). */
+.process-head.with-actor.writing { min-height: 0; gap: 7px; }
+/* The portrait reaches into the pill's padding, so the writing head is exactly as tall as a settled head. */
+.process-head.with-actor.writing .process-avatar.portrait { width: 22px; height: 22px; margin: -2px 0; overflow: hidden; border-radius: 50%; }
+.process-head.with-actor.writing .process-caption { flex-direction: row; align-items: center; gap: 6px; }
+.process-head.with-actor.writing .process-actor-name::after { content: "·"; margin-left: 6px; color: var(--text-3); }

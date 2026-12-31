@@ -1,0 +1,4 @@
+/* A factor's evaluations: each interval in words, and drawn under them on the family's shared scale (platform design
+   §164, as the list's §149). */
+.factor-interval-cell > span { display: block; font-variant-numeric: tabular-nums; }
+.factor-interval-cell > svg { display: block; margin-top: 3px; }

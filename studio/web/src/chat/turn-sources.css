@@ -1,0 +1,12 @@
+/* What an answer rests on (platform design §166): a folded line under the answer, opening on each source by name. */
+.turn-sources { margin-top: 2px; font-size: 0.78125rem; }
+.turn-sources > summary { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--line-subtle); border-radius: 999px; background: var(--surface); color: var(--text-2); cursor: pointer; list-style: none; }
+.turn-sources > summary::-webkit-details-marker { display: none; }
+.turn-sources > summary > svg { color: var(--hue-source); }
+.turn-sources > summary > span { color: var(--text-3); }
+.turn-sources[open] > summary { border-color: color-mix(in srgb, var(--hue-source) 30%, var(--line)); }
+.turn-sources ul { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 2px; padding: 10px 12px; list-style: none; border: 1px solid var(--line-subtle); border-radius: 12px; background: color-mix(in srgb, var(--hue-source) 4%, var(--surface)); }
+.turn-sources li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.turn-sources li > svg { flex: none; color: var(--text-3); }
+.turn-sources li > a, .turn-sources li > span:first-of-type { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.turn-sources li > .faint { flex: none; font-size: 0.75rem; }

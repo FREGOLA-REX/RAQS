@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RAQS — Reproducible Agentic Quantitative Studio</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      html { color-scheme: light dark; }
+      body { margin: 0; background: var(--bg, Canvas); }
+      .workspace-start { box-sizing: border-box; min-height: 100dvh; display: grid; place-items: center; padding: 32px; background: var(--bg, Canvas); color: var(--text, CanvasText); color-scheme: light dark; font: 14px/1.6 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; text-align: center; animation: workspace-reveal 160ms ease 120ms both; }
+      .workspace-start > div { max-width: 420px; }
+      .workspace-start .start-mark { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: var(--accent-fill, #2757df); color: #fff; font-size: 19px; font-weight: 600; }
+      .workspace-start .start-brand { margin: 16px 0 8px; font-size: 12px; color: var(--text-2, inherit); }
+      .workspace-start h1 { margin: 0; font-size: 24px; line-height: 1.4; font-weight: 600; letter-spacing: -.4px; }
+      .workspace-start p { margin: 12px 0 20px; color: var(--text-2, inherit); }
+      .workspace-start a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; box-sizing: border-box; padding: 8px 18px; border: 1px solid var(--line-strong, #8a96aa); border-radius: 8px; color: inherit; background: var(--surface, Canvas); font-weight: 500; text-decoration: none; }
+      .workspace-start a:focus-visible { outline: 2px solid var(--accent, #2757df); outline-offset: 3px; }
+      .workspace-start [hidden] { display: none; }
+      .workspace-start[data-state="error"] { animation: none; }
+      @keyframes workspace-reveal { from { opacity: 0; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .workspace-start { animation: none; } }
+    </style>
+    <script>
+      (() => {
+        let startupFailed = false, observer;
+        const dispose = () => {
+          window.removeEventListener("error", failed, true);
+          document.removeEventListener("DOMContentLoaded", ready);
+          observer?.disconnect();
+        };
+        const showFailure = () => {
+          const opening = document.getElementById("workspace-start");
+          if (!opening || opening.dataset.state === "error") return;
+          opening.dataset.state = "error";
+          document.getElementById("workspace-start-title").textContent = "Could not open your workspace.";
+          const message = document.getElementById("workspace-start-message");
+          message.setAttribute("role", "alert");
+          message.textContent = "Reload the page to try again.";
+          const reload = document.getElementById("workspace-start-reload");
+          reload.hidden = false;
+          reload.focus();
+        };
+        const failed = event => {
+          if (!(event.target instanceof HTMLScriptElement) && !(event.target === window && event instanceof ErrorEvent)) return;
+          startupFailed = true;
+          showFailure();
+        };
+        const ready = () => {
+          const root = document.getElementById("root"), opening = document.getElementById("workspace-start");
+          if (!root || !opening) { dispose(); return; }
+          observer = new MutationObserver(() => { if (!opening.isConnected) dispose(); });
+          observer.observe(root, { childList: true });
+          if (startupFailed) showFailure();
+        };
+        window.addEventListener("error", failed, true);
+        document.addEventListener("DOMContentLoaded", ready, { once: true });
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <main id="workspace-start" class="workspace-start" aria-label="RAQS" data-state="opening">
+        <div>
+          <span class="start-mark" aria-hidden="true">R</span>
+          <p class="start-brand">RAQS</p>
+          <h1 id="workspace-start-title">Opening your workspace…</h1>
+          <p id="workspace-start-message" role="status">Please wait while this page opens.</p>
+          <a id="workspace-start-reload" href="" hidden>Reload workspace</a>
+          <noscript><p>Enable JavaScript to open RAQS, then reload this page.</p></noscript>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

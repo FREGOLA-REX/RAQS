@@ -1,0 +1,16 @@
+/* A conversation before its first message (§152): the assistant's character, a display question and three starts. */
+.conversation-start { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 64px 12px 24px; }
+.conversation-start-figure { display: block; width: 76px; height: 112px; margin-bottom: 4px; }
+.conversation-start-figure .work-figure { display: block; width: 100%; height: 100%; }
+.conversation-start h2 { margin: 0; font-family: var(--font-display); font-size: 1.875rem; line-height: 2.375rem; font-weight: 600; letter-spacing: calc(-0.015em * var(--tighten)); }
+.conversation-start > p { margin: 0; max-width: 520px; color: var(--text-2); font-size: 0.90625rem; line-height: 1.375rem; }
+.conversation-start-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 720px; margin-top: 18px; }
+.conversation-start-choice { --start-hue: var(--hue-strategy); display: flex; align-items: flex-start; gap: 10px; min-width: 0; padding: 12px 14px; border: 1px solid var(--line-subtle); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); color: var(--text); text-align: left; cursor: pointer; font: inherit; transition: transform var(--dur-hover) var(--ease), box-shadow var(--dur-hover) var(--ease), border-color var(--dur-hover) var(--ease); }
+.conversation-start-choice.factor { --start-hue: var(--hue-factor); }
+.conversation-start-choice.reading { --start-hue: var(--hue-source); }
+@media (hover: hover) { .conversation-start-choice:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--start-hue) 30%, var(--line)); box-shadow: var(--shadow), 0 12px 28px -18px var(--start-hue); } }
+.conversation-start-icon { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 9px; color: var(--start-hue); background: linear-gradient(145deg, color-mix(in srgb, var(--start-hue) 18%, var(--surface)), color-mix(in srgb, var(--start-hue) 5%, var(--surface))); }
+.conversation-start-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.conversation-start-name { font-size: 0.84375rem; font-weight: 600; }
+.conversation-start-detail { font-size: 0.75rem; line-height: 1.0625rem; color: var(--text-2); }
+@container chat-stage (max-width: 620px) { .conversation-start-choices { grid-template-columns: minmax(0, 1fr); } }

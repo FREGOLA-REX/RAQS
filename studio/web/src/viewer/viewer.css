@@ -1,0 +1,659 @@
+/* Unified Rich Document & File Viewer styles (Portage-inspired, natively tokened for RAQS Light & Dark modes). */
+
+/* ── Kind badges ─────────────────────────────────────────────────────────────── */
+.viewer-kind-badge {
+  --kind-bg: var(--surface-2);
+  --kind-fg: var(--text-2);
+  display: inline-grid;
+  place-items: center;
+  align-self: center;
+  min-width: 2.125rem;
+  min-height: 1.5rem;
+  height: auto;
+  padding: 0.125rem 7px;
+  border-radius: 7px;
+  background: var(--kind-bg);
+  color: var(--kind-fg);
+  font: 700 0.625rem/1 var(--mono);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+.viewer-kind-markdown { --kind-bg: color-mix(in srgb, var(--accent) 12%, var(--surface)); --kind-fg: var(--accent); }
+.viewer-kind-csv,
+.viewer-kind-tsv { --kind-bg: color-mix(in srgb, #076847 12%, var(--surface)); --kind-fg: #076847; }
+.viewer-kind-json { --kind-bg: color-mix(in srgb, #854800 12%, var(--surface)); --kind-fg: #854800; }
+.viewer-kind-code { --kind-bg: color-mix(in srgb, #6d28d9 12%, var(--surface)); --kind-fg: #6d28d9; }
+.viewer-kind-mermaid { --kind-bg: color-mix(in srgb, #0f766e 12%, var(--surface)); --kind-fg: #0f766e; }
+.viewer-kind-report { --kind-bg: color-mix(in srgb, #076847 12%, var(--surface)); --kind-fg: #076847; }
+.viewer-kind-text { --kind-bg: var(--surface-2); --kind-fg: var(--text-2); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .viewer-kind-csv,
+  :root:not([data-theme="light"]) .viewer-kind-tsv,
+  :root:not([data-theme="light"]) .viewer-kind-report { --kind-fg: #4ade80; }
+  :root:not([data-theme="light"]) .viewer-kind-json { --kind-fg: #fbbf24; }
+  :root:not([data-theme="light"]) .viewer-kind-code { --kind-fg: #c4b5fd; }
+  :root:not([data-theme="light"]) .viewer-kind-mermaid { --kind-fg: #5eead4; }
+}
+:root[data-theme="dark"] .viewer-kind-csv,
+:root[data-theme="dark"] .viewer-kind-tsv,
+:root[data-theme="dark"] .viewer-kind-report { --kind-fg: #4ade80; }
+:root[data-theme="dark"] .viewer-kind-json { --kind-fg: #fbbf24; }
+:root[data-theme="dark"] .viewer-kind-code { --kind-fg: #c4b5fd; }
+:root[data-theme="dark"] .viewer-kind-mermaid { --kind-fg: #5eead4; }
+
+/* ── Viewer toolbar & pill mode tabs ─────────────────────────────────────────── */
+.viewer-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.viewer-bar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.viewer-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-subtle);
+}
+.viewer-seg button {
+  border: 0;
+  background: transparent;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background var(--dur-hover) var(--ease), color var(--dur-hover) var(--ease), box-shadow var(--dur-hover) var(--ease);
+}
+@media (hover: hover) { .viewer-seg button:hover { color: var(--text); } }
+.viewer-seg button[aria-selected="true"],
+.viewer-seg button.selected {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+.viewer-chip-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 0.71875rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color var(--dur-hover) var(--ease), color var(--dur-hover) var(--ease), background var(--dur-hover) var(--ease);
+}
+@media (hover: hover) { .viewer-chip-btn:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+  background: var(--fill-hover);
+} }
+.viewer-note {
+  margin: 0;
+  padding: 32px 20px;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--text-3);
+}
+
+/* ── Markdown code blocks, KaTeX, Mermaid diagrams & TOC ─────────────────────── */
+.md-code-block {
+  margin: 14px 0 18px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.md-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px 6px 14px;
+  border-bottom: 1px solid var(--line-subtle);
+  background: color-mix(in srgb, var(--surface-2) 70%, var(--surface));
+  font: 0.6875rem/1.4 var(--mono);
+  color: var(--text-3);
+}
+.md-code-lang {
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+}
+.md-code-copy {
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  font: 500 0.71875rem/1.4 var(--font);
+  padding: 2px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background var(--dur-hover) var(--ease), color var(--dur-hover) var(--ease);
+}
+@media (hover: hover) { .md-code-copy:hover {
+  background: var(--fill-hover);
+  color: var(--text);
+} }
+.md-code-copy.done {
+  color: var(--good);
+}
+.md-code-block pre {
+  margin: 0 !important;
+  padding: 12px 16px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  font: 0.78125rem/1.68 var(--mono);
+  overflow-x: auto;
+}
+.md-code-block pre.shiki {
+  background: transparent !important;
+}
+
+/* Full-file syntax highlighted code view with line numbers */
+.viewer-code-view {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-2);
+  overflow: auto;
+  max-height: min(68vh, 720px);
+}
+.viewer-code-view pre.shiki,
+.viewer-code-view pre.viewer-code-plain {
+  margin: 0;
+  padding: 14px 0 18px;
+  background: transparent !important;
+  font: 0.78125rem/1.7 var(--mono);
+  tab-size: 2;
+}
+.viewer-code-view code {
+  counter-reset: line;
+  display: block;
+  min-width: max-content;
+}
+.viewer-code-view .line {
+  padding-right: 22px;
+}
+.viewer-code-view .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 3.1em;
+  margin-right: 1.3em;
+  text-align: right;
+  color: var(--text-3);
+  opacity: 0.65;
+  user-select: none;
+}
+
+/* KaTeX display & inline */
+.md-math-block {
+  margin: 14px 0 18px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+  overflow-x: auto;
+  text-align: center;
+}
+.md-math-block .katex-display {
+  margin: 0;
+}
+.md-math-inline .katex {
+  font-size: 1.02em;
+}
+
+/* Mermaid diagram container */
+.md-diagram {
+  margin: 16px 0 20px;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-2) 55%, var(--surface));
+  text-align: center;
+  overflow-x: auto;
+}
+.md-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+.md-diagram-source {
+  margin: 0;
+  text-align: left;
+  font: 0.75rem/1.6 var(--mono);
+  color: var(--text-2);
+  white-space: pre-wrap;
+}
+.md-diagram-error {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 0.78125rem;
+  color: var(--warn);
+  background: var(--warn-soft);
+}
+
+/* Markdown document layout with sticky On-This-Page outline */
+.viewer-md-layout {
+  min-width: 0;
+}
+.viewer-md-layout.with-outline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 204px;
+  gap: 24px;
+  align-items: start;
+}
+.md-outline {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.md-outline-title {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+  margin-bottom: 6px;
+}
+.md-outline a {
+  color: var(--text-2);
+  text-decoration: none;
+  padding: 4px 10px;
+  border-left: 2px solid var(--line);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color var(--dur-hover) var(--ease), border-color var(--dur-hover) var(--ease), background var(--dur-hover) var(--ease);
+}
+@media (hover: hover) { .md-outline a:hover {
+  color: var(--text);
+  border-left-color: var(--accent);
+} }
+.md-outline a.active {
+  color: var(--accent);
+  font-weight: 550;
+  border-left-color: var(--accent);
+}
+.md-outline a.level-3 {
+  padding-left: 20px;
+  font-size: 0.71875rem;
+}
+@media (max-width: 980px) {
+  .viewer-md-layout.with-outline {
+    display: block;
+  }
+  .viewer-md-layout .md-outline {
+    display: none;
+  }
+}
+
+/* Enhanced prose typography inside documents */
+.prose :is(h1, h2, h3) {
+  scroll-margin-top: 24px;
+}
+.artifact-paper .prose h2,
+.viewer-md-doc .prose h2 {
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line-subtle);
+  margin-top: 28px;
+  margin-bottom: 12px;
+}
+.artifact-paper .prose blockquote,
+.viewer-md-doc .prose blockquote {
+  margin: 14px 0 16px;
+  padding: 10px 16px;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface));
+  border-radius: 0 10px 10px 0;
+  color: var(--text-2);
+}
+.artifact-paper .prose blockquote > :last-child,
+.viewer-md-doc .prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* ── Interactive Data Table (Portage-inspired with RAQS Light & Dark tokens) ── */
+.viewer-data-view {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.viewer-data-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line-subtle);
+  background: var(--surface-2);
+}
+.viewer-data-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-3);
+  width: min(260px, 100%);
+}
+.viewer-data-filter:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.viewer-data-filter input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.78125rem;
+  color: var(--text);
+  width: 100%;
+}
+.viewer-data-count {
+  font-size: 0.75rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.viewer-data-scroll {
+  overflow: auto;
+  max-height: min(62vh, 560px);
+}
+.viewer-data-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.78125rem;
+  min-width: 100%;
+}
+.viewer-data-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+  padding: 0;
+}
+.viewer-data-table th button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 8px 12px;
+  font: 600 0.75rem/1.3 var(--font);
+  color: var(--text-2);
+  cursor: pointer;
+}
+.viewer-data-table th.number button {
+  justify-content: flex-end;
+}
+@media (hover: hover) { .viewer-data-table th button:hover {
+  background: var(--fill-hover);
+  color: var(--text);
+} }
+.viewer-data-table th i {
+  font: 600 0.625rem var(--mono);
+  font-style: normal;
+  color: var(--text-3);
+}
+.viewer-data-table th.sorted button {
+  color: var(--accent);
+}
+.viewer-data-table th em {
+  font-style: normal;
+  min-width: 8px;
+}
+.viewer-data-table td {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line-subtle);
+  white-space: nowrap;
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+.viewer-data-table td.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+.viewer-data-table td.negative {
+  color: var(--bad);
+}
+.viewer-data-table td.bar {
+  background: linear-gradient(90deg, transparent var(--bar-from), color-mix(in srgb, var(--accent) 42%, transparent) var(--bar-from), color-mix(in srgb, var(--accent) 42%, transparent) var(--bar-to), transparent var(--bar-to)) left bottom 3px / 100% 3px no-repeat;
+}
+.viewer-data-table td.bar.negative {
+  background: linear-gradient(90deg, transparent var(--bar-from), color-mix(in srgb, var(--bad) 45%, transparent) var(--bar-from), color-mix(in srgb, var(--bad) 45%, transparent) var(--bar-to), transparent var(--bar-to)) left bottom 3px / 100% 3px no-repeat;
+}
+.viewer-data-table td.date {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+}
+.viewer-data-table .row-no {
+  position: sticky;
+  left: 0;
+  width: 1%;
+  text-align: right;
+  color: var(--text-3);
+  font: 0.6875rem var(--mono);
+  background: var(--surface-2);
+  padding: 7px 10px;
+  border-right: 1px solid var(--line-subtle);
+}
+.viewer-data-table th.row-no {
+  z-index: 2;
+  padding: 8px 10px;
+}
+@media (hover: hover) { .viewer-data-table tbody tr:hover td {
+  background-color: var(--fill-hover);
+} }
+
+/* ── Interactive Chart View ──────────────────────────────────────────────────── */
+.viewer-chart-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.viewer-chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.viewer-chart-axis {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-3);
+}
+.viewer-chart-axis select {
+  font: inherit;
+  font-size: 0.78125rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+.viewer-chart-series {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.viewer-chart-series button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 0.75rem;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-2);
+  cursor: pointer;
+}
+.viewer-chart-series button i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--series);
+  box-shadow: 0 0 0 1.5px var(--line-strong);
+}
+.viewer-chart-series button.selected {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--series) 55%, var(--line));
+}
+.viewer-chart-series button.selected i {
+  box-shadow: none;
+}
+.viewer-chart-canvas {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 14px 14px 6px;
+}
+.viewer-chart-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+.viewer-stat-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--series);
+}
+.viewer-stat-card b {
+  width: 100%;
+  font-size: 0.75rem;
+  color: var(--text);
+}
+.viewer-stat-card span {
+  display: grid;
+  font-size: 0.84375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+}
+.viewer-stat-card small {
+  font-size: 0.625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+.viewer-stat-card .up { color: var(--good); }
+.viewer-stat-card .down { color: var(--bad); }
+
+/* ── JSON Tree View ──────────────────────────────────────────────────────────── */
+.json-tree-wrap {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.json-tree-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line-subtle);
+  background: var(--surface);
+}
+.json-tree {
+  padding: 14px 18px 20px;
+  font: 0.78125rem/1.72 var(--mono);
+  color: var(--text-2);
+  overflow: auto;
+  max-height: min(64vh, 620px);
+}
+.j-node > summary {
+  list-style: none;
+  cursor: pointer;
+  border-radius: 6px;
+  padding-left: 16px;
+  position: relative;
+}
+.j-node > summary::-webkit-details-marker { display: none; }
+.j-node > summary::before {
+  content: "▸";
+  position: absolute;
+  left: 2px;
+  color: var(--text-3);
+  transition: transform var(--dur) var(--ease);
+}
+.j-node[open] > summary::before { transform: rotate(90deg); }
+@media (hover: hover) { .j-node > summary:hover { background: var(--fill-hover); } }
+.j-children {
+  margin-left: 6px;
+  padding-left: 14px;
+  border-left: 1px dashed var(--line-strong);
+}
+.j-row,
+.j-close { padding-left: 16px; }
+.j-node[open] > summary .j-count,
+.j-node[open] > summary .j-tail,
+.j-node:not([open]) > .j-close { display: none; }
+.j-count {
+  margin: 0 6px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 0.6875rem;
+  background: var(--surface);
+  border: 1px solid var(--line-subtle);
+  color: var(--text-3);
+}
+.j-key { color: #7c3aed; }
+.j-string { color: var(--good); }
+.j-number { color: var(--accent); }
+.j-bool { color: var(--warn); }
+.j-null { color: var(--text-3); font-style: italic; }
+.j-punct { color: var(--text-3); }
+.j-more { color: var(--text-3); font-style: italic; }
+[data-theme="dark"] .j-key { color: #c4b5fd; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .j-key { color: #c4b5fd; }
+}

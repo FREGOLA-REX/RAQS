@@ -1,0 +1,8 @@
+/* A measure's name with a definition behind it (platform design §128): a dotted underline says there is more, and the
+   definition opens beside the name on hover, focus or click (§235: placed by Base UI). */
+.term-name { display: inline; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; text-decoration: underline dotted; text-decoration-color: var(--text-3); text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: help; }
+@media (hover: hover) { .term-name:hover { text-decoration-color: var(--text-2); } }
+.term-name:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.term-positioner { z-index: 70; }
+.term-definition { width: max-content; max-width: 300px; padding: 8px 10px; border: 1px solid transparent; border-radius: var(--radius-s); corner-shape: var(--cut); background: var(--surface); box-shadow: var(--shadow-float); color: var(--text-2); font-size: 0.78125rem; font-weight: 400; line-height: 1.125rem; letter-spacing: normal; text-align: left; white-space: normal; text-transform: none; transition: opacity var(--dur) var(--ease); }
+.term-definition[data-starting-style], .term-definition[data-ending-style] { opacity: 0; }

@@ -1,0 +1,5 @@
+/* One line under the assistant panel's header naming the conversation the page came from (platform design §129). */
+.page-source-offer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 16px; border-bottom: 1px solid var(--line-subtle); background: var(--surface-2); color: var(--text-2); font-size: 0.78125rem; line-height: 1.125rem; }
+.page-source-offer > span { min-width: 0; overflow-wrap: anywhere; }
+.page-source-offer strong { color: var(--text); font-weight: 500; }
+.page-source-offer > .button { flex: none; }

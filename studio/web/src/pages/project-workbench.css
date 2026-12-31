@@ -1,0 +1,98 @@
+/* The project workbench (platform design §131): an overview of where the research stands, then the contents in the
+   user's folders. Folders are rows divided by rules, not cards; a drop target is outlined while an item is dragged. */
+.project-overview { margin: 0 0 16px; padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: var(--radius); corner-shape: var(--cut); background: var(--surface); box-shadow: var(--shadow); }
+.project-overview-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.project-overview-head h2 { margin: 0; font-family: var(--font-display); font-size: 1.1875rem; line-height: 1.5rem; font-weight: 600; letter-spacing: calc(-0.006em * var(--tighten)); }
+.project-overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 28px; }
+.project-overview-goal, .project-overview-findings { grid-column: 1 / -1; }
+.project-overview-block h3 { margin: 0 0 6px; font-size: 0.75rem; line-height: 1.125rem; font-weight: 600; color: var(--text-3); text-transform: none; }
+.project-overview-block p { margin: 0; line-height: 1.55; }
+.project-overview-block ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.project-overview-findings ul { gap: 12px; }
+.project-overview-findings li { padding-top: 10px; border-top: 1px solid var(--line-subtle); }
+.project-overview-findings li:first-child { padding-top: 0; border-top: 0; }
+.project-overview-findings li > .link-button { font-weight: 500; text-align: left; }
+.project-overview-findings li > p { margin: 3px 0 6px; color: var(--text); }
+.project-overview-conditions { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.project-overview-conditions span { padding: 1px 7px; border: 1px solid var(--line-subtle); border-radius: 980px; font-size: 0.71875rem; line-height: 1.125rem; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.project-overview-conditions span.warn { border-color: transparent; background: var(--warn-soft); color: var(--text); }
+
+.project-contents-intro { margin: 0 0 12px; }
+.contents-folder { border-top: 1px solid var(--line-subtle); border-radius: 8px; }
+/* Chrome clips an open <details>' content; a row's menu reaches past its folder. */
+.contents-folder::details-content { overflow: visible; }
+.contents-folder > summary { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 6px; border-radius: 8px; cursor: pointer; list-style: none; }
+.contents-folder > summary::-webkit-details-marker { display: none; }
+.contents-folder > summary > svg { flex: none; color: var(--text-2); }
+.contents-folder-name { min-width: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contents-folder > summary > .faint { flex: none; white-space: nowrap; }
+.contents-folder > summary:has(> .drop-label) > .faint { display: none; }
+.contents-folder > summary > .row-menu, .contents-folder > summary > .drop-label { margin-left: auto; }
+.contents-folder > summary > .drop-label + .row-menu { margin-left: 0; }
+.contents-folder-body { padding: 0 0 6px 22px; }
+.contents-folder-body > .contents-folder:first-child { border-top: 0; }
+/* The root's target floats over what is above the list and never moves the rows: the row dragged, and the folder the
+   pointer is heading for, stay where they were. */
+.contents-root-drop { position: sticky; top: 40px; z-index: 3; box-sizing: border-box; min-height: 2.5rem; margin: 0 0 -2.5rem; transform: translateY(-100%); display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px dashed var(--accent); border-radius: 8px; background: var(--surface); color: var(--accent); font-size: 0.8125rem; font-weight: 500; }
+.contents-root-drop[data-over="same"] { color: var(--text-2); border-color: var(--line); }
+.contents-root { margin-top: 6px; padding: 10px 6px 4px; border-top: 1px solid var(--line); border-radius: 8px; }
+.contents-root-head { display: flex; justify-content: space-between; gap: 12px; font-weight: 500; margin-bottom: 6px; }
+.contents-kind h4 { margin: 10px 0 4px; font-size: 0.75rem; line-height: 1.125rem; font-weight: 600; color: var(--text-3); }
+.contents-items { margin: 0; padding: 0; list-style: none; }
+.contents-item { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 6px; border-radius: 8px; }
+@media (hover: hover) { .contents-item:hover { background: var(--fill-hover); } }
+.contents-item[draggable="true"] { cursor: grab; }
+.contents-item > svg { flex: none; color: var(--text-2); }
+.contents-item-title { display: flex; flex-direction: column; min-width: 0; flex: 1; gap: 1px; color: inherit; text-decoration: none; }
+.contents-item-title .list-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contents-item-title .faint { font-size: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A row's and a folder's actions show where the pointer or focus is, on the row read now and while its menu is open,
+   as in the sidebar; a touch screen shows them always. */
+.contents-item > .row-menu, .contents-folder > summary > .row-menu { opacity: 0; }
+.contents-item:focus-within > .row-menu, .contents-item[data-current] > .row-menu, .contents-item > .row-menu:has([aria-expanded="true"]), .contents-folder > summary:focus-within > .row-menu, .contents-folder > summary > .row-menu:has([aria-expanded="true"]) { opacity: 1; }
+@media (hover: hover) { .contents-item:hover > .row-menu, .contents-folder > summary:hover > .row-menu { opacity: 1; } }
+@media (hover: none) { .contents-item > .row-menu, .contents-folder > summary > .row-menu { opacity: 1; } }
+.contents-item > .row-menu .nav-row-action, .contents-folder > summary > .row-menu .nav-row-action { display: inline-grid; }
+/* The Contents' tools: the view and icon buttons for what can be made here, each named on hover. */
+.contents-tools { gap: 4px; flex-wrap: nowrap; }
+.contents-tools > .segmented { margin-right: 4px; }
+.new-icon { position: relative; display: inline-grid; place-items: center; }
+.new-icon > svg + svg { position: absolute; right: -4px; bottom: -3px; padding: 1px; border-radius: 50%; background: var(--surface); color: var(--accent); stroke-width: 3; }
+.contents-folder-editor { display: flex; align-items: center; gap: 6px; margin: 6px 0 10px; }
+.contents-folder-editor .input { max-width: 280px; }
+.contents-empty { margin: 4px 0 8px; font-size: 0.8125rem; }
+.project-documents-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+
+/* Reading (§131): the contents beside the canvas, each scrolling on its own; the page fills the main area. While reading,
+   the project's header gives way to one row (§131 addendum): the contents' toggle and where the item sits, set like the
+   conversation header's "project / title". The contents take the viewer's width; the seam between is a 16 px gutter. */
+.page:has(> .project-reading) { max-width: none; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 12px 24px 0; }
+.page:has(> .project-reading-bar) > .page-header { display: none; }
+.project-reading-bar { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 36px; margin: 0 0 10px -6px; }
+.reading-trail { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 0.9375rem; line-height: 1.375rem; font-weight: 500; color: var(--text-3); white-space: nowrap; }
+.reading-trail > a, .reading-trail > button { flex: none; max-width: 240px; overflow: hidden; text-overflow: ellipsis; padding: 0; border: 0; background: none; color: var(--text-3); font: inherit; cursor: pointer; }
+@media (hover: hover) { .reading-trail > a:hover, .reading-trail > button:hover { color: var(--text); text-decoration: none; } }
+.reading-trail > button:focus-visible, .reading-trail > a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.reading-trail-slash { flex: none; color: var(--text-3); opacity: 0.7; }
+.reading-trail-current { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text); font-weight: 600; }
+.reading-trail-note { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 400; font-size: 0.8125rem; }
+.project-reading { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--contents, 280px) 16px minmax(0, 1fr); }
+.project-reading[data-contents-hidden] { grid-template-columns: minmax(0, 1fr); }
+.project-reading > .seam { justify-self: center; }
+/* The seam shows that it can be dragged (maintainer 2026-10-30: the width did not look adjustable): a grip in the gutter, full
+   strength on hover, focus and while moving. */
+.project-reading > .seam::after { top: 50%; bottom: auto; left: -2px; width: 4px; height: 40px; transform: translateY(-50%); border-radius: 2px; background: var(--line-strong, var(--line)); opacity: 1; transition: background var(--dur-hover) var(--ease), height var(--dur-hover) var(--ease); }
+.project-reading > .seam:focus-visible::after, .project-reading > .seam[data-moving]::after { height: 72px; background: var(--accent); }
+@media (hover: hover) { .project-reading > .seam:hover::after { height: 72px; background: var(--accent); } }
+/* Let go now, the contents would close: they say so by fading. */
+.project-reading[data-contents-closing] > .project-reading-contents { opacity: 0.45; transition: opacity var(--dur) var(--ease); }
+/* A folder named in the trail is shown in the contents and marked for a moment. */
+.contents-folder[data-revealed] > summary { background: var(--accent-soft); transition: background var(--dur-enter) var(--ease); }
+.project-reading-contents { min-height: 0; overflow-y: auto; padding-bottom: 24px; }
+.project-reading-contents .project-contents { padding: 14px 10px 10px; }
+.project-reading-contents .project-contents > .row:first-child { padding: 0 6px; }
+.project-reading-contents .contents-folder-body { padding-left: 14px; }
+.contents-item[data-current] { background: var(--fill-selected); }
+.contents-item[data-current] .list-title { color: var(--accent); font-weight: 600; }
+.contents-item[data-current] > svg { color: var(--accent); }
+@media (hover: hover) { .contents-item-title:hover { text-decoration: none; } }

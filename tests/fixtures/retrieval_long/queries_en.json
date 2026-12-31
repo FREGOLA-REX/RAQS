@@ -1,0 +1,628 @@
+[
+ {
+  "q": "我们之前做的 20 日和 60 日动量对比，扣成本后谁更好",
+  "type": "zh_to_en",
+  "relevant": [
+   "oe-mom-2060"
+  ],
+  "kind": "output",
+  "depth": "early"
+ },
+ {
+  "q": "上证50动量那次回测，两个规则各付了多少交易成本",
+  "type": "zh_to_en",
+  "relevant": [
+   "oe-mom-2060"
+  ],
+  "kind": "output",
+  "depth": "deep"
+ },
+ {
+  "q": "我们那个五日反转每周调仓的回测，扣完费用净收益是多少",
+  "type": "zh_to_en",
+  "relevant": [
+   "oe-rev5"
+  ],
+  "kind": "output",
+  "depth": "early"
+ },
+ {
+  "q": "反转策略的超额是不是主要来自中证500里市值偏小的那一半",
+  "type": "zh_to_en",
+  "relevant": [
+   "oe-rev5"
+  ],
+  "kind": "output",
+  "depth": "deep"
+ },
+ {
+  "q": "沪深300低波动那次回测，2024 年 9 月底那波大涨里组合落后了多少",
+  "type": "zh_to_en",
+  "relevant": [
+   "oe-lowvol-csi300"
+  ],
+  "kind": "output",
+  "depth": "deep"
+ },
+ {
+  "q": "我们复现的 IC_IR 加权，最后结论是比等权好吗",
+  "type": "zh_to_en",
+  "relevant": [
+   "oe-icir"
+  ],
+  "kind": "output",
+  "depth": "early"
+ },
+ {
+  "q": "滑点从 8 个基点提到 10 个基点，周度版本的超额还显著吗",
+  "type": "zh_to_en",
+  "relevant": [
+   "oe-cost-slip"
+  ],
+  "kind": "output",
+  "depth": "early"
+ },
+ {
+  "q": "模拟盘成交的滑点 90 分位是多少",
+  "type": "zh_to_en",
+  "relevant": [
+   "oe-cost-slip"
+  ],
+  "kind": "output",
+  "depth": "deep"
+ },
+ {
+  "q": "数据审计一共发现了几个问题",
+  "type": "zh_to_en",
+  "relevant": [
+   "oe-pit-audit"
+  ],
+  "kind": "output",
+  "depth": "early"
+ },
+ {
+  "q": "最小方差组合和低波动组合的持仓重合度有多高",
+  "type": "zh_to_en",
+  "relevant": [
+   "oe-minvar-ewma"
+  ],
+  "kind": "output",
+  "depth": "deep"
+ },
+ {
+  "q": "PCA 风险模型里第一个主成分能解释多少方差",
+  "type": "zh_to_en",
+  "relevant": [
+   "oe-pca-risk"
+  ],
+  "kind": "output",
+  "depth": "deep"
+ },
+ {
+  "q": "做了 PCA 中性化之后，为什么绝对回撤反而变大了",
+  "type": "zh_to_en",
+  "relevant": [
+   "oe-pca-risk"
+  ],
+  "kind": "output",
+  "depth": "deep"
+ },
+ {
+  "q": "我们是不是做过一个 PCA 统计风险模型的研究",
+  "type": "zh_to_en",
+  "relevant": [
+   "oe-pca-risk"
+  ],
+  "kind": "output",
+  "depth": "doc"
+ },
+ {
+  "q": "A股动量崩溃的九个月份里，有几个出现在熊市之后的反弹初期",
+  "type": "zh_to_en",
+  "relevant": [
+   "pe-mom:0",
+   "pe-mom:3"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "动量按波动率缩放之后，夏普比率从多少提高到多少",
+  "type": "zh_to_en",
+  "relevant": [
+   "pe-mom:0",
+   "pe-mom:3"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "那篇动量论文的信号是怎么算的，会跳过最近一个月吗",
+  "type": "zh_to_en",
+  "relevant": [
+   "pe-mom:2"
+  ],
+  "kind": "source",
+  "depth": "early"
+ },
+ {
+  "q": "动量那篇论文的股票池包括创业板和科创板吗",
+  "type": "zh_to_en",
+  "relevant": [
+   "pe-mom:1"
+  ],
+  "kind": "source",
+  "depth": "early"
+ },
+ {
+  "q": "短期反转为什么可以理解成提供流动性的补偿",
+  "type": "zh_to_en",
+  "relevant": [
+   "pe-rev:0",
+   "pe-rev:5"
+  ],
+  "kind": "source",
+  "depth": "doc"
+ },
+ {
+  "q": "中证800里流动性最差的那三分之一股票，反转扣费后每周赚多少",
+  "type": "zh_to_en",
+  "relevant": [
+   "pe-rev:3"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "2015 年股灾那几周反转策略亏了多少",
+  "type": "zh_to_en",
+  "relevant": [
+   "pe-rev:4"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "反转论文里说的中证800是由哪两个指数组成的",
+  "type": "zh_to_en",
+  "relevant": [
+   "pe-rev:1"
+  ],
+  "kind": "source",
+  "depth": "early"
+ },
+ {
+  "q": "那篇低波动论文里，沪深300成分股的特质波动率价差 t 值是多少",
+  "type": "zh_to_en",
+  "relevant": [
+   "pe-lowvol:4"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "低波动异象那篇论文的主要结论是什么",
+  "type": "zh_to_en",
+  "relevant": [
+   "pe-lowvol:0",
+   "pe-lowvol:5"
+  ],
+  "kind": "source",
+  "depth": "doc"
+ },
+ {
+  "q": "冲击成本的平方根模型里，沪深300股票的系数是多少",
+  "type": "zh_to_en",
+  "relevant": [
+   "pe-cost:0",
+   "pe-cost:2"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "小账户有 5 元最低佣金，实际费率会变成多少",
+  "type": "zh_to_en",
+  "relevant": [
+   "pe-cost:4"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "几种因子策略里哪个容量最大，大概多少",
+  "type": "zh_to_en",
+  "relevant": [
+   "pe-cost:0",
+   "pe-cost:3"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "What share of intended loser-leg trades were delayed by price limits in the momentum paper?",
+  "type": "en_to_en",
+  "relevant": [
+   "pe-mom:1"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "What caps the volatility-scaling factor, and how often does the dynamic momentum weight hit that cap?",
+  "type": "en_to_en",
+  "relevant": [
+   "pe-mom:2",
+   "pe-mom:5"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "Excluding the crash months, what does static WML earn per month over 2010-2024?",
+  "type": "en_to_en",
+  "relevant": [
+   "pe-mom:3"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "In the momentum working paper, how strong is momentum when the universe is restricted to CSI 300 constituents?",
+  "type": "en_to_en",
+  "relevant": [
+   "pe-mom:4"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "How does the reversal paper define a small order when measuring order imbalance?",
+  "type": "en_to_en",
+  "relevant": [
+   "pe-rev:1"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "In the reversal working paper, over what window is the signal measured and on which day are stocks ranked?",
+  "type": "en_to_en",
+  "relevant": [
+   "pe-rev:2"
+  ],
+  "kind": "source",
+  "depth": "early"
+ },
+ {
+  "q": "How is market-wide illiquidity normalised so that its long-run decline does not dominate the conditioning?",
+  "type": "en_to_en",
+  "relevant": [
+   "pe-rev:2",
+   "pe-rev:3"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "What was the worst 12-month return of the long-only low-volatility portfolio relative to the market?",
+  "type": "en_to_en",
+  "relevant": [
+   "pe-lowvol:5"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "How is the MAX lottery measure adjusted for different daily price limits across boards?",
+  "type": "en_to_en",
+  "relevant": [
+   "pe-lowvol:1"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "What happens to the idiosyncratic volatility coefficient once MAX is added to the Fama-MacBeth regressions?",
+  "type": "en_to_en",
+  "relevant": [
+   "pe-lowvol:0",
+   "pe-lowvol:3"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "Is the low-volatility spread smaller among margin-eligible stocks?",
+  "type": "en_to_en",
+  "relevant": [
+   "pe-lowvol:0",
+   "pe-lowvol:4"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "Which boards does the low-volatility paper's sample include?",
+  "type": "en_to_en",
+  "relevant": [
+   "pe-lowvol:1"
+  ],
+  "kind": "source",
+  "depth": "early"
+ },
+ {
+  "q": "How many stocks were on the first margin-trading and securities-lending pilot list?",
+  "type": "en_to_en",
+  "relevant": [
+   "pe-lowvol:2"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "What does the momentum paper conclude about whether A-share momentum is a reliable premium?",
+  "type": "en_to_en",
+  "relevant": [
+   "pe-mom:0",
+   "pe-mom:5"
+  ],
+  "kind": "source",
+  "depth": "doc"
+ },
+ {
+  "q": "Is there a study of trading costs and the capacity of factor strategies in Chinese equities?",
+  "type": "en_to_en",
+  "relevant": [
+   "pe-cost:0",
+   "pe-cost:5"
+  ],
+  "kind": "source",
+  "depth": "doc"
+ },
+ {
+  "q": "Why did the IC_IR composite pay more in costs than the equal-weight composite?",
+  "type": "en_to_en",
+  "relevant": [
+   "oe-icir"
+  ],
+  "kind": "output",
+  "depth": "deep"
+ },
+ {
+  "q": "How stable are the PCA components beyond the fifth from one month to the next?",
+  "type": "en_to_en",
+  "relevant": [
+   "oe-pca-risk"
+  ],
+  "kind": "output",
+  "depth": "deep"
+ },
+ {
+  "q": "When did the 60-day momentum rule suffer its maximum drawdown?",
+  "type": "en_to_en",
+  "relevant": [
+   "oe-mom-2060"
+  ],
+  "kind": "output",
+  "depth": "deep"
+ },
+ {
+  "q": "What happened to the five-day reversal excess under monthly rebalancing?",
+  "type": "en_to_en",
+  "relevant": [
+   "oe-rev5"
+  ],
+  "kind": "output",
+  "depth": "deep"
+ },
+ {
+  "q": "How long did the CSI 300 low-volatility portfolio take to recover its relative loss from the autumn 2024 rally?",
+  "type": "en_to_en",
+  "relevant": [
+   "oe-lowvol-csi300"
+  ],
+  "kind": "output",
+  "depth": "deep"
+ },
+ {
+  "q": "Which universe and covariance estimator does the minimum-variance study use?",
+  "type": "en_to_en",
+  "relevant": [
+   "oe-minvar-ewma"
+  ],
+  "kind": "output",
+  "depth": "early"
+ },
+ {
+  "q": "the audit of point-in-time index membership and suspension handling",
+  "type": "en_to_en",
+  "relevant": [
+   "oe-pit-audit"
+  ],
+  "kind": "output",
+  "depth": "doc"
+ },
+ {
+  "q": "2,961 stocks before filtering",
+  "type": "number",
+  "relevant": [
+   "pe-mom:1"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "6.2% annualised basis on the CSI 500 futures hedge",
+  "type": "number",
+  "relevant": [
+   "pe-rev:5"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "equal-weighted IVOL spread of 1.21% per month",
+  "type": "number",
+  "relevant": [
+   "pe-lowvol:3"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "8,252 parent orders trimmed",
+  "type": "number",
+  "relevant": [
+   "pe-cost:1"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "412,600 parent orders worth 784 billion CNY",
+  "type": "number",
+  "relevant": [
+   "pe-cost:1"
+  ],
+  "kind": "source",
+  "depth": "early"
+ },
+ {
+  "q": "256,200 CNY more in costs",
+  "type": "number",
+  "relevant": [
+   "oe-mom-2060"
+  ],
+  "kind": "output",
+  "depth": "deep"
+ },
+ {
+  "q": "1,412 paper-trading orders",
+  "type": "number",
+  "relevant": [
+   "oe-cost-slip"
+  ],
+  "kind": "output",
+  "depth": "deep"
+ },
+ {
+  "q": "1,067 suspension episodes",
+  "type": "number",
+  "relevant": [
+   "oe-pit-audit"
+  ],
+  "kind": "output",
+  "depth": "deep"
+ },
+ {
+  "q": "Table 2 dynamic WML maximum drawdown and worst month",
+  "type": "table",
+  "relevant": [
+   "pe-mom:3"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "Table 3 residual reversal turnover and net Sharpe",
+  "type": "table",
+  "relevant": [
+   "pe-rev:3"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "Table 4 highest IVOL quintile CAPM alpha and market beta",
+  "type": "table",
+  "relevant": [
+   "pe-lowvol:3"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "Table 5 net alpha of 12-1 momentum at 5 billion CNY",
+  "type": "table",
+  "relevant": [
+   "pe-cost:3"
+  ],
+  "kind": "source",
+  "depth": "deep"
+ },
+ {
+  "q": "minimum-variance results table: turnover for each covariance estimator",
+  "type": "table",
+  "relevant": [
+   "oe-minvar-ewma"
+  ],
+  "kind": "output",
+  "depth": "deep"
+ },
+ {
+  "q": "滑点敏感性那张表里，周度版本在 10 个基点下的最大回撤",
+  "type": "table",
+  "relevant": [
+   "oe-cost-slip"
+  ],
+  "kind": "output",
+  "depth": "deep"
+ },
+ {
+  "q": "Does momentum work in Hong Kong stocks bought through Stock Connect?",
+  "type": "negative",
+  "relevant": [],
+  "kind": "source",
+  "depth": "doc"
+ },
+ {
+  "q": "可转债双低策略的回测收益怎么样",
+  "type": "negative",
+  "relevant": [],
+  "kind": "output",
+  "depth": "doc"
+ },
+ {
+  "q": "What is the capacity of a CSI 1000 market-neutral strategy hedged with IM futures?",
+  "type": "negative",
+  "relevant": [],
+  "kind": "source",
+  "depth": "doc"
+ },
+ {
+  "q": "北向资金流入对动量因子有什么影响",
+  "type": "negative",
+  "relevant": [],
+  "kind": "source",
+  "depth": "doc"
+ },
+ {
+  "q": "rank IC of analyst earnings revision factors in A-shares",
+  "type": "negative",
+  "relevant": [],
+  "kind": "source",
+  "depth": "doc"
+ },
+ {
+  "q": "我们做过的行业轮动研究结论是什么",
+  "type": "negative",
+  "relevant": [],
+  "kind": "output",
+  "depth": "doc"
+ },
+ {
+  "q": "期权隐含波动率偏度能预测个股收益吗",
+  "type": "negative",
+  "relevant": [],
+  "kind": "source",
+  "depth": "doc"
+ },
+ {
+  "q": "上证50的 120 日动量回测结果",
+  "type": "negative",
+  "relevant": [],
+  "kind": "output",
+  "depth": "doc"
+ }
+]

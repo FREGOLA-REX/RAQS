@@ -1,0 +1,17 @@
+/* The questions rail beside a long transcript (platform design §125): thin ticks at the column's right edge, the
+   question being read in the accent, a dot where a result came back. Only color and width change; nothing loops. */
+.turn-rail-frame { position: absolute; top: 0; bottom: 0; z-index: 2; display: flex; align-items: center; pointer-events: none; }
+.chat-timeline:has(> .chat-scroll[inert]) > .turn-rail-frame { display: none; }
+.turn-rail { position: relative; display: flex; flex-direction: column; align-items: flex-end; max-height: min(62vh, 560px); overflow-y: auto; scrollbar-width: none; padding: 6px 2px; pointer-events: auto; }
+.turn-rail::-webkit-scrollbar { display: none; }
+.turn-rail-tick { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 4px; width: 28px; height: 12px; padding: 0 2px; border: 0; border-radius: 4px; background: none; cursor: pointer; }
+.turn-rail-tick > span { width: 12px; height: 2px; border-radius: 1px; background: var(--text-3); opacity: 0.45; transition: width var(--dur-hover) var(--ease), background var(--dur-hover) var(--ease), opacity var(--dur-hover) var(--ease); }
+.turn-rail-tick[data-result]::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--text-3); }
+.turn-rail-tick:focus-visible > span { width: 16px; background: var(--text-2); opacity: 1; }
+@media (hover: hover) { .turn-rail-tick:hover > span { width: 16px; background: var(--text-2); opacity: 1; } }
+.turn-rail-tick[aria-current="location"] > span { width: 18px; background: var(--accent); opacity: 1; }
+.turn-rail-tick:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.turn-rail-card { position: absolute; right: calc(100% + 6px); transform: translateY(-50%); display: flex; flex-direction: column; gap: 2px; width: max-content; max-width: 280px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); pointer-events: none; animation: page-in var(--dur-hover) var(--ease); }
+.turn-rail-card-meta { font-size: 0.71875rem; line-height: 1rem; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.turn-rail-card-text { font-size: 0.8125rem; line-height: 1.125rem; color: var(--text); overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .turn-rail-card { animation: none; } .turn-rail-tick > span { transition: none; } }

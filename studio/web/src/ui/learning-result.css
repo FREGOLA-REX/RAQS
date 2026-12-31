@@ -1,0 +1,6 @@
+.learning-result-cards { margin:12px 0; }
+.learning-result-cards .record-chip { margin-bottom:6px; }
+.learning-work-record { margin:4px 0 12px;color:var(--text-3);font-size:0.75rem;line-height:1.7; }
+.learning-work-record > summary { cursor:pointer; }
+.learning-work-record > p { margin:8px 0 0;padding:10px 12px;border-left:2px solid var(--line);color:var(--text-2); }
+.record-read-notice { display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--text-2);font-size:0.75rem;margin:8px 0; }

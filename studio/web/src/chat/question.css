@@ -1,0 +1,379 @@
+/* Unified DecisionCard (§191 & §231) with three distinct semantic variants:
+   - clarify: calm neutral Clarification card (cobalt accent, zero alarm)
+   - approve: crisp Confirmation Sheet with explicit Primary/Secondary Approve bar
+   - unblock: high-visibility Amber Paused/Blocked callout with step context */
+.decision-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 4px 0 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  cursor: default;
+  animation: page-in var(--dur-enter) var(--ease) both;
+}
+.decision-card.compact {
+  margin: 0;
+  padding: 14px 16px;
+  gap: 10px;
+}
+
+/* Variant 1 — Clarification: calm, collaborative, zero alarm */
+.decision-card--clarify {
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--line));
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-soft) 34%, var(--surface)), var(--surface) 40%);
+}
+.decision-card--clarify .decision-card-eyebrow {
+  color: var(--accent);
+}
+
+/* Variant 2 — Pre-Execution Approval / Confirmation Sheet: clean structured review gate */
+.decision-card--approve {
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--line-strong));
+  border-top: 2.5px solid var(--accent-fill);
+  background: var(--surface);
+}
+.decision-card--approve .decision-card-eyebrow {
+  color: var(--accent);
+}
+
+/* Variant 3 — Runtime Blocked / Paused Escalation: unmistakable amber signal */
+.decision-card--unblock {
+  border-color: color-mix(in srgb, var(--warn) 34%, var(--line));
+  border-left: 3px solid var(--warn);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--warn-soft) 42%, var(--surface)), var(--surface) 44%);
+}
+.decision-card--unblock .decision-card-eyebrow {
+  color: var(--warn);
+}
+
+.decision-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.decision-card-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.71875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.decision-card-pill {
+  font-size: 0.6875rem;
+  font-weight: 550;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text-2);
+}
+.decision-card--unblock .decision-card-pill {
+  border-color: color-mix(in srgb, var(--warn) 32%, var(--line));
+  background: color-mix(in srgb, var(--warn-soft) 65%, var(--surface));
+  color: var(--warn);
+}
+.decision-card-headline {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: calc(-0.01em * var(--tighten));
+}
+.decision-card.compact .decision-card-headline {
+  font-size: 0.875rem;
+}
+.decision-card-details {
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line-subtle);
+  background: color-mix(in srgb, var(--surface-2) 72%, var(--surface));
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+.decision-card-details.clamped .decision-card-markdown {
+  max-height: 196px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+.decision-card-bullets {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.decision-card-bullets li {
+  overflow-wrap: break-word;
+}
+.decision-card-bullets li::marker {
+  color: var(--text-3);
+}
+.decision-bullet-label {
+  color: var(--text);
+  font-weight: 600;
+}
+.decision-card-markdown .prose {
+  font-size: 0.8125rem;
+  line-height: 1.62;
+  color: var(--text-2);
+}
+.decision-card-markdown .prose > :first-child { margin-top: 0; }
+.decision-card-markdown .prose > :last-child { margin-bottom: 0; }
+.decision-card-markdown .prose ul,
+.decision-card-markdown .prose ol {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+.decision-card-markdown .prose li + li { margin-top: 4px; }
+.decision-card-markdown .prose strong { color: var(--text); }
+.decision-details-toggle {
+  margin-top: 8px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+@media (hover: hover) { .decision-details-toggle:hover { text-decoration: underline; } }
+
+.decision-scope-note {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--warn);
+}
+
+/* Confirmation Action Bar for binary Approval Gates */
+.decision-approve-block {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.decision-approve-why {
+  margin: 0;
+  font-size: 0.78125rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.decision-approve-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.decision-approve-primary,
+.decision-approve-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.84375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur-hover) var(--ease), border-color var(--dur-hover) var(--ease), box-shadow var(--dur-hover) var(--ease), transform var(--dur-press) var(--ease);
+}
+.decision-approve-primary {
+  border: 1px solid var(--accent-fill);
+  background: var(--accent-fill);
+  color: #ffffff;
+  box-shadow: var(--shadow);
+}
+.decision-approve-primary .decision-option-label {
+  color: #ffffff;
+}
+@media (hover: hover) { .decision-approve-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: var(--shadow-float);
+} }
+.decision-approve-rec {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.65625rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+.decision-approve-secondary {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+@media (hover: hover) { .decision-approve-secondary:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--fill-hover);
+} }
+.decision-approve-primary:active:not(:disabled),
+.decision-approve-secondary:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+.decision-approve-primary:disabled,
+.decision-approve-secondary:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+/* Selectable Option List for Clarification, Plan-mode multi-options, and Unblock choices */
+.decision-options {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.decision-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-hover) var(--ease), background var(--dur-hover) var(--ease), box-shadow var(--dur-hover) var(--ease), transform var(--dur-press) var(--ease);
+}
+@media (hover: hover) { .decision-option:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 52%, var(--surface));
+  box-shadow: 0 2px 10px -4px color-mix(in srgb, var(--accent) 30%, transparent);
+} }
+.decision-option:active:not(:disabled) { transform: translateY(0.5px); }
+.decision-option:disabled { cursor: default; opacity: 0.65; }
+.decision-option.recommended {
+  border-color: color-mix(in srgb, var(--accent) 46%, var(--line));
+  background: color-mix(in srgb, var(--accent-soft) 28%, var(--surface));
+}
+.decision-option-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.decision-option-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+.decision-option-label {
+  font-size: 0.84375rem;
+  line-height: 1.38;
+  font-weight: 600;
+  color: var(--text);
+}
+.decision-rec-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.decision-option-why {
+  font-size: 0.78125rem;
+  line-height: 1.48;
+  color: var(--text-2);
+  font-weight: 400;
+}
+.decision-option-trailing {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  color: var(--text-3);
+  transition: color var(--dur-hover) var(--ease), background var(--dur-hover) var(--ease), transform var(--dur-hover) var(--ease);
+}
+@media (hover: hover) { .decision-option:hover:not(:disabled) .decision-option-trailing {
+  color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateX(2px);
+} }
+
+.decision-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2px;
+}
+.decision-custom-trigger,
+.decision-skip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  padding: 4px 8px;
+  margin: -4px -8px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.78125rem;
+  font-weight: 500;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background var(--dur-hover) var(--ease), color var(--dur-hover) var(--ease);
+}
+@media (hover: hover) { .decision-custom-trigger:hover:not(:disabled),
+.decision-skip-btn:hover:not(:disabled) {
+  background: var(--fill-hover);
+  color: var(--text);
+} }
+.decision-skip-btn {
+  color: var(--text-3);
+}
+.decision-custom-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.decision-custom-input {
+  width: 100%;
+  min-height: 62px;
+  resize: vertical;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.decision-custom-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decision-card,
+  .decision-option,
+  .decision-option-trailing,
+  .decision-approve-primary,
+  .decision-approve-secondary {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

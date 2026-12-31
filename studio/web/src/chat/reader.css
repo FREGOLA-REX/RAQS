@@ -1,0 +1,30 @@
+/* Reading stays in the same conversation stage and leaves its composer and navigation mounted. */
+/* The transcript keeps its reading state while covered; its controls return when it is visible again. */
+.chat-timeline:has(> .chat-scroll[inert]) + .chat-reading-controls { display: none; }
+.chat-drawer.chat-reader { gap: 8px; padding-block: 12px; }
+.chat-drawer.chat-reader.reader-expanded { position: absolute; inset: 0; width: 100%; z-index: 6; border-left: 0; box-shadow: none; }
+.chat-reader .chat-drawer-head { flex: none; }
+.reader-expand { flex: none; gap: 5px; }
+.reader-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; min-width: 0; font-size: 0.6875rem; line-height: 1.125rem; }
+.reader-meta code { color: var(--text-3); font-size: 0.625rem; }
+.reader-toolbar { flex: none; gap: 6px; }
+.reader-update { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--fill-hover); font-size: 0.75rem; line-height: 1.125rem; }
+.reader-update > span { flex: 1 1 180px; }
+.reader-update > button { flex: none; }
+.chat-reader .reader-body { overflow-anchor: none; padding: 4px 2px 12px; }
+.reader-content { min-width: 0; }
+.reader-expanded .reader-content-markdown { width: 100%; max-width: 78ch; margin: 0 auto; padding: 8px 12px 28px; }
+.reader-expanded .reader-content:not(.reader-content-markdown) { padding: 8px 12px 28px; }
+.reader-read-error { display: flex; flex: none; align-items: center; flex-wrap: wrap; gap: 6px 12px; font-size: 0.75rem; line-height: 1.125rem; color: var(--text-2); }
+.reader-read-error > span { flex: 1 1 180px; }
+.reader-details { margin: 0 0 12px; font-size: 0.75rem; line-height: 1.125rem; color: var(--text-2); }
+.reader-details > summary { cursor: pointer; padding: 2px 0; }
+.reader-details > .reader-meta { margin-top: 8px; }
+.reader-version-count { margin-top: 4px; font-size: 0.6875rem; }
+.reader-file-actions { gap: 6px; margin-top: 6px; }
+.reader-details .error { max-height: 140px; overflow: auto; }
+.files-read-error { padding: 8px 0; }
+@container chat-stage (max-width: 480px) {
+  .reader-expanded .reader-content { padding-left: 0; padding-right: 0; }
+  .chat-reader .reader-toolbar { gap: 4px; }
+}

@@ -1,0 +1,40 @@
+/* Strategies list (product design §15.6, platform design §153): one card per adopted strategy, its record drawn as a
+   ribbon across the card, then the figures of the stretch that tells most. */
+.strategy-card { transition: border-color var(--dur-hover) var(--ease), box-shadow var(--dur-hover) var(--ease); }
+.strategy-card:focus-within { border-color: color-mix(in srgb, var(--hue-strategy) 30%, var(--line)); box-shadow: var(--shadow), 0 16px 34px -26px var(--hue-strategy); }
+@media (hover: hover) { .strategy-card:hover { border-color: color-mix(in srgb, var(--hue-strategy) 30%, var(--line)); box-shadow: var(--shadow), 0 16px 34px -26px var(--hue-strategy); } }
+.strategy-summary { display: flex; flex-direction: column; gap: 6px; cursor: pointer; border-radius: 10px; }
+.strategy-summary:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (hover: hover) { .strategy-summary:hover .card-title { color: var(--hue-strategy); } }
+.strategy-identity { display: flex; align-items: flex-start; gap: 12px; flex: 1; min-width: min(100%, 260px); }
+.strategy-identity-icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; color: var(--hue-strategy); background: linear-gradient(145deg, color-mix(in srgb, var(--hue-strategy) 18%, var(--surface)), color-mix(in srgb, var(--hue-strategy) 5%, var(--surface))); border: 1px solid color-mix(in srgb, var(--hue-strategy) 14%, var(--line-subtle)); }
+.strategy-identity-text { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.strategy-identity-text .card-title { margin: 0; overflow-wrap: anywhere; }
+.strategy-identity-text .faint { font-size: 0.75rem; }
+.strategy-summary > .row > .row > svg:last-child { color: var(--icon-3); margin-left: 4px; }
+/* What needs the user or is under way, each its own pill so two never read as one line. */
+.strategy-summary > .row > .row > .status { padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, currentColor 10%, transparent); font-size: 0.75rem; line-height: 1.125rem; }
+.strategy-figures { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--line-subtle); font-variant-numeric: tabular-nums; }
+.strategy-figures > .faint { margin-top: 4px; font-size: 0.75rem; }
+
+/* The record ribbon: strategy in its hue, benchmark dashed, the out-of-sample days shaded and drawn strong. */
+.strategy-spark { display: flex; overflow: hidden; padding: 10px 12px; border: 1px solid var(--line-subtle); border-radius: 12px; background: linear-gradient(180deg, color-mix(in srgb, var(--hue-strategy) 5%, var(--surface)), var(--surface)); }
+.strategy-spark-plot { position: relative; flex: 1; height: 62px; color: var(--hue-strategy); }
+.strategy-spark-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.strategy-spark-plot path:not(.strategy-spark-area) { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.strategy-spark-line { stroke: currentColor; stroke-width: 2; }
+.strategy-spark-seen { stroke: currentColor; stroke-width: 1.6; stroke-opacity: 0.56; }
+.strategy-spark-benchmark { stroke: color-mix(in srgb, var(--text-2) 60%, transparent); stroke-width: 1.15; stroke-dasharray: 3 3; }
+.strategy-spark-after { position: absolute; top: -10px; bottom: -10px; right: -12px; border-left: 1px dashed color-mix(in srgb, var(--hue-strategy) 55%, transparent); background: color-mix(in srgb, var(--hue-strategy) 9%, transparent); }
+.strategy-spark-after > span { position: absolute; top: 6px; left: 7px; font-size: 0.65625rem; line-height: 0.8125rem; font-weight: 600; color: var(--hue-strategy); white-space: nowrap; }
+.strategy-spark-end { position: absolute; right: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--hue-strategy); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hue-strategy) 22%, transparent); transform: translate(50%, -50%); }
+
+.strategy-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(116px, 1fr)); gap: 10px 20px; margin: 0; font-variant-numeric: tabular-nums; }
+.strategy-metrics > div { display: flex; flex-direction: column; gap: 2px; }
+.strategy-metrics dt { font-size: 0.75rem; line-height: 1.125rem; color: var(--text-2); font-weight: 500; }
+.strategy-metrics dd { margin: 0; font-size: 0.9375rem; line-height: 1.375rem; font-weight: 550; white-space: nowrap; color: var(--text); }
+.strategy-metrics .strategy-lead { font-size: 1.0625rem; font-weight: 650; color: var(--text); }
+.strategy-metrics dd.rise { color: var(--rise); }
+.strategy-metrics dd.fall { color: var(--fall); }
+/* The bold figure says why it is bold: the objective the research optimized (batch G). */
+.strategy-objective { margin-left: 5px; padding: 0 5px; border-radius: 4px; background: var(--fill-hover); color: var(--text-2); font-size: 0.625rem; line-height: 0.9375rem; vertical-align: 1px; }

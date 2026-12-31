@@ -1,0 +1,31 @@
+/* Scoped collection layout. Canonical object readers and shared output rows remain unchanged. */
+.project-documents { container: project-documents / inline-size; min-width: 0; }
+.project-documents-intro { margin: 0 0 14px; line-height: 1.6; }
+.project-documents-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, .45fr) minmax(140px, .7fr); gap: 12px; align-items: end; }
+.project-documents-controls > .field { min-width: 0; }
+.project-documents-controls select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.project-documents-options { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin-top: 12px; }
+.project-document-groups { margin-top: 16px; }
+.project-document-group { padding: 16px 0; border-top: 1px solid var(--line); min-width: 0; }
+.project-document-group-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; justify-content: space-between; }
+.project-document-group-head h3 { margin: 0; font-size: 0.875rem; font-weight: 600; }
+.project-document-group > p { margin: 7px 0; line-height: 1.6; }
+.project-document-list { list-style: none; margin: 0; padding: 0; }
+.project-document-link { display: flex; align-items: center; gap: 10px; padding: 12px 0; color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+.project-document-list li:last-child > a { border-bottom: 0; }
+@media (hover: hover) { .project-document-link:hover .list-title { color: var(--accent); } }
+.project-document-link > svg { flex: none; color: var(--text-3); }
+.project-document-link > span { flex: 1; min-width: 0; display: grid; gap: 4px; overflow-wrap: anywhere; }
+.project-document-link .list-title { white-space: normal; }
+.project-document-id { font-size: 0.6875rem; overflow-wrap: anywhere; }
+.project-document-pagination { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.project-document-pagination > .row { flex-wrap: wrap; }
+.project-document-studies { border-top: 1px solid var(--line); padding-top: 14px; }
+.project-document-studies > summary { cursor: pointer; font-size: 0.75rem; color: var(--text-2); }
+@container project-documents (max-width: 620px) {
+  .project-documents-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .project-documents-search { grid-column: 1 / -1; }
+}
+@container project-documents (max-width: 340px) {
+  .project-documents-controls { grid-template-columns: minmax(0, 1fr); }
+}

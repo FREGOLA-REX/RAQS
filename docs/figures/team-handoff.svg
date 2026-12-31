@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 511" width="760" height="511" role="img" lang="zh-CN" aria-labelledby="title desc">
+<title id="title">一支 Team 如何在一个父步骤内运行</title>
+<desc id="desc">父会话派发一个 Team Work。Lead 发起阶段，成员独立工作并交回发布的结果，Settle 在 Lead 会话结算到看板。Lead 选择并完成后由外层 Supervisor 交回，父协调者再登记交付。</desc>
+<defs><marker id="arrow" orient="auto-start-reverse" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5L0 7Z" fill="#3b6670"/></marker></defs>
+<style>
+text { font-family: 'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif; fill:#193b3c; }
+.title { font-size:26px; font-weight:650; }
+.name { font-size:19px; font-weight:620; }
+.note { font-size:16px; fill:#435e60; }
+.label { font-size:16px; fill:#244a51; }
+.edge { fill:none; stroke:#3b6670; stroke-width:2; stroke-linejoin:round; }
+.rail { stroke:#9daeb3; stroke-dasharray:4 5; }
+.node { fill:#eff6f4; stroke:#8baaa2; }
+.store { fill:#eff4fa; stroke:#9aaec7; }
+.choice { fill:#faf3e9; stroke:#bda57d; }
+</style>
+<rect width="760" height="511" fill="#fff"/>
+<text x="24" y="43" text-anchor="start" class="title">一支 Team 如何在一个父步骤内运行</text>
+<path d="M24 60H736" stroke="#d4dfdc"/>
+<path d="M118 134V464" class="rail"/>
+<path d="M379 134V464" class="rail"/>
+<path d="M642 134V464" class="rail"/>
+<rect x="32" y="82" width="172" height="52" rx="8" class="node"/>
+<text x="118.0" y="114.0" text-anchor="middle" class="name">父协调者</text>
+<rect x="274" y="82" width="210" height="52" rx="8" class="node"/>
+<text x="379.0" y="114.0" text-anchor="middle" class="name">Lead 会话／Settle</text>
+<rect x="554" y="82" width="176" height="52" rx="8" class="node"/>
+<text x="642.0" y="114.0" text-anchor="middle" class="name">成员 Work</text>
+<path d="M118 182H375" class="edge" marker-end="url(#arrow)"/>
+<text x="245" y="167" text-anchor="middle" class="label">team_start · 创建 Team Work</text>
+<path d="M379 236H638" class="edge" marker-end="url(#arrow)"/>
+<text x="510" y="221" text-anchor="middle" class="label">team_stage · 按协议派成员</text>
+<path d="M642 288H383" class="edge" marker-end="url(#arrow)"/>
+<text x="510" y="273" text-anchor="middle" class="label">成员交回原件与引用</text>
+<path d="M379 304H424V339H383" class="edge" marker-end="url(#arrow)"/>
+<text x="437" y="329" text-anchor="start" class="label">结算到 Board，通知 lead</text>
+<path d="M379 364H424V396H383" class="edge" marker-end="url(#arrow)"/>
+<text x="437" y="387" text-anchor="start" class="label">按需进入下一阶段，再选择并完成</text>
+<path d="M379 442H122" class="edge" marker-end="url(#arrow)"/>
+<text x="250" y="427" text-anchor="middle" class="label">外层 Supervisor 返回回执</text>
+<text x="32" y="487" text-anchor="start" class="note">父协调者读回证据，登记父步骤交付，再决定下一步。</text>
+</svg>

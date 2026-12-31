@@ -1,0 +1,10 @@
+.message-queue { max-width: 780px; min-width: 0; margin: 0 auto 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 0.75rem; }
+.message-queue-heading { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 9px 12px; color: var(--text); font-weight: 600; }
+.message-queue-heading > span { color: var(--text-2); font-weight: 400; }
+.message-queue ol { margin: 0; padding: 0; list-style: none; max-height: min(25dvh, 240px); overflow-y: auto; overscroll-behavior: contain; }
+.message-queue li { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); }
+.message-queue-content { flex: 1; min-width: 0; }
+.message-queue-content p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.message-queue-content > span { display: block; margin-top: 5px; color: var(--text-2); line-height: 1.5; }
+.message-queue li > button { flex: none; }
+.message-queue-failure { display: grid; gap: 4px; margin-top: 8px; color: var(--text-2); }

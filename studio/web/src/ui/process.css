@@ -1,0 +1,50 @@
+/* Marks describe recorded evidence, never inferred success. */
+.selected-line.process-selection { display: flex; align-items: flex-start; gap: 12px; padding: 15px 16px; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.process-outcome-mark { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--text-2); }
+.process-selection.warn .process-outcome-mark { color: var(--warn); }
+.process-selection-copy { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+.process-kicker { display: block; font-size: 0.625rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+.process-selection-copy > strong { font-size: 0.875rem; line-height: 1.55; font-weight: 600; overflow-wrap: anywhere; }
+.process-selection-method { color: var(--text-2); font-size: 0.75rem; }
+.process-selection-copy > a { align-self: flex-start; font-size: 0.75rem; }
+.process-holdout { min-width: 0; }
+.process-selection .process-holdout { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; }
+.process-holdout dl { display: flex; flex-wrap: wrap; gap: 12px 30px; margin: 9px 0 0; }
+.process-holdout dt { font-size: 0.6875rem; color: var(--text-3); margin-bottom: 4px; }
+.process-holdout dd { margin: 0; font-size: 0.875rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.process-holdout > p { font-size: 0.75rem; color: var(--text-2); margin: 7px 0 0; }
+.checkpoint-rail { list-style: none; margin: 17px 0 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
+.checkpoint-step { display: grid; grid-template-columns: minmax(1.5625rem, auto) minmax(0, 1fr); gap: 12px; position: relative; min-width: 0; }
+.checkpoint-step:not(:last-child)::before { content: ""; position: absolute; left: 0.78125rem; top: 1.9375rem; bottom: -16px; width: 1px; background: var(--line); }
+.checkpoint-mark { display: grid; place-items: center; align-self: start; justify-self: start; min-width: 1.5625rem; min-height: 1.5625rem; padding: 0 0.25rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface-2); color: var(--text-2); font-size: 0.6875rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.checkpoint-step.good > .checkpoint-mark { color: var(--good); border-color: color-mix(in srgb, var(--good) 25%, var(--line)); }
+.checkpoint-step.warn > .checkpoint-mark { color: var(--warn); }
+.checkpoint-step.bad > .checkpoint-mark { color: var(--bad); }
+.checkpoint-content { min-width: 0; padding-top: 2px; }
+.checkpoint-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 12px; margin-bottom: 9px; }
+.checkpoint-title h4 { font-size: 0.8125rem; font-weight: 600; line-height: 1.6; margin: 0; }
+.checkpoint-title > span { color: var(--text-3); font-size: 0.6875rem; }
+.checkpoint-step.bad .checkpoint-title > span { color: var(--bad); }
+.checkpoint-step.warn .checkpoint-title > span { color: var(--warn); }
+.checkpoint-direction, .checkpoint-empty { margin: 0 0 8px; color: var(--text-2); font-size: 0.75rem; line-height: 1.65; overflow-wrap: anywhere; }
+.checkpoint-entry { min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: clip; }
+.checkpoint-entry + .checkpoint-entry { margin-top: 7px; }
+.checkpoint-entry > summary { display: flex; align-items: flex-start; gap: 10px; padding: 12px 13px; min-width: 0; cursor: pointer; list-style: none; }
+.checkpoint-entry > summary::-webkit-details-marker { display: none; }
+@media (hover: hover) { .checkpoint-entry > summary:hover { background: var(--surface-2); } }
+.checkpoint-entry > summary > svg:last-child { color: var(--text-3); flex: none; margin-top: 4px; transition: transform var(--dur-hover) var(--ease); }
+.checkpoint-entry[open] > summary > svg:last-child { transform: rotate(90deg); }
+.process-entry-kind { flex: none; display: inline-flex; align-items: center; gap: 5px; color: var(--text-3); font-size: 0.625rem; padding-top: 3px; min-width: 78px; }
+.process-entry-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.checkpoint-by { font-size: 0.75rem; font-weight: 500; line-height: 1.65; overflow-wrap: anywhere; }
+.process-entry-agent { font-size: 0.6875rem; color: var(--text-3); }
+.process-entry-relation { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--text-2); font-size: 0.6875rem; line-height: 1.65; overflow-wrap: anywhere; }
+.process-entry-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 0.71875rem; color: var(--text-3); line-height: 1.65; }
+.checkpoint-entry[open] .process-entry-preview { display: none; }
+.checkpoint-entry > summary > .status { flex: none; font-size: 0.625rem; margin-top: 3px; }
+.process-entry-body { border-top: 1px solid var(--line-subtle); padding: 14px 16px 15px; min-width: 0; }
+.process-entry-body .prose { font-size: 0.78125rem; }
+.process-stage-ranking { display: flex; flex-wrap: wrap; gap: 5px 12px; font-size: 0.75rem; color: var(--text-2); margin: 0 0 10px; overflow-wrap: anywhere; }
+.process-selection-name { font-size: 0.8125rem; font-weight: 500; overflow-wrap: anywhere; margin: 0 0 7px; }
+@media (max-width: 720px) { .process-entry-kind { min-width: 0; font-size: 0; } .process-entry-kind > svg { width: 15px; height: 15px; } .checkpoint-entry > summary { gap: 8px; padding: 11px; } .checkpoint-rail { gap: 18px; } }
+@media (prefers-reduced-motion: reduce) { .checkpoint-entry > summary > svg:last-child { transition: none; } }

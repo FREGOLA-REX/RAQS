@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" fill="none" role="img" aria-label="RAQS v0.5.0 Verified Empirical Benchmarks Dashboard">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#131320"/>
+      <stop offset="55%" stop-color="#0E0E18"/>
+      <stop offset="100%" stop-color="#0A0A12"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.18" cy="0.12" r="0.45">
+      <stop offset="0%" stop-color="#5B5BD6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#5B5BD6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.86" cy="0.85" r="0.42">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar-good" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="bar-sky" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="bar-iris" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5B5BD6"/>
+      <stop offset="100%" stop-color="#A5B4FC"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+      .title { font-size: 20px; font-weight: 700; fill: #F4F5FA; letter-spacing: -0.02em; }
+      .subtitle { font-size: 12.5px; font-weight: 500; fill: #989CB8; }
+      .kicker { font-size: 11px; font-weight: 600; fill: #9498B4; letter-spacing: 0.05em; text-transform: uppercase; }
+      .kpi-val { font-size: 25px; font-weight: 700; letter-spacing: -0.02em; }
+      .kpi-sub { font-size: 11.2px; font-weight: 500; fill: #A6AAC6; }
+      .panel-hdr { font-size: 13.5px; font-weight: 700; fill: #F1F2FA; }
+      .panel-sub { font-size: 11.2px; font-weight: 500; fill: #9498B4; }
+      .row-lbl { font-size: 12px; font-weight: 600; fill: #E4E6F4; }
+      .row-sub { font-size: 10.8px; font-weight: 500; fill: #989CB8; }
+      .row-val { font-size: 12px; font-weight: 700; }
+      .legend-txt { font-size: 11px; font-weight: 600; fill: #D4D7EB; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="640" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="640" rx="18" fill="url(#glow1)"/>
+  <rect width="1200" height="640" rx="18" fill="url(#glow2)"/>
+  <g stroke="#A5B4FC" stroke-opacity="0.04" stroke-width="1">
+    <path d="M0 80 H1200 M0 160 H1200 M0 240 H1200 M0 320 H1200 M0 400 H1200 M0 480 H1200 M0 560 H1200"/>
+    <path d="M120 0 V640 M240 0 V640 M360 0 V640 M480 0 V640 M600 0 V640 M720 0 V640 M840 0 V640 M960 0 V640 M1080 0 V640"/>
+  </g>
+  <rect x="10" y="10" width="1180" height="620" rx="14" stroke="#818CF8" stroke-opacity="0.18" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="36" y="44" class="sans title">RAQS v0.5.0 — Verified Empirical Benchmarks</text>
+  <text x="36" y="66" class="sans subtitle">Paired before → after controlled A/B evaluations, institutional multi-year PIT panels &amp; live OS sandbox stress</text>
+
+  <!-- Legend -->
+  <g transform="translate(888, 30)">
+    <rect x="0" y="0" width="114" height="26" rx="13" fill="#1A1A2B" stroke="#64688A" stroke-opacity="0.45"/>
+    <rect x="12" y="9" width="12" height="8" rx="3" fill="#525775"/>
+    <text x="30" y="17" class="sans legend-txt">Baseline</text>
+
+    <rect x="124" y="0" width="152" height="26" rx="13" fill="#142622" stroke="#10B981" stroke-opacity="0.5"/>
+    <rect x="136" y="9" width="12" height="8" rx="3" fill="#10B981"/>
+    <text x="154" y="17" class="sans legend-txt">RAQS v0.5.0</text>
+  </g>
+
+  <!-- TOP 4 INSTITUTIONAL KPI CARDS -->
+  <!-- KPI 1: CSI 500 8-Yr Panel -->
+  <rect x="36" y="88" width="270" height="106" rx="12" fill="#171728" stroke="#818CF8" stroke-opacity="0.34"/>
+  <text x="54" y="112" class="sans kicker">8-Yr CSI 500 Panel (1,181 × 1,189)</text>
+  <text x="54" y="146" class="mono kpi-val" fill="#A5B4FC">-54.7% Rerun</text>
+  <text x="54" y="167" class="sans kpi-sub">39.7s cold → 18.0s warm · 4.5e-13 Parquet</text>
+  <text x="54" y="183" class="sans kpi-sub">21/21 accounting residuals ≤ 1e-6</text>
+
+  <!-- KPI 2: Qlib <-> Cerebro -->
+  <rect x="322" y="88" width="270" height="106" rx="12" fill="#171728" stroke="#38BDF8" stroke-opacity="0.34"/>
+  <text x="340" y="112" class="sans kicker">Dual-Engine Parity (607 Stocks)</text>
+  <text x="340" y="146" class="mono kpi-val" fill="#38BDF8">2.3e-8 NAV Δ</text>
+  <text x="340" y="167" class="sans kpi-sub">Qlib vectorized ↔ Cerebro account fills</text>
+  <text x="340" y="183" class="sans kpi-sub">Delistings, stamp duty &amp; sqrt_adv impact</text>
+
+  <!-- KPI 3: L0 DuckDB SQL -->
+  <rect x="608" y="88" width="270" height="106" rx="12" fill="#142322" stroke="#10B981" stroke-opacity="0.42"/>
+  <text x="626" y="112" class="sans kicker">L0 DuckDB Quant SQL (A/B)</text>
+  <text x="626" y="146" class="mono kpi-val" fill="#34D399">4/4 · -87.4%</text>
+  <text x="626" y="167" class="sans kpi-sub">0/4 → 4/4 exact · 3.15M → 398K tokens</text>
+  <text x="626" y="183" class="sans kpi-sub">-67.4% wall (501s → 163s) · 0 OOS leak</text>
+
+  <!-- KPI 4: Compaction & Sandbox -->
+  <rect x="894" y="88" width="270" height="106" rx="12" fill="#171728" stroke="#818CF8" stroke-opacity="0.34"/>
+  <text x="912" y="112" class="sans kicker">Compaction &amp; OS Sandbox</text>
+  <text x="912" y="146" class="mono kpi-val" fill="#6EE7B7">97.7% · 1.2M</text>
+  <text x="912" y="167" class="sans kpi-sub">Micro-compaction with lossless recall</text>
+  <text x="912" y="183" class="sans kpi-sub">1.2M-NaN Seatbelt live · bwrap contract</text>
+
+  <!-- LEFT PANEL: Paired Before -> After Accuracy & Recall -->
+  <rect x="36" y="212" width="556" height="354" rx="14" fill="#151526" stroke="#818CF8" stroke-opacity="0.3"/>
+  <text x="56" y="240" class="sans panel-hdr">Paired Before → After Accuracy &amp; Recall (%)</text>
+  <text x="56" y="258" class="sans panel-sub">Controlled single-variable A/B evaluations across SQL, SEC 10-Q filings, memory &amp; skills</text>
+
+  <!-- Row 1: L0 DuckDB -->
+  <g transform="translate(56, 276)">
+    <text x="0" y="12" class="sans row-lbl">L0 DuckDB Exact Quant Table Completion</text>
+    <text x="516" y="12" text-anchor="end" class="mono row-val" fill="#34D399">0% → 100% (4/4)</text>
+    <rect x="0" y="20" width="516" height="8" rx="4" fill="#23233A"/>
+    <rect x="0" y="20" width="6" height="8" rx="4" fill="#525775"/>
+    <rect x="0" y="31" width="516" height="10" rx="5" fill="#23233A"/>
+    <rect x="0" y="31" width="516" height="10" rx="5" fill="url(#bar-good)"/>
+  </g>
+
+  <!-- Row 2: SEC 10-Q Multi-Section Full-Pass -->
+  <g transform="translate(56, 334)">
+    <text x="0" y="12" class="sans row-lbl">SEC 10-Q Multi-Section Full-Pass (PageIndex L1)</text>
+    <text x="516" y="12" text-anchor="end" class="mono row-val" fill="#38BDF8">62.5% → 100% (8/8)</text>
+    <rect x="0" y="20" width="516" height="8" rx="4" fill="#23233A"/>
+    <rect x="0" y="20" width="322" height="8" rx="4" fill="#525775"/>
+    <rect x="0" y="31" width="516" height="10" rx="5" fill="#23233A"/>
+    <rect x="0" y="31" width="516" height="10" rx="5" fill="url(#bar-sky)"/>
+  </g>
+
+  <!-- Row 3: 180-Query Long-Section R@5 -->
+  <g transform="translate(56, 392)">
+    <text x="0" y="12" class="sans row-lbl">180 Long-Section Queries R@5 (Hybrid+ Local MLX)</text>
+    <text x="516" y="12" text-anchor="end" class="mono row-val" fill="#38BDF8">60.5% → 94.4%</text>
+    <rect x="0" y="20" width="516" height="8" rx="4" fill="#23233A"/>
+    <rect x="0" y="20" width="312" height="8" rx="4" fill="#525775"/>
+    <rect x="0" y="31" width="516" height="10" rx="5" fill="#23233A"/>
+    <rect x="0" y="31" width="487" height="10" rx="5" fill="url(#bar-sky)"/>
+  </g>
+
+  <!-- Row 4: Adaptive Scoped Memory -->
+  <g transform="translate(56, 450)">
+    <text x="0" y="12" class="sans row-lbl">Adaptive Scoped Memory Full-Value (0.00 Noise)</text>
+    <text x="516" y="12" text-anchor="end" class="mono row-val" fill="#A5B4FC">68.8% → 100% (16/16)</text>
+    <rect x="0" y="20" width="516" height="8" rx="4" fill="#23233A"/>
+    <rect x="0" y="20" width="355" height="8" rx="4" fill="#525775"/>
+    <rect x="0" y="31" width="516" height="10" rx="5" fill="#23233A"/>
+    <rect x="0" y="31" width="516" height="10" rx="5" fill="url(#bar-iris)"/>
+  </g>
+
+  <!-- Row 5: Skill Routing Confusable R@1 -->
+  <g transform="translate(56, 508)">
+    <text x="0" y="12" class="sans row-lbl">Skill Routing Confusable Top-1 (0 Version Leaks)</text>
+    <text x="516" y="12" text-anchor="end" class="mono row-val" fill="#34D399">80.0% → 100% (8/8 All@4)</text>
+    <rect x="0" y="20" width="516" height="8" rx="4" fill="#23233A"/>
+    <rect x="0" y="20" width="413" height="8" rx="4" fill="#525775"/>
+    <rect x="0" y="31" width="516" height="10" rx="5" fill="#23233A"/>
+    <rect x="0" y="31" width="516" height="10" rx="5" fill="url(#bar-good)"/>
+  </g>
+
+  <!-- RIGHT PANEL: Speedup, Token Reduction & Dual-Layer RSI -->
+  <rect x="608" y="212" width="556" height="354" rx="14" fill="#151526" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="628" y="240" class="sans panel-hdr">Efficiency Reductions &amp; Dual-Layer RSI Gains</text>
+  <text x="628" y="258" class="sans panel-sub">Verified token/latency cuts &amp; statistical self-improvement under 4-arm ablation</text>
+
+  <!-- Efficiency 1 -->
+  <g transform="translate(628, 276)">
+    <text x="0" y="12" class="sans row-lbl">L0 DuckDB Token Spend Reduction</text>
+    <text x="516" y="12" text-anchor="end" class="mono row-val" fill="#34D399">-87.4% (3.15M → 398K)</text>
+    <rect x="0" y="22" width="516" height="12" rx="6" fill="#23233A"/>
+    <rect x="0" y="22" width="451" height="12" rx="6" fill="url(#bar-good)"/>
+    <text x="0" y="47" class="sans row-sub">18 stocks × 260 days (4,680 bars + 307 fills) · 0 tool hints · 0 holdout leakage</text>
+  </g>
+
+  <!-- Efficiency 2 -->
+  <g transform="translate(628, 334)">
+    <text x="0" y="12" class="sans row-lbl">L0 DuckDB Wall-Clock Speedup</text>
+    <text x="516" y="12" text-anchor="end" class="mono row-val" fill="#38BDF8">-67.4% (501.3s → 163.4s)</text>
+    <rect x="0" y="22" width="516" height="12" rx="6" fill="#23233A"/>
+    <rect x="0" y="22" width="348" height="12" rx="6" fill="url(#bar-sky)"/>
+    <text x="0" y="47" class="sans row-sub">Exact SQL aggregations &amp; fill joins instead of multi-turn transcript paging</text>
+  </g>
+
+  <!-- Efficiency 3 -->
+  <g transform="translate(628, 392)">
+    <text x="0" y="12" class="sans row-lbl">8-Yr CSI 500 Warm New-Study Rerun</text>
+    <text x="516" y="12" text-anchor="end" class="mono row-val" fill="#A5B4FC">-54.7% (39.7s → 18.0s)</text>
+    <rect x="0" y="22" width="516" height="12" rx="6" fill="#23233A"/>
+    <rect x="0" y="22" width="282" height="12" rx="6" fill="url(#bar-iris)"/>
+    <text x="0" y="47" class="sans row-sub">Content-addressed compute cache + Parquet Sidecar (4.5e-13 max diff)</text>
+  </g>
+
+  <!-- Efficiency 4 -->
+  <g transform="translate(628, 450)">
+    <text x="0" y="12" class="sans row-lbl">SEC 10-Q PageIndex L1 Token &amp; Wall Savings</text>
+    <text x="516" y="12" text-anchor="end" class="mono row-val" fill="#38BDF8">Up to -50.5% / -51.4% Wall</text>
+    <rect x="0" y="22" width="516" height="12" rx="6" fill="#23233A"/>
+    <rect x="0" y="22" width="261" height="12" rx="6" fill="url(#bar-sky)"/>
+    <text x="0" y="47" class="sans row-sub">13/13 (100%) Rank #1 across 4 real SEC Form 10-Q filings · -21.9% to -50.5% tokens</text>
+  </g>
+
+  <!-- Efficiency 5: Dual-Layer RSI -->
+  <g transform="translate(628, 508)">
+    <text x="0" y="12" class="sans row-lbl">Whole-Package vs. Single-Edit RSI Gain</text>
+    <text x="516" y="12" text-anchor="end" class="mono row-val" fill="#34D399">9.8× (+0.010 → +0.098)</text>
+    <rect x="0" y="22" width="516" height="12" rx="6" fill="#23233A"/>
+    <rect x="0" y="22" width="52" height="12" rx="6" fill="#525775"/>
+    <rect x="58" y="22" width="458" height="12" rx="6" fill="url(#bar-good)"/>
+    <text x="0" y="47" class="sans row-sub">300-sample sign_flip (0 mismatch) · 484-fill group replay · 4-bucket + OBF + 4-arm</text>
+  </g>
+
+  <!-- Footer -->
+  <rect x="36" y="582" width="1128" height="36" rx="10" fill="#141423" stroke="#818CF8" stroke-opacity="0.2"/>
+  <text x="600" y="604" text-anchor="middle" class="sans" font-size="11.5" font-weight="500" fill="#A8ACC8">All A/B figures measured under paired before → after controlled runs · Zero silent retries · Once-only sealed OOS untouched (holdout_uses = 0)</text>
+</svg>

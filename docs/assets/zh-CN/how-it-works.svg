@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" fill="none" role="img" aria-label="RAQS 端到端量化研究与可信证据闭环">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#131320"/>
+      <stop offset="55%" stop-color="#0E0E18"/>
+      <stop offset="100%" stop-color="#0A0A12"/>
+    </linearGradient>
+    <radialGradient id="glow-iris" cx="0.28" cy="0.15" r="0.45">
+      <stop offset="0%" stop-color="#5B5BD6" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#5B5BD6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-sky" cx="0.72" cy="0.82" r="0.45">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-good" cx="0.90" cy="0.24" r="0.32">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="socket-grad" x1="284" y1="336" x2="916" y2="336" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.22"/>
+    </linearGradient>
+    <marker id="arrow-iris" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrow-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-good" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 z" fill="#10B981"/>
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", system-ui, sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+      .title { font-size: 20px; font-weight: 700; fill: #F4F5FA; }
+      .subtitle { font-size: 12.5px; font-weight: 500; fill: #989CB8; }
+      .plane-title { font-size: 13.5px; font-weight: 700; }
+      .card-title { font-size: 13.5px; font-weight: 700; fill: #F1F2FA; }
+      .card-sub { font-size: 11.5px; font-weight: 500; fill: #A4A8C4; }
+      .item { font-size: 11.5px; font-weight: 500; fill: #D2D5E8; }
+      .pill-txt { font-size: 11px; font-weight: 600; fill: #E2E5F6; }
+      .foot-val { font-size: 13px; font-weight: 700; }
+      .foot-lbl { font-size: 11px; font-weight: 500; fill: #9EA2BE; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="680" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="680" rx="18" fill="url(#glow-iris)"/>
+  <rect width="1200" height="680" rx="18" fill="url(#glow-sky)"/>
+  <rect width="1200" height="680" rx="18" fill="url(#glow-good)"/>
+  <g stroke="#A5B4FC" stroke-opacity="0.045" stroke-width="1">
+    <path d="M0 80 H1200 M0 160 H1200 M0 240 H1200 M0 320 H1200 M0 400 H1200 M0 480 H1200 M0 560 H1200 M0 640 H1200"/>
+    <path d="M120 0 V680 M240 0 V680 M360 0 V680 M480 0 V680 M600 0 V680 M720 0 V680 M840 0 V680 M960 0 V680 M1080 0 V680"/>
+  </g>
+  <rect x="10" y="10" width="1180" height="660" rx="14" stroke="#818CF8" stroke-opacity="0.18" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="36" y="45" class="sans title">RAQS — 端到端量化研究与可信证据闭环</text>
+  <text x="36" y="67" class="sans subtitle">智能体负责假设规划与证据解读 · 确定性 Python 量化引擎独占所有计算、沙箱隔离与不可变回执</text>
+
+  <!-- Header Legend Pills -->
+  <g transform="translate(724, 30)">
+    <rect x="0" y="0" width="142" height="28" rx="14" fill="#1E1E32" stroke="#818CF8" stroke-opacity="0.45"/>
+    <circle cx="15" cy="14" r="4" fill="#818CF8"/>
+    <text x="27" y="18" class="sans pill-txt">智能体层 (studio/)</text>
+
+    <rect x="152" y="0" width="138" height="28" rx="14" fill="#1E1E32" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <circle cx="167" cy="14" r="4" fill="#38BDF8"/>
+    <text x="179" y="18" class="sans pill-txt">量化引擎 (raqs/)</text>
+
+    <rect x="300" y="0" width="140" height="28" rx="14" fill="#142622" stroke="#10B981" stroke-opacity="0.55"/>
+    <circle cx="315" cy="14" r="4" fill="#10B981"/>
+    <text x="327" y="18" class="sans pill-txt">证据与封存门禁</text>
+  </g>
+
+  <!-- LEFT COLUMN -->
+  <path d="M50 100 H236 C240.4 100 244 103.6 244 108 V292 L230 306 H44 C39.6 306 36 302.4 36 298 V114 L50 100 Z" fill="#171728" stroke="#818CF8" stroke-opacity="0.42" stroke-width="1.4"/>
+  <text x="54" y="130" class="sans card-title">1. 研究员输入</text>
+  <text x="54" y="149" class="sans card-sub">自然语言假设与原始研报</text>
+  <line x1="54" y1="162" x2="226" y2="162" stroke="#818CF8" stroke-opacity="0.18"/>
+  <g class="sans item">
+    <circle cx="60" cy="184" r="3" fill="#818CF8"/><text x="72" y="188">交易假设与策略研究问题</text>
+    <circle cx="60" cy="212" r="3" fill="#818CF8"/><text x="72" y="216">券商 PDF 与 SEC 10-Q 财报</text>
+    <circle cx="60" cy="240" r="3" fill="#818CF8"/><text x="72" y="244">网页快照 (SearXNG / Jina)</text>
+    <circle cx="60" cy="268" r="3" fill="#818CF8"/><text x="72" y="272">追问质疑与旁路复核</text>
+  </g>
+
+  <path d="M50 364 H236 C240.4 364 244 367.6 244 372 V546 L230 560 H44 C39.6 560 36 556.4 36 552 V378 L50 364 Z" fill="#142126" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.4"/>
+  <text x="54" y="394" class="sans card-title">研究员终审控制</text>
+  <text x="54" y="413" class="sans card-sub">冻结契约与采用决策权</text>
+  <line x1="54" y1="426" x2="226" y2="426" stroke="#10B981" stroke-opacity="0.22"/>
+  <g class="sans item">
+    <circle cx="60" cy="448" r="3" fill="#10B981"/><text x="72" y="452">先冻结度量协议再跑试验</text>
+    <circle cx="60" cy="476" r="3" fill="#10B981"/><text x="72" y="480">1.5x–2x 交易成本压力规则</text>
+    <circle cx="60" cy="504" r="3" fill="#10B981"/><text x="72" y="508">一次性样本外解锁授权</text>
+    <circle cx="60" cy="532" r="3" fill="#10B981"/><text x="72" y="536">技能与策略显式采用/回滚</text>
+  </g>
+
+  <!-- CENTER TOP: Studio -->
+  <rect x="284" y="100" width="632" height="206" rx="14" fill="#151526" stroke="#818CF8" stroke-opacity="0.48" stroke-width="1.5"/>
+  <text x="304" y="128" class="sans plane-title" fill="#A5B4FC">2. 智能体与协作编排平面 · studio/ (Node.js 24 · pi-durable)</text>
+  <text x="790" y="128" class="mono" font-size="11" fill="#818CF8">零 LLM 手算数值</text>
+
+  <rect x="304" y="146" width="188" height="142" rx="10" fill="#1E1E34" stroke="#818CF8" stroke-opacity="0.28"/>
+  <text x="318" y="170" class="sans card-title">Plan 与量化投委会 DAG</text>
+  <text x="318" y="191" class="sans card-sub">持久化多角色分工</text>
+  <text x="318" y="216" class="sans item">• 因子研究员 (仅搜索集)</text>
+  <text x="318" y="236" class="sans item">• 风控与成本独立审查员</text>
+  <text x="318" y="256" class="sans item">• 独立盲审量化审计员</text>
+  <text x="318" y="276" class="sans item">• 组合构建与推广席位</text>
+
+  <rect x="506" y="146" width="188" height="142" rx="10" fill="#1E1E34" stroke="#818CF8" stroke-opacity="0.28"/>
+  <text x="520" y="170" class="sans card-title">分级记忆与上下文压缩</text>
+  <text x="520" y="191" class="sans card-sub">长程研究不丢事实</text>
+  <text x="520" y="216" class="sans item">• 97.7% 微压缩缩减</text>
+  <text x="520" y="236" class="sans item">• 无损归档句柄召回</text>
+  <text x="520" y="256" class="sans item">• 自适应作用域记忆 (100%)</text>
+  <text x="520" y="276" class="sans item">• 四路统一密钥脱敏清洗</text>
+
+  <rect x="708" y="146" width="188" height="142" rx="10" fill="#1E1E34" stroke="#818CF8" stroke-opacity="0.28"/>
+  <text x="722" y="170" class="sans card-title">双层 RSI 自我演进</text>
+  <text x="722" y="191" class="sans card-sub">工作方法独立验证</text>
+  <text x="722" y="216" class="sans item">• 四桶保护用例回放选择</text>
+  <text x="722" y="236" class="sans item">• 四臂消融减法门禁</text>
+  <text x="722" y="256" class="sans item">• 技能精准路由 (100% R@1)</text>
+  <text x="722" y="276" class="sans item">• 漂移自动标定重验</text>
+
+  <!-- UNIX SOCKET BAR -->
+  <rect x="284" y="318" width="632" height="34" rx="17" fill="url(#socket-grad)" stroke="#38BDF8" stroke-opacity="0.52" stroke-width="1.2"/>
+  <text x="600" y="339" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#E0F2FE">⇄  本机私有 Unix Domain Socket (JSON-RPC) · 冻结协议与不可变结构化证据回执  ⇄</text>
+
+  <!-- CENTER BOTTOM: Engine -->
+  <rect x="284" y="364" width="632" height="196" rx="14" fill="#111927" stroke="#38BDF8" stroke-opacity="0.48" stroke-width="1.5"/>
+  <text x="304" y="392" class="sans plane-title" fill="#7DD3FC">3. 确定性量化计算与证据平面 · raqs/ (Python 3.12+)</text>
+  <text x="772" y="392" class="mono" font-size="11" fill="#38BDF8">FAIL-CLOSED 强隔离</text>
+
+  <rect x="304" y="408" width="188" height="136" rx="10" fill="#162235" stroke="#38BDF8" stroke-opacity="0.28"/>
+  <text x="318" y="432" class="sans card-title">PIT 底座与 L0–L4 检索</text>
+  <text x="318" y="452" class="sans card-sub">双时态行情与财报树导航</text>
+  <text x="318" y="476" class="sans item">• effective_at / available_at</text>
+  <text x="318" y="496" class="sans item">• L0 DuckDB 精确分析 SQL</text>
+  <text x="318" y="516" class="sans item">• 本地 MLX Hybrid+ &amp; L1</text>
+  <text x="318" y="536" class="sans item">• BaoStock / AkShare / 模拟</text>
+
+  <rect x="506" y="408" width="188" height="136" rx="10" fill="#162235" stroke="#38BDF8" stroke-opacity="0.28"/>
+  <text x="520" y="432" class="sans card-title">9 层操作系统沙箱</text>
+  <text x="520" y="452" class="sans card-sub">自定义代码原生隔离</text>
+  <text x="520" y="476" class="sans item">• macOS Seatbelt / bwrap</text>
+  <text x="520" y="496" class="sans item">• 断网 / 最小只读挂载</text>
+  <text x="520" y="516" class="sans item">• 逐日因果前缀回放防泄露</text>
+  <text x="520" y="536" class="sans item">• 温热 Zygote 隔离进程池</text>
+
+  <rect x="708" y="408" width="188" height="136" rx="10" fill="#162235" stroke="#38BDF8" stroke-opacity="0.28"/>
+  <text x="722" y="432" class="sans card-title">Qlib ↔ Cerebro 双引擎</text>
+  <text x="722" y="452" class="sans card-sub">向量化与逐笔成交互验</text>
+  <text x="722" y="476" class="sans item">• 2.3e-8 终值净值偏差</text>
+  <text x="722" y="496" class="sans item">• 10 种机构级组合优化器</text>
+  <text x="722" y="516" class="sans item">• 印花税 + sqrt_adv 冲击</text>
+  <text x="722" y="536" class="sans item">• 退市清算与停牌约束</text>
+
+  <!-- RIGHT COLUMN -->
+  <path d="M970 100 H1156 C1160.4 100 1164 103.6 1164 108 V292 L1150 306 H964 C959.6 306 956 302.4 956 298 V114 L970 100 Z" fill="#142622" stroke="#10B981" stroke-opacity="0.58" stroke-width="1.5"/>
+  <text x="974" y="130" class="sans card-title" fill="#6EE7B7">4. 封存样本外门禁</text>
+  <text x="974" y="149" class="sans card-sub">硬性反 p-hacking 防线</text>
+  <line x1="974" y1="162" x2="1146" y2="162" stroke="#10B981" stroke-opacity="0.26"/>
+  <g class="sans item">
+    <circle cx="980" cy="184" r="3" fill="#10B981"/><text x="992" y="188">防篡改 trial_ledger 账本</text>
+    <circle cx="980" cy="212" r="3" fill="#10B981"/><text x="992" y="216">DSR / PBO / Holm 校正</text>
+    <circle cx="980" cy="240" r="3" fill="#10B981"/><text x="992" y="244">一次性封存 OOS 硬锁</text>
+    <circle cx="980" cy="268" r="3" fill="#F59E0B"/><text x="992" y="272">诚实拒收 abstain_no_edge</text>
+  </g>
+
+  <path d="M970 364 H1156 C1160.4 364 1164 367.6 1164 372 V546 L1150 560 H964 C959.6 560 956 556.4 956 552 V378 L970 364 Z" fill="#171728" stroke="#818CF8" stroke-opacity="0.48" stroke-width="1.4"/>
+  <text x="974" y="394" class="sans card-title">5. 可溯源成果交付</text>
+  <text x="974" y="413" class="sans card-sub">不可变发布与版本化资产</text>
+  <line x1="974" y1="426" x2="1146" y2="426" stroke="#818CF8" stroke-opacity="0.22"/>
+  <g class="sans item">
+    <circle cx="980" cy="448" r="3" fill="#818CF8"/><text x="992" y="452">不可变研究报告与证据链</text>
+    <circle cx="980" cy="476" r="3" fill="#38BDF8"/><text x="992" y="480">PIT 因子 IC 与逐笔 K 线图</text>
+    <circle cx="980" cy="504" r="3" fill="#10B981"/><text x="992" y="508">已采用策略与前瞻跟踪</text>
+    <circle cx="980" cy="532" r="3" fill="#A5B4FC"/><text x="992" y="536">可复用研究技能与记忆</text>
+  </g>
+
+  <!-- Directional Arrows -->
+  <line x1="244" y1="203" x2="278" y2="203" stroke="#818CF8" stroke-width="2" marker-end="url(#arrow-iris)"/>
+  <line x1="244" y1="462" x2="278" y2="462" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-good)"/>
+  <line x1="600" y1="306" x2="600" y2="316" stroke="#818CF8" stroke-width="2"/>
+  <line x1="600" y1="352" x2="600" y2="362" stroke="#38BDF8" stroke-width="2"/>
+  <line x1="916" y1="203" x2="950" y2="203" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-good)"/>
+  <line x1="916" y1="462" x2="950" y2="462" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-sky)"/>
+  <line x1="1060" y1="306" x2="1060" y2="358" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-good)"/>
+
+  <!-- Footer Strip -->
+  <rect x="36" y="588" width="1128" height="60" rx="12" fill="#141423" stroke="#818CF8" stroke-opacity="0.22"/>
+  <g transform="translate(56, 602)">
+    <text x="0" y="13" class="mono foot-val" fill="#34D399">0/4 → 4/4 · -87.4% Token</text>
+    <text x="0" y="31" class="sans foot-lbl">L0 DuckDB 分析 SQL 对照 A/B</text>
+
+    <line x1="262" y1="-2" x2="262" y2="34" stroke="#818CF8" stroke-opacity="0.2"/>
+    <text x="282" y="13" class="mono foot-val" fill="#7DD3FC">13/13 Rank #1 · 5/8 → 8/8</text>
+    <text x="282" y="31" class="sans foot-lbl">SEC 10-Q 本地 MLX 与 PageIndex L1</text>
+
+    <line x1="564" y1="-2" x2="564" y2="34" stroke="#818CF8" stroke-opacity="0.2"/>
+    <text x="584" y="13" class="mono foot-val" fill="#A5B4FC">2.3e-8 终值净值偏差</text>
+    <text x="584" y="31" class="sans foot-lbl">607 股动态 PIT 面板双引擎复算</text>
+
+    <line x1="846" y1="-2" x2="846" y2="34" stroke="#818CF8" stroke-opacity="0.2"/>
+    <text x="866" y="13" class="mono foot-val" fill="#6EE7B7">100% 本地 · Apache-2.0</text>
+    <text x="866" y="31" class="sans foot-lbl">零云端托管 · Fail-closed 原生沙箱</text>
+  </g>
+</svg>

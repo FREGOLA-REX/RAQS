@@ -1,0 +1,34 @@
+.invocation-picker { position: absolute; z-index: 6; left: 0; right: 0; bottom: calc(100% + 8px); display: flex; flex-direction: column; max-width: 780px; max-height: min(440px, 56dvh, var(--invocation-space, 56dvh)); margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow-float); animation: invocation-open 150ms var(--ease); }
+.invocation-head { flex: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 13px 14px 11px 16px; }
+.invocation-head h3 { margin: 0; font-size: 0.8125rem; font-weight: 600; line-height: 1.25rem; }
+.invocation-head p { margin: 1px 0 0; font-size: 0.71875rem; color: var(--text-3); line-height: 1.125rem; }
+.invocation-head > .icon-button { flex: none; min-width: 28px; min-height: 28px; }
+.invocation-options { flex: 1 1 auto; min-height: 0; position: relative; padding: 3px 6px 7px; max-height: min(280px, 34dvh); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; outline-offset: -2px; }
+.invocation-option { display: flex; align-items: flex-start; gap: 11px; width: 100%; min-width: 0; padding: 10px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--text); text-align: left; cursor: pointer; transition: background var(--dur-hover) var(--ease), border-color var(--dur-hover) var(--ease); }
+@media (hover: hover) { .invocation-option:hover { background: var(--fill-hover); } }
+.invocation-option[aria-selected="true"] { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 16%, transparent); }
+.invocation-face { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; }
+.invocation-skill { background: var(--surface-2); color: var(--accent); box-shadow: inset 0 0 0 1px var(--line); }
+.invocation-option-body { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; }
+.invocation-option-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 8px; }
+.invocation-option-title strong { font-size: 0.8125rem; font-weight: 500; line-height: 1.25rem; overflow-wrap: anywhere; }
+.invocation-kind { font-size: 0.625rem; line-height: 1rem; color: var(--text-3); }
+.invocation-description { font-size: 0.75rem; line-height: 1.125rem; color: var(--text-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.invocation-option > svg { flex: none; margin-top: 4px; color: var(--text-3); opacity: 0; }
+.invocation-option[aria-selected="true"] > svg { opacity: 1; }
+@media (hover: hover) { .invocation-option:hover > svg { opacity: 1; } }
+.invocation-feedback { overflow-y: auto; display: flex; align-items: center; gap: 10px; min-height: 80px; padding: 16px; font-size: 0.75rem; line-height: 1.1875rem; color: var(--text-2); }
+.invocation-feedback > svg { flex: none; color: var(--text-3); }
+.invocation-feedback strong { font-size: 0.75rem; font-weight: 500; color: var(--text); }
+.invocation-feedback p { margin: 4px 0 0; }
+.invocation-failure, .invocation-empty { align-items: flex-start; }
+.invocation-failure .button { margin-top: 10px; }
+.invocation-failure details { margin-top: 8px; font-size: 0.6875rem; }
+.invocation-failure .error { margin: 6px 0 0; }
+.invocation-foot { flex: none; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px 12px; padding: 9px 16px; border-top: 1px solid var(--line); color: var(--text-3); background: var(--surface-2); font-size: 0.65625rem; line-height: 1.0625rem; }
+.invocation-foot > span { flex: 1; min-width: min(180px, 100%); }
+.invocation-foot > button { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 2px 0; border: 0; background: transparent; color: var(--text-2); font-size: 0.6875rem; cursor: pointer; }
+@media (hover: hover) { .invocation-foot > button:hover { color: var(--text); } }
+.invocation-foot kbd { padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--text-3); font-family: inherit; font-size: 0.625rem; }
+@keyframes invocation-open { from { opacity: .65; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .invocation-picker { animation: none; } .invocation-option { transition: none; } }

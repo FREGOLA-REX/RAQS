@@ -1,0 +1,12 @@
+{
+  "enabled": [
+    "research",
+    "optimization",
+    "collaboration",
+    "evolution",
+    "model_training",
+    "sealed_evaluation"
+  ],
+  "embedding_model": "jinaai/jina-embeddings-v5-text-small-retrieval-mlx",
+  "rerank_model": "jinaai/jina-reranker-v3.5-mlx"
+}

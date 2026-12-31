@@ -1,0 +1,44 @@
+[
+ {"id": "value", "title": "价值因子在 A 股的再检验：BP 与 EP 的分化（模拟报告）", "sections": [
+  {"title": "摘要", "text": "检验账面市值比 BP 与盈利收益率 EP 两个价值指标。2017 年至 2025 年 BP 多空组合年化收益仅 1.2%，EP 为 4.6%；价值因子在 2019 年至 2020 年成长股行情中大幅回撤。", "summary": "Summary of a simulated report re-testing value in A-shares: book-to-price earns only 1.2% a year long-short from 2017 to 2025 against 4.6% for earnings yield, and value drew down sharply in the 2019-2020 growth rally."},
+  {"title": "数据与方法", "text": "全 A 股剔除金融行业，月度调仓，按 BP、EP 分十组，行业中性化处理，市值加权。", "summary": "Method: all A-shares excluding financials, monthly deciles by BP and EP, industry-neutralised and value-weighted."},
+  {"title": "主要结果", "text": "表 8：BP 多空年化 1.2%，最大回撤 -31%；EP 多空年化 4.6%，最大回撤 -18%；两者相关系数 0.54。", "summary": "Results table: BP long-short 1.2% a year with a -31% drawdown, EP 4.6% with -18%, correlation 0.54."},
+  {"title": "稳健性检验", "text": "使用滚动 12 个月盈利替代最新年报盈利，EP 表现进一步提升；剔除亏损股后 BP 改善有限。", "summary": "Robustness: trailing twelve-month earnings improve EP further; excluding loss-makers helps BP little."},
+  {"title": "风险提示", "text": "价值陷阱与行业周期会导致长期跑输；会计准则变化影响账面价值可比性。", "summary": "Risks: value traps and industry cycles cause long underperformance, and accounting changes affect book value comparability."}]},
+ {"id": "quality", "title": "质量因子：ROE 稳定性与盈利质量（模拟报告）", "sections": [
+  {"title": "摘要", "text": "以过去 12 个季度 ROE 的均值除以其标准差衡量盈利稳定性。高稳定性组合年化超额 5.1%，在市场下跌月份平均跑赢 1.4 个百分点，具有防御属性。", "summary": "Summary of a simulated report on quality: ROE stability, the mean over twelve quarters divided by its standard deviation, earns 5.1% excess a year and beats the market by 1.4 points in down months."},
+  {"title": "数据与方法", "text": "全 A 股，季度财报公布后滞后一个月使用，月度调仓，前 20% 等权组合对比全市场等权。", "summary": "Method: all A-shares, financial reports used one month after publication, monthly rebalancing of the top 20% equally weighted against the equal-weight market."},
+  {"title": "主要结果", "text": "表 9：高稳定性组合年化收益 10.3%，基准 5.2%；应计利润高的股票未来收益显著更低，年化差 3.0%。", "summary": "Results table: the stable-ROE portfolio returns 10.3% a year against 5.2%; high-accrual stocks earn 3.0% a year less."},
+  {"title": "稳健性检验", "text": "改用 8 个或 16 个季度窗口，结论稳定；与低波动因子相关系数 0.41。", "summary": "Robustness: eight- or sixteen-quarter windows give the same result; correlation with low volatility is 0.41."},
+  {"title": "风险提示", "text": "财务数据存在披露滞后与修订；质量因子在投机行情中跑输。", "summary": "Risks: financial data is reported late and revised, and quality lags in speculative markets."}]},
+ {"id": "size", "title": "小市值效应与壳价值的消退（模拟报告）", "sections": [
+  {"title": "摘要", "text": "2016 年以前 A 股最小市值十分位组合年化超额超过 20%，主要来自壳价值；注册制改革后壳价值下降，2021 年至 2025 年小市值超额收益降至年化 6% 且波动显著增大。", "summary": "Summary of a simulated report on the small-cap effect: the smallest decile earned over 20% excess a year before 2016, largely shell value; after the registration reform it fell to 6% from 2021 to 2025 with much higher volatility."},
+  {"title": "数据与方法", "text": "按流通市值分十组，剔除 ST 与次新股，月度调仓，比较 2010 至 2016 年与 2021 至 2025 年两个阶段。", "summary": "Method: deciles by free-float market cap excluding ST and recent listings, monthly rebalancing, comparing 2010-2016 with 2021-2025."},
+  {"title": "主要结果", "text": "表 10：第一阶段最小组年化超额 21.4%，第二阶段 6.1%；第二阶段最大回撤 -38%，2024 年初单月下跌 19%。", "summary": "Results table: smallest decile excess 21.4% a year in the first period and 6.1% in the second, with a -38% drawdown and a 19% one-month fall in early 2024."},
+  {"title": "稳健性检验", "text": "控制流动性后小市值超额收益下降约一半；退市新规后极小市值股票风险上升。", "summary": "Robustness: controlling for liquidity halves the small-cap excess, and the new delisting rules raise the risk of the smallest stocks."},
+  {"title": "风险提示", "text": "小市值股票流动性差、退市风险高，容量有限。", "summary": "Risks: small caps are illiquid, face delisting risk and have limited capacity."}]},
+ {"id": "sue", "title": "业绩超预期与公告后漂移（模拟报告）", "sections": [
+  {"title": "摘要", "text": "以标准化未预期盈余 SUE 衡量业绩超预期。SUE 最高组在公告后 60 个交易日累计超额收益 3.8%，最低组 -2.9%，漂移在中小市值股票中更明显。", "summary": "Summary of a simulated report on earnings surprise: the highest standardised unexpected earnings group drifts 3.8% in the 60 sessions after the announcement and the lowest -2.9%, more strongly in small and mid caps."},
+  {"title": "数据与方法", "text": "SUE 定义为本季度盈利与去年同期之差除以过去 8 个季度差值的标准差；以公告日后第一个交易日开盘建仓。", "summary": "Method: SUE is this quarter's earnings minus last year's, divided by the standard deviation of that change over eight quarters; positions open at the first session after the announcement."},
+  {"title": "主要结果", "text": "表 11：SUE 多空组合公告后 60 日累计超额 6.7%，年化信息比率 1.3；业绩预告提前披露会削弱正式公告的漂移。", "summary": "Results table: the SUE long-short spread earns 6.7% over 60 sessions at an information ratio of 1.3; early earnings previews weaken the drift at the formal announcement."},
+  {"title": "稳健性检验", "text": "剔除公告日当天的跳空收益后，漂移仍有 4.9%；换用分析师一致预期计算超预期，结论相近。", "summary": "Robustness: excluding the announcement-day gap leaves 4.9% of drift, and analyst consensus surprises give similar results."},
+  {"title": "风险提示", "text": "财报公告集中在特定月份，组合换手和容量随季节波动。", "summary": "Risks: announcements cluster in some months, so turnover and capacity vary with the season."}]},
+ {"id": "crowd", "title": "因子拥挤度与因子崩溃风险（模拟报告）", "sections": [
+  {"title": "摘要", "text": "我们以因子多头组合的估值价差、换手率和成对相关性构建拥挤度指标。拥挤度处于历史 90% 分位以上时，动量因子随后三个月出现大幅回撤的概率升至 45%。", "summary": "Summary of a simulated report on factor crowding: a crowding index from valuation spread, turnover and pairwise correlation of a factor's long leg; above its 90th percentile, momentum suffers a large drawdown in the next three months 45% of the time."},
+  {"title": "数据与方法", "text": "对动量、价值、低波动、小市值四个因子分别计算拥挤度，滚动三年分位数标准化。", "summary": "Method: crowding computed for momentum, value, low volatility and size, standardised to rolling three-year percentiles."},
+  {"title": "主要结果", "text": "表 12：高拥挤状态下动量因子未来三个月平均收益 -2.1%，正常状态 +1.3%；低波动因子拥挤时回撤概率 31%。", "summary": "Results table: momentum averages -2.1% over three months when crowded against +1.3% otherwise; crowded low volatility draws down 31% of the time."},
+  {"title": "稳健性检验", "text": "只用换手率单一指标，预测能力下降约一半；拥挤度信号在 2024 年初小市值崩溃前一个月已经触发。", "summary": "Robustness: turnover alone loses about half the predictive power, and the signal fired a month before the early-2024 small-cap crash."},
+  {"title": "风险提示", "text": "拥挤度指标阈值存在样本内选择偏差；高拥挤可以持续较长时间。", "summary": "Risks: the crowding threshold carries in-sample selection bias, and crowding can persist for a long time."}]},
+ {"id": "turn", "title": "异常换手率与投资者情绪（模拟报告）", "sections": [
+  {"title": "摘要", "text": "异常换手率定义为近 20 日平均换手率除以过去一年平均换手率。异常换手最高组未来一个月收益显著偏低，月均跑输 1.1%，反映散户过度交易。", "summary": "Summary of a simulated report on abnormal turnover: 20-day average turnover over its one-year average; the highest group underperforms by 1.1% a month, a sign of retail overtrading."},
+  {"title": "数据与方法", "text": "全 A 股剔除次新股与 ST，月度分五组，比较等权与市值加权两种方式。", "summary": "Method: all A-shares excluding recent listings and ST, monthly quintiles, equal- and value-weighted."},
+  {"title": "主要结果", "text": "表 13：等权多空组合年化收益 12.8%，市值加权 7.4%；与反转因子相关系数 0.36，与小市值相关系数 0.22。", "summary": "Results table: the equal-weight long-short spread earns 12.8% a year and the value-weighted 7.4%; correlation with reversal is 0.36 and with size 0.22."},
+  {"title": "稳健性检验", "text": "成交量放大后股价是否继续上涨取决于放量前的趋势：上涨趋势中放量更容易随后回落。", "summary": "Robustness: whether prices keep rising after volume surges depends on the prior trend; surges in uptrends are more often followed by declines."},
+  {"title": "风险提示", "text": "情绪类因子在政策刺激行情中可能短期失效。", "summary": "Risks: sentiment factors can fail briefly in policy-driven rallies."}]},
+ {"id": "north", "title": "北向资金流向的选股信号（模拟报告）", "sections": [
+  {"title": "摘要", "text": "以过去 20 日北向资金持股比例变化选股，增持最多组合年化超额 6.5%。2024 年 8 月起交易所停止披露每日个股北向数据，信号更新频率被迫降为季度。", "summary": "Summary of a simulated report on northbound flows: stocks with the largest 20-day rise in northbound holdings earn 6.5% excess a year; daily per-stock disclosure stopped in August 2024, so the signal became quarterly."},
+  {"title": "数据与方法", "text": "样本为陆股通标的，每 20 个交易日调仓，持有增持比例最高的 30 只股票等权。", "summary": "Method: Stock Connect eligible stocks, rebalanced every 20 sessions into the 30 with the largest increase in northbound holdings, equally weighted."},
+  {"title": "主要结果", "text": "表 14：2017 年至 2024 年 7 月年化超额 6.5%，信息比率 1.1；改为季度数据后年化超额降至 2.2%。", "summary": "Results table: 6.5% excess a year at an information ratio of 1.1 from 2017 to July 2024; quarterly data cuts it to 2.2%."},
+  {"title": "稳健性检验", "text": "剔除指数调整日前后的被动资金流后，信号略有增强。", "summary": "Robustness: removing passive flows around index rebalances strengthens the signal slightly."},
+  {"title": "风险提示", "text": "披露规则变化使历史信号不可复现；外资流向受汇率与全球风险偏好影响。", "summary": "Risks: the disclosure change makes the historical signal irreproducible, and foreign flows follow currency moves and global risk appetite."}]}
+]

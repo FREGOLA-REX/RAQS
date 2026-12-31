@@ -1,0 +1,38 @@
+.learn-path { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; padding: 0; margin: 4px 0 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.learn-path li { display: flex; align-items: flex-start; gap: 8px; min-width: 0; padding: 12px; }
+.learn-path li + li { border-left: 1px solid var(--line); }
+.learn-path li > svg { flex: none; margin-top: 2px; color: var(--accent); }
+.learn-path li > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.learn-path span { color: var(--text-3); font-size: 0.71875rem; }
+.learn-path strong { font-size: 0.75rem; line-height: 1.5; font-weight: 500; overflow-wrap: anywhere; }
+@container (max-width:700px) { .learn-path { grid-template-columns: repeat(2,minmax(0,1fr)); } .learn-path li:nth-child(3) { border-left: 0; } .learn-path li:nth-child(n+3) { border-top: 1px solid var(--line); } }
+
+/* The learning overview as three shares, each in its own unit (platform design §164). */
+.learn-shares { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 4px 0 6px; }
+.learn-share { --strong: var(--accent); display: flex; flex-direction: column; gap: 9px; min-width: 0; padding: 14px 16px; border: 1px solid var(--line-subtle); border-radius: 14px; background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 5%, var(--surface)), var(--surface) 65%); }
+.learn-share h3 { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 0.75rem; font-weight: 500; color: var(--text-2); }
+.learn-share h3 svg { color: var(--text-3); }
+.learn-share > p { margin: 0; font-family: var(--font-display); font-size: 0.96875rem; line-height: 1.35; color: var(--text); }
+.learn-share-bar { display: flex; gap: 2px; height: 8px; overflow: hidden; border-radius: 999px; background: var(--fill-hover); }
+.learn-share-bar > span { min-width: 6px; border-radius: 999px; animation: learn-grow var(--dur-enter) var(--ease) both; transform-origin: left; }
+@keyframes learn-grow { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .learn-share-bar > span { animation: none; } }
+.learn-share .strong { --tone: var(--strong); }
+.learn-share .mid { --tone: color-mix(in srgb, var(--strong) 45%, var(--surface)); }
+.learn-share .good { --tone: var(--good); }
+.learn-share .warn { --tone: var(--warn); }
+.learn-share .bad { --tone: var(--bad); }
+.learn-share .quiet { --tone: color-mix(in srgb, var(--text) 14%, transparent); }
+.learn-share-bar > span { background: var(--tone); }
+.learn-share dl { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: 0.75rem; }
+.learn-share dl > div { display: flex; align-items: center; gap: 5px; }
+.learn-share dt { display: inline-flex; align-items: center; gap: 5px; color: var(--text-2); }
+.learn-share dd { margin: 0; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.learn-share .swatch { width: 8px; height: 8px; border-radius: 3px; background: var(--tone); }
+@container (max-width: 700px) { .learn-shares { grid-template-columns: minmax(0, 1fr); } }
+
+/* Work learned changes are checked against (§216): one line each, its remove action at the end. */
+.learn-case { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.learn-case:first-of-type { border-top: 0; }
+.learn-case-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.learn-case-title { overflow-wrap: anywhere; white-space: normal; line-height: 1.4; }

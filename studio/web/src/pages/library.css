@@ -1,0 +1,58 @@
+/* A source's original page beside its extracted text (platform design §161): the browser's own PDF viewer, opened at the
+   section's first page, tall enough to read a page without scrolling the frame. */
+.original-page { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.original-page iframe { width: 100%; height: min(82vh, 980px); border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.original-page figcaption { font-size: 0.75rem; line-height: 1.5; }
+/* A dataset's lead figures (platform design §164). */
+.dataset-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
+.dataset-stats > div { --tone: var(--hue-source); display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 14px 16px; border: 1px solid var(--line-subtle); border-radius: 14px; background: linear-gradient(160deg, color-mix(in srgb, var(--tone) 6%, var(--surface)), var(--surface) 70%); box-shadow: var(--shadow); }
+.dataset-stats > div.good { --tone: var(--good); }
+.dataset-stats > div.warn { --tone: var(--warn); }
+.dataset-stats dt { font-size: 0.75rem; color: var(--text-3); }
+.dataset-stats dd { margin: 0; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.875rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.dataset-stats > div.good dd { color: var(--good); }
+.dataset-stats > div.warn dd { color: var(--warn); }
+.dataset-stats span { font-size: 0.75rem; color: var(--text-2); overflow-wrap: anywhere; }
+@media (max-width: 900px) { .dataset-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* A dataset's stocks, each a way into its chart (§168). */
+.dataset-stocks-note { margin: 0 0 10px; }
+.dataset-stocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
+.dataset-stock { padding: 6px 10px; border: 1px solid var(--line-subtle); border-radius: 8px; background: var(--surface); font-size: 0.78125rem; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; transition: border-color var(--dur-hover) var(--ease), background var(--dur-hover) var(--ease); }
+@media (hover: hover) { .dataset-stock:hover { border-color: color-mix(in srgb, var(--hue-source) 45%, var(--line-subtle)); background: color-mix(in srgb, var(--hue-source) 6%, var(--surface)); text-decoration: none; } }
+.dataset-stocks-search { width: 200px; }
+/* Where the data comes from (§169): one card per source, each data family with whether it keeps itself up to date. */
+.data-sources { margin-bottom: 18px; }
+.data-sources-title { margin: 0 0 10px; font-size: 0.8125rem; font-weight: 600; color: var(--text-2); }
+.data-source-grid > .card { margin: 0; }
+.data-source-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23.75rem), 1fr)); gap: 14px; align-items: start; }
+.data-source { --tone: var(--hue-source); background: linear-gradient(165deg, color-mix(in srgb, var(--tone) 6%, var(--surface)), var(--surface) 60%); }
+.data-source.simulated { --tone: var(--warn); }
+.data-source-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.data-source-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
+.data-source-icon { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 10px; color: var(--tone); background: color-mix(in srgb, var(--tone) 14%, var(--surface)); }
+.data-source-name { display: flex; flex: 1 1 min(100%, 10rem); flex-direction: column; gap: 1px; min-width: 0; }
+.data-source-name strong { font-size: 0.90625rem; }
+.data-source-provides { margin: 10px 0 12px; font-size: 0.8125rem; line-height: 1.55; }
+.data-source-families { display: flex; flex-direction: column; border-top: 1px solid var(--line-subtle); margin-bottom: 8px; }
+.data-family { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line-subtle); font-size: 0.78125rem; }
+.data-family-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+@media (hover: hover) { .data-family-name:hover { text-decoration: none; } }
+@media (hover: hover) { .data-family-name:hover .list-title { color: var(--accent); } }
+.data-family-update { display: flex; align-items: flex-start; gap: 10px; }
+.data-source-reference { padding: 6px 0; border-top: 1px solid var(--line-subtle); }
+/* An on/off switch (Base UI, §235): the state is the knob's side and the track's colour, never colour alone. */
+.switch { position: relative; flex: none; width: 34px; height: 20px; margin-top: 1px; padding: 0; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--text) 16%, transparent); cursor: pointer; transition: background var(--dur-hover) var(--ease); }
+.switch-thumb { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); transition: transform var(--dur) var(--ease); }
+.switch[data-checked] { background: var(--good); }
+.switch[data-checked] > .switch-thumb { transform: translateX(14px); }
+.switch[data-disabled] { opacity: 0.6; cursor: default; }
+/* A provider's lookups for agents (§190): what they can ask, cited, never measured on. */
+.data-source.lookups { --tone: var(--hue-agent); }
+.data-lookups { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line-subtle); font-size: 0.78125rem; }
+.data-lookups-title { font-size: 0.75rem; font-weight: 600; color: var(--text-2); }
+.data-lookups ul { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.data-lookups li strong { display: inline-block; min-width: 92px; }
+.data-key { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.data-key p { margin: 0; }
+.data-key-form { gap: 8px; }
+.data-key-form .input { flex: 1; min-width: 0; font-family: var(--mono); }

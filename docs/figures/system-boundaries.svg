@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 458" width="760" height="458" role="img" lang="zh-CN" aria-labelledby="title desc">
+<title id="title">Studio、研究引擎与两处持久化</title>
+<desc id="desc">浏览器向 Studio 发指令并读取快照和事件。Studio 使用 Pi Durable 保存执行事实，通过私有套接字调用 Python 引擎。研究引擎保存领域记录和文件。</desc>
+<defs><marker id="arrow" orient="auto-start-reverse" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5L0 7Z" fill="#3b6670"/></marker></defs>
+<style>
+text { font-family: 'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif; fill:#193b3c; }
+.title { font-size:26px; font-weight:650; }
+.name { font-size:19px; font-weight:620; }
+.note { font-size:16px; fill:#435e60; }
+.label { font-size:16px; fill:#244a51; }
+.edge { fill:none; stroke:#3b6670; stroke-width:2; stroke-linejoin:round; }
+.rail { stroke:#9daeb3; stroke-dasharray:4 5; }
+.node { fill:#eff6f4; stroke:#8baaa2; }
+.store { fill:#eff4fa; stroke:#9aaec7; }
+.choice { fill:#faf3e9; stroke:#bda57d; }
+</style>
+<rect width="760" height="458" fill="#fff"/>
+<text x="24" y="43" text-anchor="start" class="title">Studio、研究引擎与两处持久化</text>
+<path d="M24 60H736" stroke="#d4dfdc"/>
+<rect x="32" y="83" width="328" height="58" rx="8" class="node"/>
+<text x="196.0" y="108.0" text-anchor="middle" class="name">浏览器工作台</text>
+<text x="196.0" y="131.0" text-anchor="middle" class="note">会话、项目、策略、Artifacts</text>
+<path d="M196 145V203" class="edge" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="211" y="178" text-anchor="start" class="label">HTTP 请求、快照和事件</text>
+<rect x="32" y="209" width="328" height="70" rx="8" class="node"/>
+<text x="196.0" y="240.0" text-anchor="middle" class="name">Studio · TypeScript</text>
+<text x="196.0" y="263.0" text-anchor="middle" class="note">Agent、Plan、Work、Team、用户控制</text>
+<path d="M363 244H490" class="edge" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="426" y="229" text-anchor="middle" class="label">Pi Durable</text>
+<rect x="496" y="209" width="239" height="70" rx="8" class="store"/>
+<text x="615.5" y="240.0" text-anchor="middle" class="name">agent.sqlite</text>
+<text x="615.5" y="263.0" text-anchor="middle" class="note">会话、文档、任务和回执</text>
+<path d="M196 283V341" class="edge" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="211" y="316" text-anchor="start" class="label">私有 Unix socket</text>
+<rect x="32" y="347" width="328" height="70" rx="8" class="node"/>
+<text x="196.0" y="378.0" text-anchor="middle" class="name">研究引擎 · Python</text>
+<text x="196.0" y="401.0" text-anchor="middle" class="note">Study、计算、策略、版本与证据</text>
+<path d="M363 382H490" class="edge" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="426" y="367" text-anchor="middle" class="label">领域读写</text>
+<rect x="496" y="347" width="239" height="70" rx="8" class="store"/>
+<text x="615.5" y="378.0" text-anchor="middle" class="name">research.sqlite 与文件</text>
+<text x="615.5" y="401.0" text-anchor="middle" class="note">领域记录、数据及产物原件</text>
+</svg>

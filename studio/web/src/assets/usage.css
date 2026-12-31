@@ -1,0 +1,67 @@
+.usage-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: var(--text-3);
+  font-size: 0.6875rem;
+}
+.usage-heading button { font-size: 0.6875rem; }
+.usage-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin: 0;
+}
+.usage-metrics > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+.usage-metrics dt { color: var(--text-3); font-size: 0.6875rem; }
+.usage-metrics dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: calc(-.35px * var(--tighten));
+}
+.usage-meaning > div { margin-top: 6px; line-height: 1.7; }
+.usage-agents { display: flex; flex-direction: column; gap: 6px; }
+.usage-agents > span,
+.usage-assessments > span { color: var(--text-3); font-size: 0.6875rem; }
+.usage-agents > div { display: flex; gap: 6px 12px; flex-wrap: wrap; font-size: 0.75rem; }
+.usage-assessments {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+.usage-assessments ul { margin: 6px 0; padding-left: 18px; }
+.usage-assessments p { margin: 6px 0 0; }
+.usage-recent { font-size: 0.75rem; line-height: 1.7; }
+.usage-recent > span { color: var(--text-3); font-size: 0.6875rem; }
+.usage-recent ul { margin: 6px 0; padding-left: 18px; }
+.usage-recent p { margin: 6px 0; }
+.usage-observations a { overflow-wrap: anywhere; }
+.skill-usage-section {
+  margin: 22px 0 18px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  scroll-margin-block: 22px;
+}
+.skill-usage-section > .content-details { border: 0; }
+.skill-usage-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 5px; }
+.usage-observations { container-type: inline-size; }
+.usage-reading-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 18px; }
+.usage-access, .usage-outcomes { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+@container (min-width: 700px) {
+  .usage-reading-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 28px; }
+  .usage-outcomes { border-left: 1px solid var(--line); padding-left: 22px; }
+  .usage-outcomes .usage-assessments { border-top: 0; padding-top: 0; }
+}

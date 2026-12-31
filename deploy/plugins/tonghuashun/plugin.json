@@ -1,0 +1,23 @@
+{
+  "name": "Tonghuashun Financial Data",
+  "version": "0.2.0",
+  "description": "Connect Tonghuashun's Financial Data API for both interactive research lookups (MCP) and reproducible PIT dataset snapshots (direct REST via the ths-market connector on the Data page: unadjusted A-share/index/ETF daily bars, dividend & bonus cross-checks, 3-statement restatement layers anchored at report_date_ms, and trailing-1y LHB/limit-pool event pulses). Interactive MCP lookups remain citation references only; non-PIT endpoints (valuations/snapshot, financials/indicators, constituents/ths-stock-list, fund/portfolio/stock-history) are fail-closed for historical backtests, and /mcp/news is currently unavailable on server (HTTP 405).",
+  "userConfig": {
+    "api_key": { "description": "Your Tonghuashun Financial Data API key, from its API Key page. It is kept on this machine and sent only to Tonghuashun as the X-api-key header.", "sensitive": true }
+  },
+  "mcpServers": {
+    "meta": { "type": "http", "url": "https://fuyao.aicubes.cn/mcp/meta", "headers": { "X-api-key": "${user_config.api_key}" }, "description": "Find a security's exact code (thscode) by name, ticker or code, and list codes; the first step before any other lookup." },
+    "a-share": { "type": "http", "url": "https://fuyao.aicubes.cn/mcp/a-share", "headers": { "X-api-key": "${user_config.api_key}" }, "description": "A-share quotes and daily history, valuation snapshots (current_only), adjustment events, income statements, balance sheets, cash flows and indicators (unverified), limit-up/down/break pools and dragon-tiger lists (trailing 1 year)." },
+    "a-share-index": { "type": "http", "url": "https://fuyao.aicubes.cn/mcp/a-share-index", "headers": { "X-api-key": "${user_config.api_key}" }, "description": "Tonghuashun (.TI) and standard (.SH/.SZ) index quotes and history, index catalogues, and current members (current_only; not PIT historical constituents)." },
+    "news": { "type": "http", "url": "https://fuyao.aicubes.cn/mcp/news", "headers": { "X-api-key": "${user_config.api_key}" }, "description": "Financial news and announcements (note: /mcp/news currently returns HTTP 405 unmounted on server; disabled in direct REST PIT ingestion)." },
+    "fund": { "type": "http", "url": "https://fuyao.aicubes.cn/mcp/fund", "headers": { "X-api-key": "${user_config.api_key}" }, "description": "ETF daily history, fund NAV, and latest mutual fund holdings with publish_date_ms (stock-history omits publish_date_ms and is fail-closed for backtests)." }
+  },
+  "skills": ["skills/tonghuashun-lookup"],
+  "connectors": { "Research Assistant": ["meta", "a-share", "a-share-index", "news", "fund"] },
+  "mounts": { "Research Assistant": ["Tonghuashun lookups"] },
+  "examples": [
+    "What were Kweichow Moutai's last four quarterly profits? Cite the report periods.",
+    "Which boards and concepts is CATL in, and what news moved it this week?",
+    "List today's limit-up stocks and the reasons given for their moves."
+  ]
+}

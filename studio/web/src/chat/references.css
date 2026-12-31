@@ -1,0 +1,15 @@
+/* @ references (platform design §134): the picker's kind headings, the references a draft holds, and a reference in a
+   sent message, each the object's name with its kind's icon. Neutral, thin-lined chips; only hover takes the accent. */
+.reference-group { padding: 9px 10px 3px; font-size: 0.6875rem; line-height: 1rem; font-weight: 600; color: var(--text-3); }
+.reference-option { padding-top: 7px; padding-bottom: 7px; }
+.reference-option .invocation-face { width: 28px; height: 28px; border-radius: 8px; }
+.reference-option .invocation-description { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reference-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 2px 0; }
+.reference-chip { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 0 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 0.78125rem; line-height: 1.25rem; text-decoration: none; vertical-align: baseline; white-space: nowrap; }
+.reference-chip > svg { flex: none; color: var(--text-3); }
+.reference-chip > span { overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
+.reference-chip > button { display: grid; place-items: center; width: 16px; height: 16px; margin-right: -3px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--text-3); cursor: pointer; }
+@media (hover: hover) { .reference-chip > button:hover { background: var(--fill-hover); color: var(--text); } }
+@media (hover: hover) { a.reference-chip:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); } }
+@media (hover: hover) { a.reference-chip:hover > svg { color: var(--accent); } }
+.bubble a.reference-chip { margin: 0 1px; white-space: normal; }

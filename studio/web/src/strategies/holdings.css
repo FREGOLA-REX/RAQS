@@ -1,0 +1,85 @@
+/* A strategy's holdings (platform design §168). */
+.holdings-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 14px; }
+.holdings-head h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: 1.0625rem; font-weight: 600; }
+.holdings-head p { margin: 0; max-width: 64ch; }
+.holdings-total { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 2px; font-variant-numeric: tabular-nums; }
+.holdings-total strong { font-family: var(--font-display); font-size: 1.625rem; line-height: 1.1; }
+.holdings-total strong.rise, .holdings-row .rise { color: var(--rise); }
+.holdings-total strong.fall, .holdings-row .fall { color: var(--fall); }
+.holdings-table { display: flex; flex-direction: column; }
+.holdings-row { display: grid; grid-template-columns: minmax(96px, 0.8fr) minmax(160px, 2fr) 56px minmax(220px, 2.2fr) 72px; align-items: center; gap: 16px; padding: 7px 10px; border-radius: 8px; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.holdings-row.clickable { cursor: pointer; transition: background var(--dur-hover) var(--ease); }
+@media (hover: hover) { .holdings-row.clickable:hover { background: var(--fill-hover); } }
+.holdings-columns { align-items: end; white-space: nowrap; padding-bottom: 6px; border-bottom: 1px solid var(--line-subtle); border-radius: 0; color: var(--text-3); font-size: 0.71875rem; font-weight: 600; }
+.holdings-row .numeric { text-align: right; }
+.holdings-symbol { font-weight: 600; }
+.holdings-when { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.holdings-when .faint { flex: none; font-size: 0.71875rem; }
+.holdings-track { position: relative; flex: 1; height: 6px; border-radius: 3px; background: var(--line-subtle); }
+.holdings-span { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: color-mix(in srgb, var(--hue-strategy) 70%, var(--surface)); }
+.holdings-contribution { display: grid; grid-template-columns: 1fr 104px; align-items: center; gap: 10px; }
+/* A diverging bar from the middle: gains to the right, losses to the left, scaled to the largest. */
+.holdings-bar { position: relative; height: 10px; }
+.holdings-bar::before { content: ""; position: absolute; top: -2px; bottom: -2px; left: 50%; width: 1px; background: var(--line); }
+.holdings-bar > span { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
+.holdings-bar > span.rise { left: 50%; background: var(--rise); }
+.holdings-bar > span.fall { right: 50%; background: var(--fall); }
+.holdings-more { margin-top: 8px; }
+/* The record window's first and last months over the "when" tracks; the period count sits outside the track. */
+.holdings-when-head { display: flex; flex-direction: column; gap: 2px; padding-right: 74px; }
+.holdings-ends { display: flex; justify-content: space-between; font-weight: 400; font-variant-numeric: tabular-nums; }
+.holdings-when .faint { width: 64px; white-space: nowrap; }
+/* Rebalances (§168, host §187): one row per scheduled rebalance, opening to its names. */
+.rebalance-lead { margin: 0 0 10px; max-width: 80ch; }
+.rebalance-list { display: flex; flex-direction: column; border-top: 1px solid var(--line-subtle); }
+.rebalance { border-bottom: 1px solid var(--line-subtle); }
+.rebalance-head { appearance: none; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; display: grid; grid-template-columns: 150px minmax(0, 1fr) 96px minmax(110px, auto) 14px; align-items: center; gap: 12px; width: 100%; padding: 9px 8px; border-radius: 8px; font-size: 0.8125rem; text-align: left; font-variant-numeric: tabular-nums; transition: background var(--dur-hover) var(--ease); }
+@media (hover: hover) { .rebalance-head:hover { background: var(--fill-hover); } }
+.rebalance-head > svg { transition: transform var(--dur) var(--ease); color: var(--text-3); }
+.rebalance.open .rebalance-head > svg { transform: rotate(90deg); }
+.rebalance-date { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.rebalance-counts { display: flex; gap: 6px; }
+.rebalance-count { min-width: 34px; padding: 1px 7px; border-radius: 10px; font-size: 0.75rem; font-weight: 600; text-align: center; }
+.rebalance-count.rise { color: var(--rise); background: color-mix(in srgb, var(--rise) 10%, var(--surface)); }
+.rebalance-count.fall { color: var(--fall); background: color-mix(in srgb, var(--fall) 10%, var(--surface)); }
+.rebalance-figure { white-space: nowrap; }
+.rebalance-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 20px; padding: 4px 8px 14px; animation: page-in var(--dur-enter) var(--ease) both; }
+.rebalance-group { display: flex; flex-direction: column; gap: 2px; }
+.rebalance-group-label { margin-bottom: 4px; font-size: 0.71875rem; font-weight: 600; }
+.rebalance-group-label.rise { color: var(--rise); }
+.rebalance-group-label.fall { color: var(--fall); }
+.rebalance-name { display: grid; grid-template-columns: 84px 1fr auto auto; align-items: center; gap: 8px; padding: 3px 6px; border-radius: 6px; font-size: 0.78125rem; font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .rebalance-name:hover { background: var(--fill-hover); text-decoration: none; } }
+.rebalance-name .numeric { text-align: right; color: var(--text-2); }
+/* How it invests (§168): four facts first, the way portfolio reports open. */
+.portfolio-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.portfolio-fact { --tone: var(--hue-strategy); display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 14px 16px; border: 1px solid var(--line-subtle); border-radius: 14px; background: linear-gradient(160deg, color-mix(in srgb, var(--tone) 7%, var(--surface)), var(--surface) 70%); box-shadow: var(--shadow); }
+.portfolio-fact-label { font-size: 0.75rem; color: var(--text-3); }
+.portfolio-fact strong { font-family: var(--font-display); font-size: 1.375rem; line-height: 1.25; font-weight: 600; }
+.portfolio-fact .faint { font-size: 0.75rem; line-height: 1.45; }
+.portfolio-summary-note { grid-column: 1 / -1; margin: 0; font-size: 0.75rem; }
+.portfolio-sectors { display: grid; grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.6fr); gap: 24px; align-items: start; }
+.portfolio-figure { margin: 0; }
+.portfolio-figure figcaption { margin-bottom: 8px; font-size: 0.78125rem; font-weight: 600; color: var(--text-2); }
+.portfolio-sector-note { margin-top: 10px; }
+.portfolio-sector-note summary { cursor: pointer; }
+.portfolio-sector-note dl { margin-top: 8px; }
+.rebalance-names { display: flex; flex-wrap: wrap; gap: 4px 16px; min-width: 0; font-size: 0.78125rem; }
+.rebalance-inline { color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rebalance-inline strong { margin-right: 4px; }
+.rebalance-inline.rise strong { color: var(--rise); }
+.rebalance-inline.fall strong { color: var(--fall); }
+.rebalance-totals { grid-column: 1 / -1; margin: 4px 0 0; font-size: 0.75rem; }
+
+/* Responsive collapse for narrow viewports (320px/390px) & 200% zoom so docOverflowX === 0 (DTS-R-UX-12). */
+@media (max-width: 720px) {
+  .holdings-head { flex-direction: column; gap: 12px; }
+  .holdings-total { align-items: flex-start; }
+  .holdings-table { overflow-x: auto; max-width: 100%; }
+  .rebalance-head { grid-template-columns: 1fr auto; gap: 6px 10px; }
+  .portfolio-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portfolio-sectors { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .portfolio-summary { grid-template-columns: 1fr; }
+}

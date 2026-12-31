@@ -1,0 +1,31 @@
+# SearXNG for RAQS web search (platform design §67): a local metasearch the engine's web.search reads as JSON, bound to
+# 127.0.0.1 only. Defaults stay as SearXNG ships them; this turns on JSON, turns off the public-instance limiter and adds
+# the engines measured on this machine.
+use_default_settings: true
+general:
+  instance_name: "RAQS search"
+search:
+  formats: [html, json]
+  safe_search: 0
+  default_lang: "auto"
+server:
+  # Replaced at first start by run.sh; never a shared secret.
+  secret_key: "RAQS_LOCAL_SECRET"
+  limiter: false
+  image_proxy: false
+  public_instance: false
+# Measured from this machine (2026-10-25): Google answered in both languages; Baidu and DuckDuckGo asked for a CAPTCHA,
+# Sogou crashed, and Bing returned unrelated pages for Chinese queries, so they are off.
+engines:
+  - name: bing
+    disabled: true
+  - name: duckduckgo
+    disabled: true
+  - name: baidu
+    disabled: true
+  - name: sogou
+    disabled: true
+  - name: wikipedia
+    disabled: false
+  - name: arxiv
+    disabled: false

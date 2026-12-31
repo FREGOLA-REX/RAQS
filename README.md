@@ -1,0 +1,186 @@
+<div align="center">
+
+<img src="docs/assets/logo.svg" width="96" height="96" alt="RAQS logo" />
+
+# RAQS — Reproducible Agentic Quantitative Studio
+
+**Turn a trading hypothesis or broker PDF into auditable, lookahead-free backtests — locally on your own machine.**
+
+*AI agents plan studies and read reports; a deterministic Python engine freezes every rule, sandboxes every line of code, verifies every fill across two backtesters, and locks your out-of-sample holdout.*
+
+[**English**](README.md) · [**简体中文**](README.zh-CN.md) · [**Getting Started**](docs/GETTING-STARTED.md) · [**Architecture**](docs/ARCHITECTURE.md) · [**Benchmarks**](docs/BENCHMARKS.md) · [**Changelog**](CHANGELOG.md)
+
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-2563EB?style=flat-square)](LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
+[![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-339933?style=flat-square&logo=node.js&logoColor=white)](studio/package.json)
+[![Dual-Engine](https://img.shields.io/badge/Dual--Engine-Qlib%20%E2%86%94%20Cerebro-5B5BD6?style=flat-square)](docs/QUANT-METHODOLOGY.md)
+[![OS Sandbox](https://img.shields.io/badge/Sandbox-macOS%20Seatbelt%20%7C%20Linux%20bwrap-0B8A5F?style=flat-square)](docs/SECURITY-MODEL.md)
+[![Bilingual UI](https://img.shields.io/badge/UI-EN%20%26%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-7C3AED?style=flat-square)](DESIGN.md)
+[![Research Only](https://img.shields.io/badge/Scope-Local%20Research%20%26%20Simulation-3F3F46?style=flat-square)](#disclaimer)
+
+<br />
+
+<img src="docs/assets/demo.gif" width="920" alt="RAQS — Reproducible Agentic Quantitative Studio live interactive walkthrough" />
+
+</div>
+
+---
+
+## Why RAQS
+
+Most AI quant scripts chase flattering backtest curves while quietly leaking future data, ignoring transaction costs, or p-hacking through unlogged retries. **RAQS flips the contract:** agents propose hypotheses and synthesize findings, while a deterministic Python engine freezes every measurement rule and owns every calculation, trial record, and source receipt.
+
+> **Honest rejection is a first-class outcome.** Proving that a strategy fails after 1.5×–2× costs, relies on non-point-in-time data, or has no edge (`abstain_no_edge`) is delivered with the same rigor as a winning signal.
+
+- **Zero Lookahead by Construction** — Every fundamental, restatement, and index change tracks both when it occurred and when it actually became tradable after market close. Custom factors are replayed day by day on strictly historical slices; anything that peeks ahead fails automatically.
+- **Two Independent Backtesters That Agree to `2.3e-8`** — Fast vectorized Qlib portfolio runs cross-check bar-by-bar against event-driven Backtrader Cerebro account fills, with 10 institutional portfolio allocators, stamp duty, square-root ADV market impact, volume caps, and full delisting/halt realism.
+- **Safe Custom Code Execution** — Every custom factor, custom allocator, and skill script runs inside a 9-layer fail-closed OS sandbox (macOS Seatbelt / Linux bubblewrap) with no network access and read-only mounts.
+- **Built-In Anti-p-Hacking & Sealed Out-of-Sample** — Every candidate variant is logged permanently to a tamper-evident trial ledger, stress-tested at 1.5×–2× costs, evaluated with Deflated Sharpe Ratio (DSR), Probability of Backtest Overfitting (PBO), and Holm-Bonferroni controls, and blocked from silently touching your once-only sealed holdout.
+- **Exact Quantitative Tables & Long-Filing Evidence** — Agents run exact analytical SQL (`DuckDB`) over bars and fills instead of mental math, and navigate 200K+ character SEC filings and broker PDFs locally using hybrid MLX retrieval and hierarchical section trees.
+- **Research Workflows That Improve Without Silently Breaking** — Separates **Strategy AutoResearch** (factors, models, portfolios) from **Agent Self-Improvement** (skills, playbooks, memory), requiring 4-arm ablation verification and explicit human approval before anything takes effect.
+
+---
+
+## How RAQS Compares
+
+| Platform / Stack | Bitemporal PIT & Causal Replay | Dual-Engine Parity (`Qlib ↔ Cerebro`) | OS Sandbox for Custom Code | Anti-p-Hacking (`trial_ledger` + Sealed OOS) | Multi-Agent Workbench + Dual-Layer RSI | Local-First & Open Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| **RAQS** | **Built-in** (`effective_at` / `available_at` + day-by-day prefix replay) | **Built-in** (`2.3e-8` verified terminal NAV parity) | **9-layer fail-closed** (macOS Seatbelt / Linux `bwrap`) | **Built-in** (`trial_ledger`, DSR/PBO/Holm, once-only OOS fence) | **Built-in** (Durable DAG, L0–L4 Library, 4-arm RSI) | **100% local · Apache-2.0** |
+| **Qlib / Raw Python Scripts** | Manual per script | Vectorized only | None (runs in host process) | Manual spreadsheets / notebooks | None | Local · MIT |
+| **Backtrader / VectorBT** | Manual per script | Single engine only | None (runs in host process) | Manual | None | Local · Mixed / Paid Pro |
+| **Generic AI Coding Agents** | None (frequent lookahead) | None | Optional shell sandbox, no causal check | None (silent retry p-hacking) | Single-loop chat, no quant ledger | Local or Cloud · Mixed |
+| **Cloud Quant Platforms** | Vendor-managed | Vendor black box | Cloud container | Limited / no sealed trial ledger | No local agent RSI or PDF library | Cloud lock-in · Proprietary |
+
+---
+
+## Verified Empirical Benchmarks
+
+<div align="center">
+  <img src="docs/assets/benchmarks.svg" width="960" alt="RAQS v0.5.0 Verified Empirical Benchmarks Dashboard" />
+</div>
+
+<br />
+
+Every core subsystem in RAQS is promoted only after paired before → after A/B evaluation or live institutional panel & kernel stress verification:
+
+| Capability & Benchmark Setup | Baseline | RAQS Result | Key Measured Delta |
+| --- | --- | --- | --- |
+| **8-Year CSI 500 Institutional Panel** (`1,181` stocks × `1,189` trading days) | `39.7 s` cold panel build | **`18.0 s`** warm new-study rerun · **`4.5e-13`** Parquet Sidecar fidelity | **`-54.7%`** rerun wall time · **`21/21`** accounting reconciliation residuals `<= 1e-6` |
+| **Dual-Engine Quantitative Fidelity** (`Qlib ↔ Backtrader Cerebro` · `607`-stock dynamic A-share PIT panel) | Vectorized single-engine assumption | **`2.3e-8`** terminal NAV delta | Bar-by-bar parity across corporate actions, delistings, A-share stamp duty, `sqrt_adv` impact & participation caps |
+| **Analytical SQL over Quant Tables** (`L0 DuckDB` paired A/B · `4,680` bars + `307` fills · `0` tool hints) | `0/4` exact · `501.3s` · `3.15M` tokens | **`4/4 (100%)`** · **`163.4s`** · **`398K`** tokens | **`+100%`** exact accuracy · **`-67.4%`** wall · **`-87.4%`** tokens · `0` holdout leakage |
+| **Long Financial Filings** (`Hybrid+` local MLX + `PageIndex L1` · `4` real SEC Form 10-Q filings + `180` queries) | `R@5` `0.858 / 0.605` · `5/8` multi-section · `0/2` negatives | **`R@5` `0.975 / 0.944`** · **`13/13 (100%) Rank #1`** · **`8/8`** multi-section · **`2/2`** negatives | **`MRR` `0.681/0.485 → 0.936/0.879`** · **`-21.9%` to `-50.5%`** tokens · up to **`-51.4%`** wall |
+| **Dual-Layer RSI & Self-Improvement** (`300`-sample `sign_flip` + `484`-fill group replay + 2×2 four-arm ablation) | `+0.010` single-edit revision | **`+0.098`** whole-package revision · **`0`** `sign_flip` mismatches | **`9.8×`** gain · missing specialist skill mount diagnosed, replayed & verified under 4-bucket protection + OBF alpha-spending |
+| **Adaptive Scoped Memory & Skill Routing** (`20` zero-overlap held-out queries + `20` live routing runs) | `11/16 (68.8%)` full-Value · `0/5` multi-memory · `1.00` noise · `92.3%` Top-1 | **`16/16 (100%)`** full-Value · **`5/5`** multi-memory · **`0.00`** noise · **`100%`** Top-1 (`8/8` Turn-1 `All@4`) | **`+31.2 pp`** memory coverage · **`0`** irrelevant noise · **`0`** false-positive reads & **`0`** version leaks |
+| **Context Compaction & Hostile OS Sandbox** (Long multi-turn sessions & adversarial custom-factor stress) | Uncompacted tool history / host subprocess | Up to **`97.7%`** micro-compaction reduction · **`1.2M`-NaN** escape suite passed | Lossless episode recall; fail-closed verified live on **macOS Seatbelt** (**Linux `bwrap`** implemented & contract-tested); once-only sealed OOS (`holdout_uses = 0`) |
+
+Full methodology, exact reproduction commands, and automated test-suite scale (`pytest` + Studio `node:test`) are documented in [Benchmarks & Verification](docs/BENCHMARKS.md).
+
+---
+
+## How It Works
+
+<div align="center">
+  <img src="docs/assets/how-it-works.svg" width="960" alt="RAQS End-to-End Quantitative Research and Trust Loop" />
+</div>
+
+Deep subsystem contracts — module ownership, Plan DAG & `InputBinding`, compaction episodes, and Dual-Layer RSI — live in [System Architecture](docs/ARCHITECTURE.md).
+
+---
+
+## 30-Second Quick Start
+
+### Prerequisites
+
+- **Python 3.12+** with [`uv`](https://docs.astral.sh/uv/) and **Node.js 24+** (`npm`)
+- **OS Sandbox**: macOS built-in `sandbox-exec` (plus `brew install libomp` for LightGBM), or Linux `sudo apt install bubblewrap`
+
+### Clone, Seed a Deterministic Demo & Launch Studio
+
+```sh
+git clone https://github.com/yyfmi-dot/RAQS.git
+cd RAQS
+
+# 1. Install the Python quantitative engine
+uv sync --extra dev --extra public-data
+
+# 2. Seed a deterministic bitemporal PIT example workspace (zero LLM keys required)
+uv run python -m raqs --config profiles/local.json --root .raqs-example prepare-example
+
+# 3. Install, build, and start RAQS Studio against that workspace
+cd studio
+npm ci
+npm run build
+npm start -- --root ../.raqs-example
+```
+
+Open **<http://127.0.0.1:8780>** in your browser. Studio automatically manages the local Python engine over a private Unix socket.
+
+Connect an OpenAI, Anthropic, or signed-in local Codex CLI provider in **Settings**, or launch directly with a model flag:
+
+```sh
+npm start -- --model codex/gpt-5:high
+```
+
+For full setup instructions (optional SearXNG + Jina Reader web snapshots, custom ports, runtime switches, and verification commands), see [Getting Started](docs/GETTING-STARTED.md).
+
+---
+
+## Visual Showcase
+
+<table>
+  <tr>
+    <td width="33.3%" align="center">
+      <a href="docs/assets/home-chat.png"><img src="docs/assets/home-chat.png" alt="RAQS Research Workbench Chat and Plan Execution" /></a>
+      <br /><sub><strong>Research Workbench &amp; Plan Execution</strong><br />Hypothesis chat, structured multi-step plan &amp; cited evidence links</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <a href="docs/assets/strategy-backtest.png"><img src="docs/assets/strategy-backtest.png" alt="RAQS Study Report and Sealed Out-of-Sample Verdict" /></a>
+      <br /><sub><strong>Study Report &amp; Sealed OOS Discipline</strong><br />After-cost equity curve, Sharpe/drawdown &amp; untouched holdout badge</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <a href="docs/assets/factors-pit.png"><img src="docs/assets/factors-pit.png" alt="RAQS Point-in-Time Factor Library and IC Intervals" /></a>
+      <br /><sub><strong>PIT Factor Library &amp; IC Diagnostics</strong><br />Measured signals, IC confidence intervals, horizons &amp; significance</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33.3%" align="center">
+      <a href="docs/assets/market-chart.png"><img src="docs/assets/market-chart.png" alt="RAQS Interactive Market Chart with Trade Fills" /></a>
+      <br /><sub><strong>Interactive Market Chart &amp; Execution Fills</strong><br />Daily OHLCV candles, holding windows, buy/sell arrows &amp; weights</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <a href="docs/assets/agents-org.png"><img src="docs/assets/agents-org.png" alt="RAQS Multi-Agent Organization and Capabilities" /></a>
+      <br /><sub><strong>Multi-Agent Organization &amp; Capabilities</strong><br />Role hierarchy, mounted skills, live activity &amp; pending proposals</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <a href="docs/assets/learning-rsi.png"><img src="docs/assets/learning-rsi.png" alt="RAQS Dual-Layer RSI Learning Funnel and Proposals" /></a>
+      <br /><sub><strong>Dual-Layer RSI &amp; Learning Proposals</strong><br />Review funnel, adopted skills/memory &amp; researcher approval queue</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Documentation
+
+| Guide | What You'll Learn |
+| --- | --- |
+| [Getting Started](docs/GETTING-STARTED.md) | Prerequisites, 30-second deterministic demo, model providers, optional SearXNG/Jina & test commands |
+| [System Architecture](docs/ARCHITECTURE.md) | Two-plane separation, source layout, Plan/DAG lifecycle, compaction & Dual-Layer RSI |
+| [Quantitative Methodology](docs/QUANT-METHODOLOGY.md) | Bitemporal PIT, causal day-by-day replay, Qlib ↔ Cerebro parity, friction & sealed OOS |
+| [Security Model](docs/SECURITY-MODEL.md) | 9-layer OS sandbox (`sandbox-exec` / `bwrap`), 4-path secret sanitization & threat boundaries |
+| [Benchmarks & Verification](docs/BENCHMARKS.md) | Complete A/B tables, `2.3e-8` parity, sandbox stress, automated suite counts & reproduction commands |
+| [Design System](DESIGN.md) | Refined Desk UI tokens, presets, typography & accessibility contracts ([DESIGN.md](DESIGN.md)) |
+| [Contributing & Security](CONTRIBUTING.md) | Contribution workflow ([CONTRIBUTING.md](CONTRIBUTING.md)), [SECURITY.md](SECURITY.md) & [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
+| [Documentation Index](docs/README.md) | Full bilingual index and release history ([CHANGELOG.md](CHANGELOG.md)) |
+
+---
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
+
+<a id="disclaimer"></a>
+
+## Disclaimer
+
+RAQS is a **local quantitative research and simulation workbench** intended solely for research, backtesting, and educational analysis. It does **not** perform cloud execution, brokerage order routing, or live trading, and nothing produced by RAQS constitutes investment advice, solicitation, or a guarantee of future performance. Historical and simulated metrics are subject to model, data, liquidity, and market-regime risks.

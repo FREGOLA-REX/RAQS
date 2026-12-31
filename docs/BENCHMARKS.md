@@ -1,0 +1,77 @@
+# Benchmarks & Verification
+
+This page documents the full suite of **empirical paired A/B evaluations**, **dual-engine numerical parity measurements**, **adversarial OS sandbox stress results**, and **automated test-suite scale** for **RAQS v0.5.0**, together with local reproduction commands.
+
+[English](BENCHMARKS.md) · [简体中文](zh-CN/BENCHMARKS.md) · [Documentation Index](README.md) · [Back to README](../README.md)
+
+---
+
+## 1. Empirical Paired A/B Benchmarks
+
+<div align="center">
+  <img src="assets/benchmarks.svg" width="920" alt="RAQS v0.5.0 Verified Empirical Benchmarks Dashboard" />
+</div>
+
+<br />
+
+Every default-enabled retrieval, SQL, memory, routing, and RSI subsystem in RAQS is gated on paired before → after controlled evaluations with zero hand-tuned shortcuts:
+
+| Subsystem & Evaluation Setup | Baseline | RAQS Result | Measured Impact |
+| --- | --- | --- | --- |
+| **Analytical SQL over Quant Tables** (`L0 DuckDB` paired A/B · 18 stocks × 260 trading days = 4,680 bars + 307 fills · `0` tool-name hints) | `0/4` exact completion · `501.3s` wall · `3.15M` tokens | **`4/4 (100%)`** exact · **`163.4s`** wall · **`398K`** tokens | **`+100%`** exact task accuracy · **`-67.4%`** wall time · **`-87.4%`** token spend · `0` holdout leakage under live ScopeFilter |
+| **Long Financial Filing Retrieval** (`Hybrid+` local MLX embeddings + reranker · 180 long-section multi-doc queries + 4 real SEC Form 10-Q filings) | Lexical `R@5` `0.858` (with summaries) / `0.605` (without); `MRR` `0.681 / 0.485` | **`R@5` `0.975 / 0.944`** · **`MRR` `0.936 / 0.879`** · **`13/13 (100%) Rank #1`** on 4 real SEC Form 10-Q filings | Eliminates lexical tail misses on single-filing deep notes and cross-filing financial comparisons |
+| **Hierarchical Document Tree Navigation** (`PageIndex L1` `resource_navigate` paired A/B · 4 real SEC Form 10-Q filings & 270K-char multi-section reconcile) | Multi-section full-pass `5/8` (micro recall `90.6%`) · negative queries `0/2` | Multi-section full-pass **`8/8 (100%)`** (micro recall **`100%`**) · negatives **`2/2`** | **`-21.9%` to `-50.5%`** tokens (`-45.9%` / `-50.5%` on same-task multi-note tasks; `-21.9%` on 5-section MSFT reconcile) · up to **`-51.4%`** wall time |
+| **Adaptive Scoped Memory Recall** (20 fresh zero-overlap held-out queries · local MLX) | Full-Value recall `11/16 (68.8%)` · multi-memory `0/5` · non-pinned dense noise `1.00` | Full-Value recall **`16/16 (100%)`** · multi-memory **`5/5`** · non-pinned dense noise **`0.00`** | **`+31.2 pp`** positive coverage under pinned crowding, zero irrelevant dense leakage, safe timeout fallback |
+| **Skill Routing Precision** (`SkillHintsDeriver` paired A/B · 20 live runs across 10 pairs) | Quick `R@1` `92.3%` · confusable `R@1` `80.0%` · Turn-1 multi-intent `All@4` `6/8` | Quick `R@1` **`100.0%`** · confusable `R@1` **`100.0%`** · Turn-1 `All@4` **`8/8`** | **`0`** false-positive skill reads · **`0`** version leaks · net `-21,257` tokens (`-3.6%`) & `-4.8s` wall |
+| **Dual-Layer RSI & Self-Improvement** (4-bucket protection + OBF alpha-spending + 2×2 four-arm subtraction ablation) | Single-edit gain `+0.010` | Whole-package gain **`+0.098`** · `300`-sample `sign_flip` **`0`** mismatches · real `484`-fill group-access source replay | **`9.8×`** measured gain; real missing specialist skill mount diagnosed, replayed & verified end-to-end |
+
+---
+
+## 2. Quantitative Panel Scale, Numerical Parity & Sandbox Verification
+
+| Dimension | Verified Result | Exact Scope & Honesty Boundary |
+| --- | --- | --- |
+| **8-Year CSI 500 Institutional Panel** | **`39.7 s` cold → `18.0 s` warm (`-54.7%`)** · **`4.5e-13`** Parquet Sidecar fidelity | **`1,181` stocks × `1,189` trading days** institutional PIT panel with **`21/21`** internal accounting reconciliation residuals `<= 1e-6` |
+| **Dual-Engine Parity (`Qlib ↔ Cerebro`)** | **`2.3e-8` terminal NAV delta** | Vectorized Qlib portfolio backtest cross-verified bar-by-bar against event-driven Backtrader Cerebro account fills on a **607-stock historical dynamic A-share PIT panel** with corporate actions, full-calendar delisting settlement, A-share sell stamp duty, `sqrt_adv` market impact, and volume participation caps |
+| **OS Sandbox Hostile Stress** | **`1.2M`-NaN hostile input & escape suite** | Verified fail-closed live on **macOS Seatbelt (`sandbox-exec`)** (filesystem denial, network denial, module immutability, causal day-by-day replay); **Linux bubblewrap (`bwrap`)** backend is fully implemented and verified via automated contract tests |
+| **Context Micro-Compaction & Sealed OOS** | **Up to `97.7%` context reduction** · **`holdout_uses = 0`** | Long multi-turn research sessions replace bulky raw tool payloads with structured receipt stubs while keeping lossless episode recall; once-only sealed out-of-sample holdout verified untouched |
+
+---
+
+## 3. Automated Regression & Contract Test Suite Scale
+
+In addition to empirical A/B benchmarks, RAQS ships with full deterministic unit, numerical, and end-to-end contract suites:
+
+| Suite | Verified Passing Count | Coverage |
+| --- | --- | --- |
+| **Python Quant Engine (`pytest`)** | **1,152+ passing (`0` fail)** | Bitemporal PIT provenance, corporate actions, delistings, dual-engine execution, 10 portfolio allocators, 9-layer OS sandbox, `trial_ledger`, DSR/PBO/Holm, sealed OOS fence, and L0–L4 document retrieval |
+| **Studio Agent & Web Workbench (`node:test`)** | **1,442+ passing (`0` fail)** | `pi-durable` execution, Plan Mode & `InputBinding`, Team adjudication, 4-path sanitization, micro/full compaction, Dual-Layer RSI, voice input, and bilingual WCAG UI contracts |
+
+---
+
+## 4. Reproducing the Automated Suites Locally
+
+From the repository root:
+
+```sh
+# Python lint + full test suite
+PYTHONDONTWRITEBYTECODE=1 uv run ruff check raqs tests
+PYTHONDONTWRITEBYTECODE=1 uv run pytest -q -n auto
+
+# Studio typecheck + production bundle + full warm test suite
+cd studio
+PYTHONDONTWRITEBYTECODE=1 npm run check
+PYTHONDONTWRITEBYTECODE=1 npm run build
+PYTHONDONTWRITEBYTECODE=1 npm test
+```
+
+> **Note on live-model integration tests**: A small number of `*-live.test.ts` suites require an external model account (`RAQS_LIVE_ROOT`) and are automatically skipped during offline deterministic runs (`0` failures, `8` skipped).
+
+---
+
+## Related Documentation
+
+- [Getting Started](GETTING-STARTED.md)
+- [System Architecture](ARCHITECTURE.md)
+- [Quantitative Methodology](QUANT-METHODOLOGY.md)
+- [Security Model](SECURITY-MODEL.md)

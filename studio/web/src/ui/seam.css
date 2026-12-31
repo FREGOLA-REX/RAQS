@@ -1,0 +1,10 @@
+/* A seam between two columns (platform design §131 addendum): no width of its own, a grab band wider than it looks, and
+   a line that shows on hover (after a moment, so crossing it does not flash), on focus and while it moves. */
+.seam { position: relative; z-index: 3; flex: none; width: 0; align-self: stretch; outline: none; cursor: col-resize; touch-action: none; }
+.seam::before { content: ""; position: absolute; inset: 0 -5px; }
+.seam::after { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; border-radius: 2px; background: var(--accent); opacity: 0; transition: opacity var(--dur) var(--ease); }
+@media (hover: hover) { .seam:hover::after { opacity: 0.7; transition-delay: 150ms; } }
+.seam:focus-visible::after, .seam[data-moving]::after { opacity: 1; transition-delay: 0s; }
+:root[data-resizing], :root[data-resizing] * { cursor: col-resize !important; user-select: none; }
+:root[data-resizing] iframe { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .seam::after { transition: none; } }

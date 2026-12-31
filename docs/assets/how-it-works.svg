@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" fill="none" role="img" aria-label="RAQS End-to-End Quantitative Research and Trust Loop">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#131320"/>
+      <stop offset="55%" stop-color="#0E0E18"/>
+      <stop offset="100%" stop-color="#0A0A12"/>
+    </linearGradient>
+    <radialGradient id="glow-iris" cx="0.28" cy="0.15" r="0.45">
+      <stop offset="0%" stop-color="#5B5BD6" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#5B5BD6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-sky" cx="0.72" cy="0.82" r="0.45">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-good" cx="0.90" cy="0.24" r="0.32">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="socket-grad" x1="284" y1="336" x2="916" y2="336" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.22"/>
+    </linearGradient>
+    <marker id="arrow-iris" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrow-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-good" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 z" fill="#10B981"/>
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+      .title { font-size: 20px; font-weight: 700; fill: #F4F5FA; letter-spacing: -0.02em; }
+      .subtitle { font-size: 12.5px; font-weight: 500; fill: #989CB8; }
+      .plane-title { font-size: 13.5px; font-weight: 700; letter-spacing: 0.01em; }
+      .card-title { font-size: 13.5px; font-weight: 700; fill: #F1F2FA; }
+      .card-sub { font-size: 11.5px; font-weight: 500; fill: #A4A8C4; }
+      .item { font-size: 11px; font-weight: 500; fill: #D2D5E8; }
+      .pill-txt { font-size: 11px; font-weight: 600; fill: #E2E5F6; }
+      .foot-val { font-size: 13px; font-weight: 700; }
+      .foot-lbl { font-size: 11px; font-weight: 500; fill: #9EA2BE; }
+    </style>
+  </defs>
+
+  <!-- Canvas & subtle coordinate hairlines -->
+  <rect width="1200" height="680" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="680" rx="18" fill="url(#glow-iris)"/>
+  <rect width="1200" height="680" rx="18" fill="url(#glow-sky)"/>
+  <rect width="1200" height="680" rx="18" fill="url(#glow-good)"/>
+  <g stroke="#A5B4FC" stroke-opacity="0.045" stroke-width="1">
+    <path d="M0 80 H1200 M0 160 H1200 M0 240 H1200 M0 320 H1200 M0 400 H1200 M0 480 H1200 M0 560 H1200 M0 640 H1200"/>
+    <path d="M120 0 V680 M240 0 V680 M360 0 V680 M480 0 V680 M600 0 V680 M720 0 V680 M840 0 V680 M960 0 V680 M1080 0 V680"/>
+  </g>
+  <rect x="10" y="10" width="1180" height="660" rx="14" stroke="#818CF8" stroke-opacity="0.18" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="36" y="44" class="sans title">RAQS — End-to-End Quantitative Research &amp; Trust Loop</text>
+  <text x="36" y="66" class="sans subtitle">Agents plan &amp; interpret · Deterministic Python engine owns every calculation, sandbox &amp; proof</text>
+
+  <!-- Header Legend Pills -->
+  <g transform="translate(744, 28)">
+    <rect x="0" y="0" width="136" height="28" rx="14" fill="#1E1E32" stroke="#818CF8" stroke-opacity="0.45"/>
+    <circle cx="15" cy="14" r="4" fill="#818CF8"/>
+    <text x="27" y="18" class="sans pill-txt">Studio (studio/)</text>
+
+    <rect x="146" y="0" width="132" height="28" rx="14" fill="#1E1E32" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <circle cx="161" cy="14" r="4" fill="#38BDF8"/>
+    <text x="173" y="18" class="sans pill-txt">Engine (raqs/)</text>
+
+    <rect x="288" y="0" width="132" height="28" rx="14" fill="#142622" stroke="#10B981" stroke-opacity="0.55"/>
+    <circle cx="303" cy="14" r="4" fill="#10B981"/>
+    <text x="315" y="18" class="sans pill-txt">Proof &amp; Seals</text>
+  </g>
+
+  <!-- LEFT COLUMN: Researcher Input & Controls -->
+  <!-- Card 1A: Researcher Input -->
+  <path d="M44 100 H240 C244.4 100 248 103.6 248 108 V292 L234 306 H38 C33.6 306 30 302.4 30 298 V114 L44 100 Z" fill="#171728" stroke="#818CF8" stroke-opacity="0.42" stroke-width="1.4"/>
+  <text x="48" y="130" class="sans card-title">1. Researcher Input</text>
+  <text x="48" y="149" class="sans card-sub">Natural language or raw files</text>
+  <line x1="48" y1="162" x2="230" y2="162" stroke="#818CF8" stroke-opacity="0.18"/>
+  <g class="sans item">
+    <circle cx="54" cy="184" r="3" fill="#818CF8"/><text x="66" y="188">Trading hypothesis / question</text>
+    <circle cx="54" cy="212" r="3" fill="#818CF8"/><text x="66" y="216">Broker PDFs &amp; SEC 10-Q</text>
+    <circle cx="54" cy="240" r="3" fill="#818CF8"/><text x="66" y="244">Web snapshots (SearXNG)</text>
+    <circle cx="54" cy="268" r="3" fill="#818CF8"/><text x="66" y="272">Challenge / follow-up audit</text>
+  </g>
+
+  <!-- Card 1B: Researcher Governance -->
+  <path d="M44 364 H240 C244.4 364 248 367.6 248 372 V546 L234 560 H38 C33.6 560 30 556.4 30 552 V378 L44 364 Z" fill="#142126" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.4"/>
+  <text x="48" y="394" class="sans card-title">Human Governance</text>
+  <text x="48" y="413" class="sans card-sub">Frozen rules &amp; final ownership</text>
+  <line x1="48" y1="426" x2="230" y2="426" stroke="#10B981" stroke-opacity="0.22"/>
+  <g class="sans item">
+    <circle cx="54" cy="448" r="3" fill="#10B981"/><text x="66" y="452">Frozen measurement rules</text>
+    <circle cx="54" cy="476" r="3" fill="#10B981"/><text x="66" y="480">1.5x–2x cost stress policy</text>
+    <circle cx="54" cy="504" r="3" fill="#10B981"/><text x="66" y="508">One-time OOS unlock consent</text>
+    <circle cx="54" cy="532" r="3" fill="#10B981"/><text x="66" y="536">Adopt or rollback changes</text>
+  </g>
+
+  <!-- CENTER TOP: Studio Agent Plane -->
+  <rect x="284" y="100" width="632" height="206" rx="14" fill="#151526" stroke="#818CF8" stroke-opacity="0.48" stroke-width="1.5"/>
+  <text x="304" y="128" class="sans plane-title" fill="#A5B4FC">2. AGENT &amp; COORDINATION PLANE · studio/ (Node.js 24)</text>
+  <text x="896" y="128" text-anchor="end" class="mono" font-size="11" fill="#818CF8">ZERO LLM ARITHMETIC</text>
+
+  <!-- Studio Subcard 1 -->
+  <rect x="304" y="146" width="188" height="142" rx="10" fill="#1E1E34" stroke="#818CF8" stroke-opacity="0.28"/>
+  <text x="318" y="170" class="sans card-title">Plan &amp; Quant IC DAG</text>
+  <text x="318" y="191" class="sans card-sub">Structured work units</text>
+  <text x="318" y="216" class="sans item">• Factor Researcher</text>
+  <text x="318" y="236" class="sans item">• Risk &amp; Cost Reviewer</text>
+  <text x="318" y="256" class="sans item">• Blind Quant Auditor</text>
+  <text x="318" y="276" class="sans item">• Portfolio Constructor</text>
+
+  <!-- Studio Subcard 2 -->
+  <rect x="506" y="146" width="188" height="142" rx="10" fill="#1E1E34" stroke="#818CF8" stroke-opacity="0.28"/>
+  <text x="520" y="170" class="sans card-title">Memory &amp; Compaction</text>
+  <text x="520" y="191" class="sans card-sub">Long-horizon reliability</text>
+  <text x="520" y="216" class="sans item">• 97.7% micro-compaction</text>
+  <text x="520" y="236" class="sans item">• Lossless archive recall</text>
+  <text x="520" y="256" class="sans item">• Adaptive scoped memory</text>
+  <text x="520" y="276" class="sans item">• 4-path secret sanitization</text>
+
+  <!-- Studio Subcard 3 -->
+  <rect x="708" y="146" width="188" height="142" rx="10" fill="#1E1E34" stroke="#818CF8" stroke-opacity="0.28"/>
+  <text x="722" y="170" class="sans card-title">Dual-Layer RSI</text>
+  <text x="722" y="191" class="sans card-sub">Self-improving methods</text>
+  <text x="722" y="216" class="sans item">• 4-bucket replay selector</text>
+  <text x="722" y="236" class="sans item">• 4-arm ablation gate</text>
+  <text x="722" y="256" class="sans item">• Skill routing hints (100%)</text>
+  <text x="722" y="276" class="sans item">• Drift auto-revalidation</text>
+
+  <!-- CENTER BOUNDARY: Private Unix Socket -->
+  <rect x="284" y="318" width="632" height="34" rx="17" fill="url(#socket-grad)" stroke="#38BDF8" stroke-opacity="0.52" stroke-width="1.2"/>
+  <text x="600" y="339" text-anchor="middle" class="mono" font-size="10.8" font-weight="600" fill="#E0F2FE">⇄  Local Unix Socket (JSON-RPC) · Frozen Protocol &amp; Immutable Evidence Receipts  ⇄</text>
+
+  <!-- CENTER BOTTOM: Deterministic Python Quantitative Engine -->
+  <rect x="284" y="364" width="632" height="196" rx="14" fill="#111927" stroke="#38BDF8" stroke-opacity="0.48" stroke-width="1.5"/>
+  <text x="304" y="392" class="sans plane-title" fill="#7DD3FC">3. DETERMINISTIC QUANT ENGINE · raqs/ (Python 3.12+)</text>
+  <text x="896" y="392" text-anchor="end" class="mono" font-size="11" fill="#38BDF8">FAIL-CLOSED ISOLATION</text>
+
+  <!-- Engine Subcard 1 -->
+  <rect x="304" y="408" width="188" height="136" rx="10" fill="#162235" stroke="#38BDF8" stroke-opacity="0.28"/>
+  <text x="318" y="432" class="sans card-title">PIT Store &amp; L0–L4</text>
+  <text x="318" y="452" class="sans card-sub">Point-in-time &amp; filings</text>
+  <text x="318" y="476" class="sans item">• effective_at / available_at</text>
+  <text x="318" y="496" class="sans item">• L0 DuckDB exact SQL</text>
+  <text x="318" y="516" class="sans item">• Local MLX Hybrid+ &amp; L1</text>
+  <text x="318" y="536" class="sans item">• BaoStock / AkShare / Sim</text>
+
+  <!-- Engine Subcard 2 -->
+  <rect x="506" y="408" width="188" height="136" rx="10" fill="#162235" stroke="#38BDF8" stroke-opacity="0.28"/>
+  <text x="520" y="432" class="sans card-title">9-Layer OS Sandbox</text>
+  <text x="520" y="452" class="sans card-sub">Custom code containment</text>
+  <text x="520" y="476" class="sans item">• macOS Seatbelt / bwrap</text>
+  <text x="520" y="496" class="sans item">• No network / RO mounts</text>
+  <text x="520" y="516" class="sans item">• Day-by-day causal replay</text>
+  <text x="520" y="536" class="sans item">• Warm Zygote workers</text>
+
+  <!-- Engine Subcard 3 -->
+  <rect x="708" y="408" width="188" height="136" rx="10" fill="#162235" stroke="#38BDF8" stroke-opacity="0.28"/>
+  <text x="722" y="432" class="sans card-title">Qlib ↔ Cerebro</text>
+  <text x="722" y="452" class="sans card-sub">Dual-engine verification</text>
+  <text x="722" y="476" class="sans item">• 2.3e-8 terminal NAV Δ</text>
+  <text x="722" y="496" class="sans item">• 10 institutional allocators</text>
+  <text x="722" y="516" class="sans item">• Stamp duty + sqrt_adv</text>
+  <text x="722" y="536" class="sans item">• Delisting &amp; halt realism</text>
+
+  <!-- RIGHT COLUMN: Anti-p-Hacking Seal & Immutable Deliverables -->
+  <!-- Card 3A: Anti-p-Hacking & Sealed OOS -->
+  <path d="M966 100 H1162 C1166.4 100 1170 103.6 1170 108 V292 L1156 306 H960 C955.6 306 952 302.4 952 298 V114 L966 100 Z" fill="#142622" stroke="#10B981" stroke-opacity="0.58" stroke-width="1.5"/>
+  <text x="970" y="130" class="sans card-title" fill="#6EE7B7">4. Sealed OOS Gate</text>
+  <text x="970" y="149" class="sans card-sub">Anti-p-hacking enforcement</text>
+  <line x1="970" y1="162" x2="1152" y2="162" stroke="#10B981" stroke-opacity="0.26"/>
+  <g class="sans item">
+    <circle cx="976" cy="184" r="3" fill="#10B981"/><text x="988" y="188">Tamper-evident trial_ledger</text>
+    <circle cx="976" cy="212" r="3" fill="#10B981"/><text x="988" y="216">DSR / PBO / Holm controls</text>
+    <circle cx="976" cy="240" r="3" fill="#10B981"/><text x="988" y="244">Once-only OOS fence</text>
+    <circle cx="976" cy="268" r="3" fill="#F59E0B"/><text x="988" y="272">Honest abstain_no_edge</text>
+  </g>
+
+  <!-- Card 3B: Immutable Deliverables -->
+  <path d="M966 364 H1162 C1166.4 364 1170 367.6 1170 372 V546 L1156 560 H960 C955.6 560 952 556.4 952 552 V378 L966 364 Z" fill="#171728" stroke="#818CF8" stroke-opacity="0.48" stroke-width="1.4"/>
+  <text x="970" y="394" class="sans card-title">5. Cited Deliverables</text>
+  <text x="970" y="413" class="sans card-sub">Reproducible &amp; versioned</text>
+  <line x1="970" y1="426" x2="1152" y2="426" stroke="#818CF8" stroke-opacity="0.22"/>
+  <g class="sans item">
+    <circle cx="976" cy="448" r="3" fill="#818CF8"/><text x="988" y="452">Immutable study reports</text>
+    <circle cx="976" cy="476" r="3" fill="#38BDF8"/><text x="988" y="480">PIT factor IC &amp; fill charts</text>
+    <circle cx="976" cy="504" r="3" fill="#10B981"/><text x="988" y="508">Adopted strategy + tracking</text>
+    <circle cx="976" cy="532" r="3" fill="#A5B4FC"/><text x="988" y="536">Reusable skills &amp; memory</text>
+  </g>
+
+  <!-- Directional Arrows -->
+  <line x1="248" y1="203" x2="278" y2="203" stroke="#818CF8" stroke-width="2" marker-end="url(#arrow-iris)"/>
+  <line x1="248" y1="462" x2="278" y2="462" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-good)"/>
+  <line x1="600" y1="306" x2="600" y2="316" stroke="#818CF8" stroke-width="2"/>
+  <line x1="600" y1="352" x2="600" y2="362" stroke="#38BDF8" stroke-width="2"/>
+  <line x1="916" y1="203" x2="946" y2="203" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-good)"/>
+  <line x1="916" y1="462" x2="946" y2="462" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-sky)"/>
+  <line x1="1061" y1="306" x2="1061" y2="358" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-good)"/>
+
+  <!-- Footer Empirical Strip -->
+  <rect x="36" y="588" width="1128" height="60" rx="12" fill="#141423" stroke="#818CF8" stroke-opacity="0.22"/>
+  <g transform="translate(56, 602)">
+    <text x="0" y="13" class="mono foot-val" fill="#34D399">0/4 → 4/4 · -87.4% Tokens</text>
+    <text x="0" y="31" class="sans foot-lbl">L0 DuckDB analytical SQL paired A/B</text>
+
+    <line x1="262" y1="-2" x2="262" y2="34" stroke="#818CF8" stroke-opacity="0.2"/>
+    <text x="282" y="13" class="mono foot-val" fill="#7DD3FC">13/13 Rank #1 · 5/8 → 8/8</text>
+    <text x="282" y="31" class="sans foot-lbl">SEC 10-Q Hybrid+ MLX &amp; PageIndex L1</text>
+
+    <line x1="564" y1="-2" x2="564" y2="34" stroke="#818CF8" stroke-opacity="0.2"/>
+    <text x="584" y="13" class="mono foot-val" fill="#A5B4FC">2.3e-8 Terminal NAV Δ</text>
+    <text x="584" y="31" class="sans foot-lbl">Qlib ↔ Cerebro on 607-stock PIT panel</text>
+
+    <line x1="846" y1="-2" x2="846" y2="34" stroke="#818CF8" stroke-opacity="0.2"/>
+    <text x="866" y="13" class="mono foot-val" fill="#6EE7B7">100% Local · Apache-2.0</text>
+    <text x="866" y="31" class="sans foot-lbl">Zero cloud custody · Fail-closed sandbox</text>
+  </g>
+</svg>

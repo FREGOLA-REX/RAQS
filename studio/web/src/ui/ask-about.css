@@ -1,0 +1,5 @@
+/* "Ask about this" beside a selected passage (platform design §158). */
+.ask-about { position: fixed; z-index: 30; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow), 0 10px 24px -14px var(--accent); color: var(--accent); font: inherit; font-size: 0.78125rem; font-weight: 600; cursor: pointer; animation: ask-about-in var(--dur-enter) var(--ease); }
+@media (hover: hover) { .ask-about:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); } }
+@keyframes ask-about-in { from { opacity: 0; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .ask-about { animation: none; } }

@@ -1,0 +1,16 @@
+/* What a finished piece of work left short (platform design §155): a warn-toned line after its conclusion, opening on
+   each step it did not finish and what it said about it. */
+.output-card-short { border: 1px solid color-mix(in srgb, var(--warn) 24%, var(--line-subtle)); border-radius: 10px; background: color-mix(in srgb, var(--warn) 6%, var(--surface)); font-size: 0.8125rem; }
+.output-card-short > summary { display: flex; align-items: center; gap: 7px; padding: 7px 11px; cursor: pointer; color: var(--text); list-style: none; }
+.output-card-short > summary::-webkit-details-marker { display: none; }
+.output-card-short > summary > svg { flex: none; color: var(--warn); }
+.output-card-short-toggle { margin-left: auto; color: var(--text-3); font-size: 0.75rem; }
+.output-card-short:not([open]) .output-card-short-hide { display: none; }
+.output-card-short[open] .output-card-short-show { display: none; }
+.output-card-short ul { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 4px 12px 11px 31px; }
+.output-card-short li { line-height: 1.5; }
+.output-card-short-title { color: var(--text); }
+.output-card-short-state { margin-left: 4px; padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--text-2); font-size: 0.6875rem; line-height: 1rem; white-space: nowrap; }
+.output-card-short li > p { margin: 3px 0 0; color: var(--text-2); font-size: 0.78125rem; overflow-wrap: anywhere; }
+/* A located card lands 12 px below the top, the same place the conversation's own locate puts it (review §16.13.2). */
+.chat [data-output], .chat [data-unit], .chat [data-study] { scroll-margin-top: 12px; }

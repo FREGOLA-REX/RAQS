@@ -1,0 +1,28 @@
+/* Placeholders in the shape of what is loading (platform design §163). They appear after 120 ms, so a fast read never
+   flashes, shimmer softly and hold still under reduced motion. */
+.skeleton { display: block; animation: skeleton-in var(--dur-enter) var(--ease) 120ms both; }
+.skeleton > div { display: flex; flex-direction: column; gap: 14px; }
+@keyframes skeleton-in { from { opacity: 0; } }
+/* Tinted from the text colour, so a bone reads on the canvas, on a card and in dark mode alike. */
+.bone { --bone: color-mix(in srgb, var(--text) 8%, transparent); --bone-light: color-mix(in srgb, var(--text) 3%, transparent); display: block; flex: none; border-radius: 6px; background: linear-gradient(100deg, var(--bone) 30%, var(--bone-light) 50%, var(--bone) 70%); background-size: 300% 100%; animation: bone-shimmer 1.6s ease-in-out infinite; }
+@keyframes bone-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .bone, .skeleton { animation: none; } }
+.skeleton-lines { display: flex; flex: 1; flex-direction: column; gap: 8px; min-width: 0; }
+.skeleton-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line-subtle); border-radius: 12px; background: var(--surface); }
+.skeleton-rows > div { gap: 8px; }
+.skeleton-card { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; border: 1px solid var(--line-subtle); border-radius: var(--radius); corner-shape: var(--cut); background: var(--surface); box-shadow: var(--shadow); }
+.skeleton-cards.grid > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.skeleton-card-head { display: flex; align-items: flex-start; gap: 12px; }
+.skeleton-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 16px; }
+.skeleton-chart > div { gap: 12px; }
+.skeleton-table-row { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--line-subtle); }
+.skeleton-report > div { gap: 16px; padding: 4px 0; }
+.skeleton-hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: end; padding: 16px; border: 1px solid var(--line-subtle); border-radius: 12px; }
+.skeleton-conversation > div { gap: 22px; max-width: 760px; margin: 40px auto 0; }
+.skeleton-question { align-self: flex-end; width: min(420px, 70%); }
+.skeleton-figures > div { gap: 10px; }
+/* Content that replaces a placeholder settles in the same place: it fades in where the placeholder stood, without rising. */
+.settled { animation: settle-in var(--dur-enter) var(--ease) both; }
+@keyframes settle-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .settled { animation: none; } }
+.skeleton-page > div { gap: 12px; padding-top: 6px; }

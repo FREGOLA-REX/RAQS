@@ -1,0 +1,34 @@
+.quick-question { margin-bottom: 8px; border: 1px solid transparent; border-radius: 12px; }
+.quick-question > summary { display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; min-height: 34px; padding: 5px 9px; border-radius: 8px; color: var(--text-2); font-size: 0.75rem; cursor: pointer; list-style: none; }
+.quick-question > summary::-webkit-details-marker { display: none; }
+@media (hover: hover) { .quick-question > summary:hover { background: var(--fill-hover); color: var(--text); } }
+.quick-question > summary > svg { flex: none; }
+.quick-question > summary > svg:last-child { margin-left: 2px; transition: transform var(--dur-hover) var(--ease); }
+.quick-question[open] > summary > svg:last-child { transform: rotate(90deg); }
+.quick-question-hint { display: inline-flex; align-items: center; gap: 4px; color: var(--text-3); font-size: 0.6875rem; }
+.quick-question-hint.added { color: var(--good); }
+.quick-question[open] { border-color: var(--line); background: var(--surface); box-shadow: var(--shadow); }
+/* Interactive controls must be focusable immediately; the shared height reveal clips a new form on its first frame. */
+.quick-question::details-content { transition: none; }
+.quick-question[open] > summary { width: 100%; border-radius: 11px 11px 0 0; padding-inline: 13px; }
+.quick-question-body { max-height: min(52dvh, 460px); overflow-y: auto; overscroll-behavior: contain; padding: 12px 14px 14px; border-top: 1px solid var(--line); scroll-padding: 14px; }
+.quick-question-intro { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.quick-question-intro > p { flex: 1; margin: 0; color: var(--text-2); font-size: 0.75rem; line-height: 1.65; }
+.quick-question-close { flex: none; }
+.quick-question form > label { display: block; margin-bottom: 5px; color: var(--text-2); font-size: 0.75rem; font-weight: 500; }
+.quick-question textarea { display: block; width: 100%; min-width: 0; min-height: 66px; max-height: 160px; resize: vertical; font-size: 0.8125rem; line-height: 1.6; }
+.quick-question-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-top: 9px; }
+.quick-question-controls .button { min-height: 32px; }
+.quick-question-keys { color: var(--text-3); font-size: 0.6875rem; }
+.quick-question-feedback { margin: 10px 0 0; color: var(--text-2); font-size: 0.75rem; }
+.quick-answer { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.quick-answer > h3 { margin: 0 0 8px; color: var(--text); font-size: 0.8125rem; font-weight: 600; }
+.quick-answer-question { margin: 0 0 8px; color: var(--text-2); font-size: 0.75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.quick-answer .prose { max-width: none; font-size: 0.8125rem; line-height: 1.7; }
+.quick-answer-snapshot { display: flex; align-items: flex-start; gap: 5px; margin: 12px 0 3px; color: var(--text-3); font-size: 0.6875rem; }
+.quick-answer-snapshot > svg { flex: none; margin-top: 3px; }
+.quick-answer-limits, .quick-answer-transient { margin: 3px 0 10px; color: var(--text-3); font-size: 0.6875rem; line-height: 1.6; }
+.quick-answer-transient { margin-bottom: 0; margin-top: 7px; }
+.panel .quick-question-hint:not(.added) { display: none; }
+@media (max-width: 600px) { .quick-question-hint:not(.added) { display: none; } .quick-question-keys { display: none; } }
+@media (prefers-reduced-motion: reduce) { .quick-question > summary > svg:last-child { transition: none; } }
