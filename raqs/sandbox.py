@@ -32,7 +32,10 @@ DEFAULT_LINUX_MEMORY_MB = 2048
 LAUNCHER = (
     "import os, resource, runpy, sys\n"
     "seconds = int(sys.argv[1])\n"
-    "resource.setrlimit(resource.RLIMIT_CPU, (seconds, seconds + 1))\n"
+    "_cur_soft, _cur_hard = resource.getrlimit(resource.RLIMIT_CPU)\n"
+    "_soft = seconds if _cur_soft == resource.RLIM_INFINITY else min(seconds, _cur_soft)\n"
+    "_hard = (seconds + 1) if _cur_hard == resource.RLIM_INFINITY else min(seconds + 1, _cur_hard)\n"
+    "resource.setrlimit(resource.RLIMIT_CPU, (min(_soft, _hard), _hard))\n"
     f"fsize_bytes = int(os.environ.pop('RAQS_SANDBOX_FSIZE_BYTES', '{DEFAULT_SANDBOX_FSIZE_BYTES}') or '{DEFAULT_SANDBOX_FSIZE_BYTES}')\n"
     "if fsize_bytes > 0:\n"
     "    try:\n"
@@ -66,10 +69,20 @@ _BWRAP: str | None = None
 
 
 def posix_cpu_wrapper(cpu_seconds: int, argv: list[str], *, shell: str = "/bin/sh") -> list[str]:
-    """Build a strictly POSIX `/bin/sh` & `/bin/dash`-safe command enforcing `ulimit -t` while
-    preserving arbitrary spaces and metacharacters in `argv` via positional parameters."""
+    """Build a strictly POSIX `/bin/sh` & `/bin/dash`-safe command enforcing soft `RLIMIT_CPU`
+    below hard (`secs + 1`) so Linux delivers `SIGXCPU` cleanly before `SIGKILL` and nested
+    `setrlimit` calls never attempt to raise the hard limit, while preserving arbitrary spaces
+    and metacharacters in `argv` via positional parameters."""
     secs = max(1, int(cpu_seconds))
-    return [shell, "-c", 'ulimit -t "$1"; shift; exec "$@"', "raqs-cpu-guard", str(secs), *argv]
+    return [
+        shell,
+        "-c",
+        's="$1"; h="$2"; shift 2; ulimit -H -t "$h" 2>/dev/null || true; ulimit -S -t "$s"; exec "$@"',
+        "raqs-cpu-guard",
+        str(secs),
+        str(secs + 1),
+        *argv,
+    ]
 
 
 def profile(work: Path, *, writable: bool = True, denied_paths: Iterable[Path] = ()) -> str:
