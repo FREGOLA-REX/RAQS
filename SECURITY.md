@@ -9,7 +9,7 @@
 
 ## Threat Model Overview
 
-RAQS is a **local-first quantitative research workbench** bound to loopback (`127.0.0.1`). Untrusted or agent-authored custom factors, custom methods, and skill scripts execute inside an OS-level sandbox (`sandbox-exec` on macOS, `bwrap` on Linux) with network denial, read-only mounts, and fail-closed refusal when isolation is unavailable.
+RAQS is a **local-first quantitative research workbench** bound to loopback (`127.0.0.1`). Untrusted or agent-authored custom factors, custom methods, and skill scripts execute inside an OS-level sandbox (`Seatbelt` (`libsandbox` / `sandbox-exec`) on macOS, `bwrap` on Linux) with network denial, read-only mounts, and fail-closed refusal when isolation is unavailable.
 
 See [docs/SECURITY-MODEL.md](docs/SECURITY-MODEL.md) for the complete 9-layer sandbox, SSRF/DNS-pinning, secret redaction, and session-token architecture.
 

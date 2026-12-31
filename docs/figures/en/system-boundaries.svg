@@ -29,7 +29,7 @@ text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter"
 <text x="615.5" y="240.0" text-anchor="middle" class="name">agent.sqlite</text>
 <text x="615.5" y="262.0" text-anchor="middle" class="note">Chats, docs, tasks &amp; receipts</text>
 <path d="M196 283V341" class="edge" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="211" y="316" text-anchor="start" class="label">Private Unix socket (JSON-RPC)</text>
+<text x="211" y="316" text-anchor="start" class="label">Private Unix socket (HTTP/JSON)</text>
 <rect x="32" y="347" width="328" height="70" rx="8" class="node"/>
 <text x="196.0" y="378.0" text-anchor="middle" class="name">Quant Engine · Python</text>
 <text x="196.0" y="400.0" text-anchor="middle" class="note">Studies, Backtests, Strategies, PIT &amp; Proofs</text>

@@ -153,7 +153,7 @@
   <!-- RIGHT PANEL: Speedup, Token Reduction & Dual-Layer RSI -->
   <rect x="608" y="212" width="556" height="354" rx="14" fill="#151526" stroke="#38BDF8" stroke-opacity="0.3"/>
   <text x="628" y="240" class="sans panel-hdr">Efficiency Reductions &amp; Dual-Layer RSI Gains</text>
-  <text x="628" y="258" class="sans panel-sub">Verified token/latency cuts &amp; statistical self-improvement under 4-arm ablation</text>
+  <text x="628" y="258" class="sans panel-sub">Verified token/latency cuts &amp; self-improvement under 4-bucket + OBF gates</text>
 
   <!-- Efficiency 1 -->
   <g transform="translate(628, 276)">
@@ -193,12 +193,12 @@
 
   <!-- Efficiency 5: Dual-Layer RSI -->
   <g transform="translate(628, 508)">
-    <text x="0" y="12" class="sans row-lbl">Whole-Package vs. Single-Edit RSI (80-Task)</text>
+    <text x="0" y="12" class="sans row-lbl">Whole-Package vs. Single-Edit RSI (80-Task Design)</text>
     <text x="516" y="12" text-anchor="end" class="mono row-val" fill="#34D399">9.8× (+0.010 → +0.098)</text>
     <rect x="0" y="22" width="516" height="12" rx="6" fill="#23233A"/>
     <rect x="0" y="22" width="52" height="12" rx="6" fill="#525775"/>
     <rect x="58" y="22" width="458" height="12" rx="6" fill="url(#bar-good)"/>
-    <text x="0" y="47" class="sans row-sub">RAQS live proof: 300-sample sign_flip (0 err) · 484-fill group replay · 4-arm ablation</text>
+    <text x="0" y="47" class="sans row-sub">RAQS live proof: 300-sample sign_flip (0 err) · 484-fill group replay · 4-bucket + OBF</text>
   </g>
 
   <!-- Footer -->

@@ -23,20 +23,20 @@ All custom factors, custom methods, and skill scripts execute inside `raqs/sandb
 
 | Layer | Protection |
 | --- | --- |
-| **1. Native OS Isolation** | **macOS**: Seatbelt (`sandbox-exec`) with explicit deny-default profile. **Linux / WSL**: bubblewrap (`bwrap`) mount, PID, and network namespace isolation. |
-| **2. Fail-Closed Enforcement** | If neither `sandbox-exec` nor `bwrap` is operational on the host, custom code execution **refuses to run** rather than falling back to an unsandboxed subprocess. |
+| **1. Native OS Isolation** | **macOS**: Seatbelt (`libsandbox` `sandbox_init` in Python engine; `sandbox-exec` in Studio RSI verifiers) with explicit deny-default profile. **Linux / WSL**: bubblewrap (`bwrap`) mount, PID, and network namespace isolation. |
+| **2. Fail-Closed Enforcement** | If neither macOS Seatbelt nor Linux `bwrap` is operational on the host, custom code execution **refuses to run** rather than falling back to an unsandboxed subprocess. |
 | **3. Network Denial** | Outbound and inbound sockets are blocked at the kernel sandbox layer; custom factor code has zero network access. |
 | **4. Minimal Read-Only Filesystem** | Only the strictly required Python runtime and ephemeral scratch workspace are visible; user home directories, workspace SQLite databases, and sibling repositories are unreachable. |
 | **5. Process Isolation & Warm Zygotes** | Execution happens in isolated worker / warm Zygote processes separate from the Studio gateway and engine coordinator, with deterministic teardown on error or timeout. |
-| **6. Resource & Wall-Clock Bounds** | Strict CPU, memory, and timeout caps prevent runaway allocations or infinite loops from hanging the workbench. |
-| **7. AST & Import Allowlisting** | Static inspection restricts dangerous builtins, dynamic `eval`/`exec` escapes, and disallowed system modules prior to execution. |
-| **8. Module Immutability Guards** | Core numerical and engine modules are verified against monkey-patching and runtime tampering across calls. |
+| **6. Resource & Wall-Clock Bounds** | Strict CPU (`RLIMIT_CPU` soft/hard), memory, file-size (`RLIMIT_FSIZE`), and timeout caps prevent runaway allocations or infinite loops from hanging the workbench. |
+| **7. Per-Call Forked COW, Env Stripping & FD Audit** | Custom methods run inside freshly forked copy-on-write children with stripped host `os.environ`, strict open-FD allowlist auditing (`<= {0,1,2}`), and lockstep dual-run `1e-9` determinism checks; declarative Qlib formula expressions separately undergo static AST validation (`raqs/expressions.py`) blocking negative/future windows. |
+| **8. Runtime Interpreter, Module & RNG Immutability Guards** | `_build_verifier()` audits `sys.modules`, `os.environ`, MT19937 RNG reachability, stdlib cache integrity, class `__dict__`, and callable `__defaults__` across calls, aborting via `os._exit(1)` on tampering. |
 | **9. Causal Prefix Replay Verification** | Host-driven day-by-day prefix replay catches temporal lookahead even inside syntactically valid, sandbox-compliant factor code. |
 
 ### Platform Verification Status (Honest Scope)
 
-- **macOS (`sandbox-exec` / Seatbelt)**: Live kernel-enforced verification completed, including escape attempts, filesystem read denials, network denials, and hostile `1.2M`-NaN input stress testing.
-- **Linux / WSL (`bwrap` / bubblewrap)**: Backend fully implemented and verified via automated contract and invocation tests; operators on Linux should confirm unprivileged user namespaces are enabled in their kernel/container runtime.
+- **macOS (Seatbelt / `libsandbox` & `sandbox-exec`)**: Live kernel-enforced verification completed, including 8-way escape attempts, filesystem read denials, network denials, and hostile `1.2M`-NaN input stress testing.
+- **Linux / WSL (`bwrap` / bubblewrap)**: Verified live in GitHub Actions `ubuntu-latest` CI (`.github/workflows/ci.yml` installs `bubblewrap`, enables unprivileged user namespaces, and runs the live isolation and escape test suites); operators on Linux/containers should confirm unprivileged user namespaces are enabled in their kernel/container runtime.
 
 ---
 

@@ -135,7 +135,7 @@
 
   <!-- CENTER BOUNDARY: Private Unix Socket -->
   <rect x="284" y="318" width="632" height="34" rx="17" fill="url(#socket-grad)" stroke="#38BDF8" stroke-opacity="0.52" stroke-width="1.2"/>
-  <text x="600" y="339" text-anchor="middle" class="mono" font-size="10.8" font-weight="600" fill="#E0F2FE">⇄  Local Unix Socket (JSON-RPC) · Frozen Protocol &amp; Immutable Evidence Receipts  ⇄</text>
+  <text x="600" y="339" text-anchor="middle" class="mono" font-size="10.8" font-weight="600" fill="#E0F2FE">⇄  Local Unix Socket (HTTP/JSON) · Frozen Protocol &amp; Immutable Evidence Receipts  ⇄</text>
 
   <!-- CENTER BOTTOM: Deterministic Python Quantitative Engine -->
   <rect x="284" y="364" width="632" height="196" rx="14" fill="#111927" stroke="#38BDF8" stroke-opacity="0.48" stroke-width="1.5"/>
@@ -218,7 +218,7 @@
     <text x="584" y="31" class="sans foot-lbl">Qlib ↔ Cerebro on 607-stock PIT panel</text>
 
     <line x1="846" y1="-2" x2="846" y2="34" stroke="#818CF8" stroke-opacity="0.2"/>
-    <text x="866" y="13" class="mono foot-val" fill="#6EE7B7">100% Local · Apache-2.0</text>
+    <text x="866" y="13" class="mono foot-val" fill="#6EE7B7">100% Local · AGPL-3.0</text>
     <text x="866" y="31" class="sans foot-lbl">Zero cloud custody · Fail-closed sandbox</text>
   </g>
 </svg>

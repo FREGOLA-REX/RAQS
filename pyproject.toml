@@ -3,7 +3,7 @@ name = "raqs"
 version = "0.5.0"
 description = "RAQS — Reproducible Agentic Quantitative Studio: point-in-time quant engine, dual-engine execution, OS sandbox, and versioned research assets"
 readme = "README.md"
-license = { text = "Apache-2.0" }
+license = { text = "AGPL-3.0-only" }
 requires-python = ">=3.11"
 dependencies = [
   "numpy>=2,<3",

@@ -28,47 +28,48 @@ Every fundamental record, financial restatement, index membership change, and ev
 
 ---
 
-## 2. Causal Verification for Custom Factors & Methods
+## 2. Factor Research Pipeline, Causal Replay & Filing-Alpha Redline
 
-Every custom factor implements a clean `compute(prices, attributes)` contract and runs inside the 9-layer OS sandbox. Before any custom factor enters a study or backtest, RAQS executes **day-by-day causal replay verification**:
+RAQS implements the complete institutional factor research workflow inside deterministic engine controls:
 
-1. The engine computes the factor in batch mode over the evaluation span.
-2. Independently, the host feeds truncated prefix slices day by day (`t = t_0, t_1, ..., t_n`) containing strictly data with `available_at <= t`.
-3. Any discrepancy between the batch value at date `t` and the prefix-only causal value at date `t` immediately rejects the factor as lookahead-contaminated.
+1. **Signal Construction**: Declarative Qlib expressions (29 operators + AST canonicalization + built-in `qlib_alpha158_ohlcv` recipes), sandboxed custom Python factors (`compute(prices, attributes)`), **8 causal intraday microstructure features** (`raqs/intraday_features.py`: `<= 15:00:00+08:00`, 90% coverage, zero interpolation — `intraday_rv`, Amaya `intraday_rskew`/`intraday_rkurt`, `vwap_close_gap`, `open_vol_share`, `close_vol_share`, `am_pm_ret_spread`, `smart_money_q`), and unstructured filing alpha guarded by **`temporal_leakage_redline`** (`raqs/filing_alpha.py`, hard-refusing LLM sentiment scoring on historical windows `<= model_knowledge_cutoff` and enforcing verbatim table coordinates `res-...@rev:t{page}-{idx}` + frozen SHA-256 lexicons).
+2. **Preprocessing & Single-Factor Diagnostics (`raqs/factors.py`, `factor_statistics.py`, `transforms.py`, `group_portfolios.py`)**: MAD/quantile winsorization, cross-sectional Z-score standardization, linear and nonlinear industry/style neutralization (`cubic_poly` / `cubic_spline`), training-only PCA/ZCA/orthogonalization; multi-horizon daily **IC / RankIC / ICIR**, Newey-West HAC intervals, IC decay curves, factor stability & style exposure, and real transaction-costed **quantile group accounts** (never conflated with long-short signal spreads).
+3. **Day-by-Day Causal Prefix Replay & 9 Extensible Custom Layers (`raqs/custom.py`, `custom_methods.py`)**: Custom factors run batch vs. day-by-day `available_at <= t` prefix replay inside the 9-layer OS sandbox (any discrepancy rejects the factor). Beyond factors, all **9 pipeline layers** (`factor`, `universe`, `processing`, `transform`, `model`, `composition`, `portfolio`, `costs`, `objective`) support sandboxed Python verified by lockstep dual-process `1e-9` determinism and runtime interpreter/RNG immutability audits.
 
 ---
 
-## 3. Dual-Engine Execution & Realistic Friction
+## 3. 14 Built-in ML Estimators, Risk Models, Dual-Engine Execution & Sub-Ledgers
 
-Vectorized backtests are fast for exploration; event-driven account simulators catch fill mechanics, cash constraints, lot rounding, and rebalance edge cases. RAQS runs **both** and cross-verifies them:
+Vectorized backtests are fast for exploration; event-driven account simulators catch fill mechanics, cash constraints, lot rounding, and rebalance edge cases. RAQS runs **both** on long-only equity accounts and cross-verifies them:
 
 - **Vectorized Engine (Qlib)**: Fast cross-sectional signal scoring, portfolio weight generation, and turnover accounting.
 - **Event-Driven Engine (Backtrader Cerebro)**: Bar-by-bar order generation, cash/position tracking, and round-trip fill ledger.
 - **Numerical Parity**: Verified down to **`2.3e-8` terminal NAV delta** across a 607-stock historical A-share PIT panel under matched fill rules.
 
-### Execution Costs & Portfolio Construction
+### 14 Built-in ML / Quant Estimators, Structural Risk & Institutional Sub-Ledgers
 
-- **Realistic Friction**: Explicit commission schedules, A-share sell-side stamp duty, square-root ADV (`sqrt_adv`) market impact, and volume participation caps.
-- **1.5×–2× Cost Stress**: Institutional studies evaluate candidate robustness under 1.5× and 2.0× execution cost multipliers before promotion.
-- **10 Portfolio Allocators**: `top_k`, `min_variance`, `mean_variance`, `erc`, `hrp`, `herc`, `black_litterman`, `dynamic_mpo`, `robust_mvo`, and sandboxed `custom` allocators backed by a structural multi-factor risk covariance model.
-- **Fail-Closed Constraints**: Turnover, industry exposure, and tracking-error constraints fail closed if infeasible — RAQS never silently falls back to unconstrained weights.
-- **Account Fills vs. Signal Quantiles**: Long-short quantile spreads are reported strictly as signal diagnostics and never substituted for tradable net-of-cost account equity.
+- **14 Built-in Estimators (`raqs/estimators.py`, `raqs/models.py`)**: `ols`, `ridge`, `lasso`, `elastic_net`, `multi_task_elastic_net`, `huber`, `quantile` (HiGHS), `constrained` (CVXPY/CLARABEL with box/sum/positivity bounds), `pls`, `random_forest`, `gradient_boosting` (HistGBDT), `lightgbm` (MSE/L1/Huber/Quantile + grouped per-date `LambdaRank` & `XE_NDCG`), `linear_rank_ic` (L-BFGS-B Cosine-IC & ListNet), and `direct_sharpe_linear` (turnover-penalized direct Sharpe). All support fixed or rolling refits (`lookback`, `refit_every`), matured-label cutoff (`fit_index - maximum_horizon - 1`), and bounded Optuna TPE / grid / random search with SHA-256 resumable checkpoints (`raqs/optimization.py`).
+- **Barra USE4/CNE6-Style Structural Risk Model (`raqs/factor_risk.py`)**: 6 covariance models including 10-style `structural_multifactor` (market intercept, 6 Tier-A styles, 4 PIT-gated Tier-B fundamental styles, cap-weighted industry, WLS, dual-HL EWMA `42/126`, Newey-West HAC, deterministic Menchero-Wang-Orr Eigenfactor Risk Adjustment, causal Factor & Specific VRA, and low-rank $O(NK)$ CVXPY quadratic forms).
+- **10 Portfolio Allocators & Realistic Friction**: `top_k`, `min_variance`, `mean_variance`, `erc`, `hrp`, `herc`, `black_litterman`, `dynamic_mpo`, `robust_mvo`, and sandboxed `custom`, paired with `icir_net_cost`, PIT tiered slippage, A-share sell stamp duty, `sqrt_adv` market impact, volume participation caps, and `1.5×–2×` cost + `+1`-bar delay stress.
+- **3 Independent Conservation-Verified Sub-Ledger Workflows (`raqs/subledgers.py`)**: Kept strictly isolated from the long-only main backtest engine: Index-Enhanced reconciliation (`max_weight_sum_err <= 1e-4`, conservation `<= 1e-6`), Borrowable Long/Short Margin (PIT borrowable list, daily borrow fee, forced recall, maintenance margin), and Stock-Index Futures Overlay (CFFEX `IC`/`IM`/`IF`/`IH`, strict T+0 futures vs T+1 equity split accounting, `<= 1e-6` conservation), alongside exact **Carino logarithmic return attribution** and stock-by-stock drawdown-episode PnL (`raqs/attribution.py`).
+- **Fail-Closed Constraints & Account Separation**: Turnover, industry exposure, and tracking-error constraints fail closed if infeasible; long-short quantile spreads are reported strictly as signal diagnostics and never substituted for tradable net-of-cost account equity.
 
 ---
 
-## 4. Anti-p-Hacking: `trial_ledger`, DSR / PBO / Holm, and Sealed OOS
+## 4. Anti-p-Hacking: `trial_ledger`, Active-Excess DSR / Purged PBO, Quant IC & Sealed OOS
 
-Overfitting by silent iteration is the primary failure mode of automated quant research. RAQS eliminates unlogged retries through three hard mechanisms:
+Overfitting by silent iteration is the primary failure mode of automated quant research. RAQS eliminates unlogged retries through four hard mechanisms:
 
-1. **Tamper-Evident `trial_ledger`**: Every unique candidate configuration executed against a data-exposure family increments the ledger permanently. Re-running with slight parameter tweaks cannot erase prior search depth.
-2. **Multiple-Testing Diagnostics**:
-   - **Deflated Sharpe Ratio (DSR)** adjusting observed Sharpe for trial count, return skewness, and kurtosis.
-   - **Probability of Backtest Overfitting (PBO)** via combinatorially symmetric cross-validation.
-   - **Holm-Bonferroni** family-wise error control and paired block bootstrap confidence intervals.
-3. **Once-Only Sealed Out-of-Sample (OOS) Fence**:
-   - Each dataset defines a strictly fenced holdout window tracked by `holdout_uses`.
-   - Exploratory search and parameter tuning are blocked from touching the sealed holdout.
-   - Once a candidate consumes a sealed holdout evaluation (`holdout_uses >= 1`), the window is permanently marked used; reused windows are explicitly labeled as validation and cannot be promoted as untouched out-of-sample proof.
+1. **Tamper-Evident `trial_ledger` & Mirror-Fishing Guard**: Every unique candidate configuration executed against a data-exposure family increments `N_raw` permanently across studies; `raqs/studies.py` also flags symmetric `+1/-1` mirror-expression fishing.
+2. **Institutional Multiple-Testing Diagnostics (`raqs/selection.py`)**:
+   - **Shannon Spectral-Entropy `N_eff`**: Adjusts raw trial count by pairwise return correlation rank so near-clone sweeps do not distort penalties.
+   - **Correlation-Debiased Active-Excess & Total-Excess DSR**: Total-excess DSR uses full-family untruncated `all_trial_sharpes` dispersion; whenever a non-degenerate benchmark exists, RAQS gates strictly fail-closed on **active-excess DSR** (`r_p - r_b`, using retained-cohort active-excess IR dispersion to preserve unit consistency together with full-family untruncated `N_raw` and `1/sqrt(1 - rho_bar)` correlation debiasing, `DEFAULT_DSR_MIN = 0.75`) so shared market beta cannot fake alpha.
+   - **Purged & Embargoed CSCV (PBO) + Anchored Purged Walk-Forward**: Auto-purges `max(1, horizon)` bars before each split and embargoes after (`DEFAULT_PBO_MAX = 0.50`); 3-state fail-closed verdict (`measured_ok` / `adverse` / `uncomputable`).
+   - **20,000-Draw Paired Block Bootstrap + 60-Day Block Comparison + Newey-West HAC**: Preserves intraday/serial correlation with Hall-Wilson / Ledoit-Wolf null-centering, plus post-adoption 60-day decay tracking with rollback-proof OOS floors (`raqs/tracking.py`).
+3. **Once-Only Sealed OOS & Cross-Study `M_max = 5` Budget (`raqs/studies.py`)**:
+   - Exploratory search (`split="search"`) overlapping the holdout immediately triggers `holdout_contaminated_by_search` and permanently invalidates the window.
+   - Across studies in the same family, RAQS caps holdout hypotheses at `M_max = 5` with **Holm-Bonferroni** batch control and **front-loaded geometric alpha-spending (`delta = 0.70`)** — explicitly banning back-loaded O'Brien-Fleming (OBF) on strategy OOS (OBF is restricted strictly to Agent RSI evaluation).
+4. **4-Seat Institutional Quant IC (`studio/src/agents/quant-ic.ts`)**: Enforces `HTTP 403` runtime separation of duties (`Factor Researcher`, read-only `Risk & Cost Reviewer`, read-only `Blind Quant Auditor`, and `Portfolio Constructor`) gated on a persisted cryptographic SHA-256 `cohort_gate` bound to the exact `candidateDigest`.
 
 ---
 
@@ -78,7 +79,7 @@ Every Study freezes its measurement contract before execution:
 
 - Dataset snapshot & universe membership rule
 - Train / validation / sealed holdout windows
-- Fill convention (`next_open`, `vwap`, etc. — daily bars never fabricate intraday fills)
+- Fill convention (`next_open` or `next_close`, `ioc` / `gtc`, optional `+1–5` bar execution delay — daily bars never fabricate intraday fills)
 - Fee, stamp-duty, slippage, and impact schedule
 - Objective function and hard risk constraints
 

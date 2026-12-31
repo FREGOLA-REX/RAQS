@@ -22,7 +22,7 @@ flowchart TB
         Plan --> Org["Organization Tree, Skills, Plugins & Connectors"]
     end
 
-    Gateway <-->|"Private Unix Domain Socket (JSON-RPC)"| Engine
+    Gateway <-->|"Private Unix Domain Socket (HTTP/JSON)"| Engine
 
     subgraph Engine["Quantitative Engine & Immutable Evidence Plane (raqs/)"]
         PIT["Bitemporal PIT Store & Corporate Actions"]
@@ -45,13 +45,13 @@ flowchart TB
 
 | Directory / Module | Responsibility |
 | --- | --- |
-| `raqs/market_data.py`, `raqs/sources/` | Bitemporal PIT ingestion (`effective_at` / `available_at`), corporate-action back-adjustment, delisting settlement, simulated markets, BaoStock, AkShare, and optional Tonghuashun plugin |
-| `raqs/studies.py`, `raqs/backtest.py`, `raqs/exchange.py` | Frozen study protocols, vectorized Qlib execution, event-driven Backtrader Cerebro parity verification, realistic fee/stamp-duty/market-impact accounting |
-| `raqs/allocation.py`, `raqs/risk.py` | 10 portfolio allocators (`top_k`, `min_variance`, `mean_variance`, `erc`, `hrp`, `herc`, `black_litterman`, `dynamic_mpo`, `robust_mvo`, `custom`) and structural multi-factor covariance models |
-| `raqs/sandbox.py`, `raqs/engine_zygote.py`, `raqs/qlib_zygote.py` | 9-layer OS sandbox (`sandbox-exec` / `bwrap`), day-by-day causal factor verification, warm Zygote pools, and fail-closed isolation enforcement |
-| `raqs/improvement.py`, `raqs/cohorts.py`, `raqs/tracking.py` | Strategy AutoResearch, tamper-evident `trial_ledger`, DSR / PBO / Holm multiple-testing controls, sealed OOS enforcement, and forward tracking |
-| `raqs/resources.py`, `raqs/retrieval.py`, `raqs/outline.py`, `raqs/web.py` | Local Document Library (PDF, DOCX, PPTX, OCR, Web snapshots), L0–L4 structured retrieval, and optional Apple Silicon MLX embeddings/reranking |
-| `studio/src/studio.ts`, `studio/src/agent/` | Gateway HTTP/SSE API, conversations, Plan Mode, DAG work-unit orchestration, unified sanitization (`aside.ts`), micro/full compaction (`compaction.ts`), scoped memory (`memory.ts`) |
+| `raqs/market_data.py`, `raqs/data_sources.py`, `raqs/ths_pit.py`, `raqs/fundamentals.py`, `raqs/intraday_features.py` | Bitemporal PIT ingestion (`effective_at` / `available_at`), corporate-action back-adjustment, delisting settlement, 8 causal intraday microstructure features, simulated markets, BaoStock, AkShare, and optional Tonghuashun plugin |
+| `raqs/studies.py`, `raqs/backtest.py`, `raqs/exchange.py`, `raqs/subledgers.py`, `raqs/attribution.py` | Frozen study protocols, vectorized Qlib execution, event-driven Backtrader Cerebro parity verification, realistic fee/stamp-duty/market-impact accounting, 3 conservation-verified sub-ledgers, and exact Carino return attribution |
+| `raqs/estimators.py`, `raqs/models.py`, `raqs/optimization.py`, `raqs/allocation.py`, `raqs/factor_risk.py` | 14 built-in ML & quant estimators, rolling matured-label refits, Optuna TPE SHA-256 checkpoints, 10 portfolio allocators (`top_k` .. `robust_mvo`, `custom`), and Barra-style 10-style structural factor risk covariance models |
+| `raqs/sandbox.py`, `raqs/custom.py`, `raqs/custom_methods.py`, `raqs/engine_zygote.py`, `raqs/qlib_zygote.py` | 9-layer OS sandbox (macOS Seatbelt `libsandbox` / Linux `bwrap`), 9 extensible custom pipeline layers with lockstep dual-run determinism, day-by-day causal factor verification, and warm Zygote pools |
+| `raqs/improvement.py`, `raqs/selection.py`, `raqs/cohorts.py`, `raqs/tracking.py`, `raqs/filing_alpha.py` | Strategy AutoResearch (AlphaEvolve archive + R&D-Agent(Q) bandit), `trial_ledger`, spectral-entropy `N_eff`, active-excess DSR / Purged PBO / Holm, `temporal_leakage_redline`, sealed OOS fence, and 60-day decay tracking |
+| `raqs/resources.py`, `raqs/retrieval.py`, `raqs/outline.py`, `raqs/documents.py`, `raqs/web.py` | Local Document Library (PDF, DOCX, PPTX, zero-download RapidOCR, Web snapshots), L0–L4 structured retrieval, and optional Apple Silicon MLX embeddings/reranking |
+| `studio/src/studio.ts`, `studio/src/agent/`, `studio/src/agents/quant-ic.ts`, `studio/src/connectors/` | Gateway HTTP/SSE API, conversations, Plan Mode, DAG work-unit orchestration, 4-seat Quant IC (`cohort_gate`), MCP+OAuth connectors, local `llama-server` models, unified sanitization (`aside.ts`), micro/full compaction, and scoped memory |
 | `studio/src/team/` | Independent planner review, multi-role verification, and adjudication before delivery |
 | `studio/src/learning/` | Dual-Layer RSI curator, 4-bucket protection case selector, parameterized mechanism probes, 4-arm ablation subtraction checks, and drift-triggered revalidation |
 | `studio/src/runtime/` | Revisioned runtime feature switches (`catalog.ts`, `store.ts`) and per-role model routing |
@@ -88,7 +88,7 @@ Long quantitative studies easily accumulate hundreds of thousands of tokens of t
 RAQS strictly separates two learning loops that never overwrite each other:
 
 1. **Strategy AutoResearch (`raqs/improvement.py`)**: Searches and compares quantitative assets (factors, models, combinations, portfolio rules, strategies) under frozen protocols, trial budgets, and sealed OOS discipline.
-2. **Agent RSI (`studio/src/learning/`)**: Improves agent working methods (skills, playbooks, organization mounts, scoped memory) through experience capture, deterministic 4-bucket protection-case replay (must-pass invariants, high-risk boundaries, stalest rotation, unbiased holdout), 4-arm ablation verification, and explicit researcher approval or rollback.
+2. **Agent RSI (`studio/src/learning/`)**: Improves agent working methods (skills, playbooks, organization mounts, scoped memory) through experience capture, deterministic 4-bucket protection-case replay (must-pass invariants, high-risk boundaries, stalest rotation, unbiased holdout), pre-registered OBF sequential stopping (plus 2×2 four-arm ablation verification for co-occurring rule pruning), and explicit researcher approval or rollback.
 
 ---
 

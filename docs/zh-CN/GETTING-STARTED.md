@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | **Python** | `3.12+` 与 [`uv`](https://docs.astral.sh/uv/) | 管理 Python 虚拟环境与量化引擎依赖 |
 | **Node.js** | `24+`（`npm`） | 运行 RAQS Studio 服务（`pi-durable`）并构建前端工作台 |
-| **操作系统沙箱** | macOS 内置 `sandbox-exec`，或 Linux `bubblewrap`（`bwrap`） | 自定义因子、自定义方法与技能脚本**必备**；缺失时系统 fail-closed 拒收 |
+| **操作系统沙箱** | macOS Seatbelt（`libsandbox` / `sandbox-exec`），或 Linux `bubblewrap`（`bwrap`） | 自定义因子、自定义方法与技能脚本**必备**；缺失时系统 fail-closed 拒收 |
 | **OpenMP（macOS）** | `brew install libomp` | macOS 上运行 LightGBM 树模型所需 |
 
 Debian / Ubuntu / WSL 安装 bubblewrap：
@@ -68,21 +68,23 @@ cd studio && npm start -- --root ../.raqs-example
 
 ## 4. 配置模型提供商
 
-RAQS Studio 支持标准 OpenAI、Anthropic 及本机已登录的 Codex CLI 模型：
+RAQS Studio 支持标准 OpenAI、Anthropic、本机已登录的 Codex CLI，以及**100% 离线本地 OpenAI 兼容推理服务**（如 `llama-server`，通过 `RAQS_LOCAL_MODELS` 与 `--model local/<id>:high` 接入）：
 
 - **界面配置**：在 **设置 › 模型（Settings › Models）** 中配置 API Key 或登录态，并为不同角色（主对话、规划、独立审查、后台任务）分别指定模型。
-- **命令行覆盖**：直接复用本机已登录的 Codex CLI：
+- **命令行覆盖**：直接复用本机已登录的 Codex CLI（或连接本机 `llama-server`）：
 
 ```sh
 cd studio
 npm start -- --model codex/gpt-5:high
+# 或完全离线本地模型：
+# RAQS_LOCAL_MODELS=http://127.0.0.1:8080/v1 npm start -- --model local/<model-id>:high
 ```
 
 运行时功能开关与分角色模型配置以版本化 JSON 保存在 `<root>/runtime-control/`，也可通过 CLI 查看或修改：
 
 ```sh
 cd studio
-node src/control.ts --root ../.raqs-studio status
+node src/control.ts --root ../.raqs-studio state
 node src/control.ts --root ../.raqs-studio set planner=off --reason "单轮测试"
 ```
 

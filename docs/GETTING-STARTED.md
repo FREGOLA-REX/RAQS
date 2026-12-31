@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | **Python** | `3.12+` with [`uv`](https://docs.astral.sh/uv/) | Manages the Python virtual environment and quantitative engine dependencies |
 | **Node.js** | `24+` (`npm`) | Runs the RAQS Studio server (`pi-durable`) and compiles the web workbench |
-| **OS Sandbox** | macOS built-in `sandbox-exec`, or Linux `bubblewrap` (`bwrap`) | **Mandatory** for custom factors, custom methods, and skill scripts; RAQS fails closed if OS isolation is absent |
+| **OS Sandbox** | macOS Seatbelt (`libsandbox` / `sandbox-exec`), or Linux `bubblewrap` (`bwrap`) | **Mandatory** for custom factors, custom methods, and skill scripts; RAQS fails closed if OS isolation is absent |
 | **OpenMP (macOS)** | `brew install libomp` | Required for LightGBM tree models on macOS |
 
 On Debian / Ubuntu / WSL:
@@ -68,21 +68,23 @@ cd studio && npm start -- --root ../.raqs-example
 
 ## 4. Configure Model Providers
 
-RAQS Studio supports standard OpenAI, Anthropic, and local Codex CLI models:
+RAQS Studio supports standard OpenAI, Anthropic, local Codex CLI, and **100% air-gapped local OpenAI-compatible servers** (such as `llama-server` via `RAQS_LOCAL_MODELS` and `--model local/<id>:high`):
 
 - **In the UI**: Open **Settings › Models** to sign in or configure API keys and assign models per role (main conversation, planning, verification, background tasks).
-- **Via CLI override**: Reuse a signed-in local Codex CLI directly:
+- **Via CLI override**: Reuse a signed-in local Codex CLI directly (or connect a local `llama-server`):
 
 ```sh
 cd studio
 npm start -- --model codex/gpt-5:high
+# Or air-gapped local model:
+# RAQS_LOCAL_MODELS=http://127.0.0.1:8080/v1 npm start -- --model local/<model-id>:high
 ```
 
 Runtime switches and per-role model bindings are persisted as versioned JSON under `<root>/runtime-control/` and can also be updated via CLI:
 
 ```sh
 cd studio
-node src/control.ts --root ../.raqs-studio status
+node src/control.ts --root ../.raqs-studio state
 node src/control.ts --root ../.raqs-studio set planner=off --reason "single-turn test"
 ```
 

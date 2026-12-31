@@ -22,7 +22,7 @@ flowchart TB
         Plan --> Org["组织树、技能、插件与连接器"]
     end
 
-    Gateway <-->|"本机私有 Unix Socket (JSON-RPC)"| Engine
+    Gateway <-->|"本机私有 Unix Socket (HTTP/JSON)"| Engine
 
     subgraph Engine["量化计算与不可变证据平面 (raqs/)"]
         PIT["双时态 PIT 存储与公司行为复权"]
@@ -45,13 +45,13 @@ flowchart TB
 
 | 目录 / 模块 | 核心职责 |
 | --- | --- |
-| `raqs/market_data.py`、`raqs/sources/` | 双时态 PIT 入库（`effective_at` / `available_at`）、公司行为向后复权、退市清算、模拟市场、BaoStock、AkShare 与可选同花顺插件 |
-| `raqs/studies.py`、`raqs/backtest.py`、`raqs/exchange.py` | 冻结研究协议、向量化 Qlib 执行、事件驱动 Backtrader Cerebro 逐笔复算、真实手续费/印花税/市场冲击记账 |
-| `raqs/allocation.py`、`raqs/risk.py` | 10 种组合优化器（`top_k`、`min_variance`、`mean_variance`、`erc`、`hrp`、`herc`、`black_litterman`、`dynamic_mpo`、`robust_mvo`、`custom`）与结构化多因子协方差模型 |
-| `raqs/sandbox.py`、`raqs/engine_zygote.py`、`raqs/qlib_zygote.py` | 9 层操作系统沙箱（`sandbox-exec` / `bwrap`）、逐日因果回放校验、温热 Zygote 进程池与 fail-closed 强约束 |
-| `raqs/improvement.py`、`raqs/cohorts.py`、`raqs/tracking.py` | 策略自动研究、防篡改 `trial_ledger`、DSR / PBO / Holm 多重检验控制、封存样本外门禁与前瞻跟踪 |
-| `raqs/resources.py`、`raqs/retrieval.py`、`raqs/outline.py`、`raqs/web.py` | 本地文档资料库（PDF、DOCX、PPTX、OCR、网页快照）、L0–L4 结构化检索与可选 Apple Silicon 本地 MLX 向量/精排 |
-| `studio/src/studio.ts`、`studio/src/agent/` | 网关 HTTP/SSE 接口、对话、Plan Mode、DAG 工作单元编排、四路统一清洗（`aside.ts`）、微/全量压缩（`compaction.ts`）与分级记忆（`memory.ts`） |
+| `raqs/market_data.py`、`raqs/data_sources.py`、`raqs/ths_pit.py`、`raqs/fundamentals.py`、`raqs/intraday_features.py` | 双时态 PIT 入库（`effective_at` / `available_at`）、公司行为向后复权、退市清算、8 个因果日内微观结构特征、模拟市场、BaoStock、AkShare 与可选同花顺插件 |
+| `raqs/studies.py`、`raqs/backtest.py`、`raqs/exchange.py`、`raqs/subledgers.py`、`raqs/attribution.py` | 冻结研究协议、向量化 Qlib 执行、事件驱动 Backtrader Cerebro 逐笔复算、真实手续费/印花税/市场冲击记账、3 套守恒验算专业子账本与 Carino 精确归因 |
+| `raqs/estimators.py`、`raqs/models.py`、`raqs/optimization.py`、`raqs/allocation.py`、`raqs/factor_risk.py` | 14 类内置量化 ML 估计器、到期标签滚动重训、Optuna TPE SHA-256 断点搜索、10 种组合优化器与 Barra 风格 10 维结构化多因子风险协方差模型 |
+| `raqs/sandbox.py`、`raqs/custom.py`、`raqs/custom_methods.py`、`raqs/engine_zygote.py`、`raqs/qlib_zygote.py` | 9 层操作系统沙箱（macOS Seatbelt `libsandbox` / Linux `bwrap`）、9 层可扩展自定义流水线与双跑确定性校验、逐日因果回放与温热 Zygote 进程池 |
+| `raqs/improvement.py`、`raqs/selection.py`、`raqs/cohorts.py`、`raqs/tracking.py`、`raqs/filing_alpha.py` | 策略自动研究（AlphaEvolve 档案 + R&D-Agent(Q) Bandit）、`trial_ledger`、谱熵 `N_eff`、主动超额 DSR / Purged PBO / Holm、`temporal_leakage_redline`、封存样本外与 60 日衰减跟踪 |
+| `raqs/resources.py`、`raqs/retrieval.py`、`raqs/outline.py`、`raqs/documents.py`、`raqs/web.py` | 本地文档资料库（PDF、DOCX、PPTX、零下载 RapidOCR、网页快照）、L0–L4 结构化检索与可选 Apple Silicon 本地 MLX 向量/精排 |
+| `studio/src/studio.ts`、`studio/src/agent/`、`studio/src/agents/quant-ic.ts`、`studio/src/connectors/` | 网关 HTTP/SSE 接口、对话、Plan Mode、DAG 工作单元编排、4 席量化投委会（`cohort_gate`）、MCP+OAuth 连接器、本地 `llama-server` 模型、四路统一清洗、微/全量压缩与分级记忆 |
 | `studio/src/team/` | 独立计划评审、多角色复核与交付前裁决 |
 | `studio/src/learning/` | 双层 RSI 审校器、四桶保护用例选择器、参数化机制探针、四臂消融减法验证与漂移触发重验 |
 | `studio/src/runtime/` | 版本化运行时开关目录（`catalog.ts`、`store.ts`）与分角色模型路由 |
@@ -88,7 +88,7 @@ flowchart TB
 RAQS 严格解耦两条永不混淆的改进闭环：
 
 1. **策略自动研究（`raqs/improvement.py`）**：在冻结协议、预算上限与封存样本外门禁下演进量化研究资产（因子、模型、合成、组合、策略）。
-2. **智能体双层 RSI（`studio/src/learning/`）**：通过经验捕获、四桶确定性保护用例回放（必守不变量、高风险边界、最久未检轮换、无偏随机留出）、四臂消融减法验证与研究员显式采用/回滚，演进智能体的工作方法（技能、Playbook、组织挂载、分级记忆）。
+2. **智能体双层 RSI（`studio/src/learning/`）**：通过经验捕获、四桶确定性保护用例回放（必守不变量、高风险边界、最久未检轮换、无偏随机留出）、预登记 OBF 序贯停止门禁（共存规则裁剪另经四臂消融减法验证）与研究员显式采用/回滚，演进智能体的工作方法（技能、Playbook、组织挂载、分级记忆）。
 
 ---
 

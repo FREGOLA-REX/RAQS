@@ -23,20 +23,20 @@ RAQS 定位为**本地优先的研究与模拟工作台**（无云端托管、�
 
 | 防护层级 | 控制机制 |
 | --- | --- |
-| **1. 原生操作系统隔离** | **macOS**：Seatbelt（`sandbox-exec`）默认拒绝策略。**Linux / WSL**：bubblewrap（`bwrap`）挂载、PID 与网络命名空间隔离。 |
-| **2. Fail-Closed 硬门禁** | 若宿主环境缺失可用的 `sandbox-exec` 或 `bwrap`，自定义代码**直接拒绝执行**，绝不降级为裸子进程运行。 |
+| **1. 原生操作系统隔离** | **macOS**：Seatbelt 默认拒绝策略（Python 引擎内直调 `libsandbox` `sandbox_init`，Studio RSI 校验器调用 `sandbox-exec`）。**Linux / WSL**：bubblewrap（`bwrap`）挂载、PID 与网络命名空间隔离。 |
+| **2. Fail-Closed 硬门禁** | 若宿主环境缺失可用的 macOS Seatbelt 或 Linux `bwrap`，自定义代码**直接拒绝执行**，绝不降级为裸子进程运行。 |
 | **3. 网络全面阻断** | 在内核沙箱层禁止出入站 Socket，自定义因子代码零网络访问权限。 |
 | **4. 最小只读文件系统** | 仅挂载必需的 Python 运行时与临时只读/隔离工作区；用户主目录、工作区 SQLite 与其他仓库均不可见。 |
 | **5. 进程隔离与温热 Zygote** | 在独立 Worker / 温热 Zygote 进程中执行，与 Studio 网关和引擎主进程解耦，异常或超时后确定性清理回收。 |
-| **6. 资源与墙钟上限** | 强制 CPU、内存与超时上限，防止死循环或内存爆炸拖垮工作台。 |
-| **7. AST 与导入白名单** | 执行前静态检查并拦截危险内置函数、动态 `eval`/`exec` 逃逸与非授权系统模块。 |
-| **8. 模块不可变校验** | 校验核心数值与引擎模块完整性，防止运行期 Monkey-Patch 篡改。 |
+| **6. 资源与墙钟上限** | 强制 CPU（`RLIMIT_CPU` 软硬上限）、内存、文件大小（`RLIMIT_FSIZE`）与超时上限，防止死循环或内存爆炸拖垮工作台。 |
+| **7. 按次 Fork COW 隔离、环境剥离与 FD 审计** | 自定义方法在按次 Fork 的写时复制子进程内运行，剥离宿主 `os.environ`、审计开放文件描述符白名单（`<= {0,1,2}`）并执行双进程 `1e-9` 确定性核验；声明式 Qlib 因子表达式另在 `raqs/expressions.py` 经静态 AST 校验拦截未来窗口。 |
+| **8. 运行期解释器、模块与 RNG 不可变审计** | `_build_verifier()` 跨调用审计 `sys.modules`、`os.environ`、MT19937 RNG 状态可达性、标准库缓存、类 `__dict__` 与函数默认参数，发现篡改立即 `os._exit(1)` 终止。 |
 | **9. 逐日因果前缀回放校验** | 宿主按交易日逐日投喂截断前缀，在沙箱内仍捕获隐蔽的未来函数泄露。 |
 
 ### 各平台验证范围（诚实声明）
 
-- **macOS（`sandbox-exec` / Seatbelt）**：已在真机内核环境下完成全量对抗实证，覆盖文件越权拒绝、网络阻断与 `120 万` NaN 恶意输入压测。
-- **Linux / WSL（`bwrap` / bubblewrap）**：后端已完成完整实现并通过自动化契约与调用测试；在 Linux / 容器环境下部署时请确保内核允许非特权用户命名空间。
+- **macOS（Seatbelt / `libsandbox` 与 `sandbox-exec`）**：已在真机内核环境下完成全量对抗实证，覆盖 8 路越权逃逸拒绝、文件拒读、网络阻断与 `120 万` NaN 恶意输入压测。
+- **Linux / WSL（`bwrap` / bubblewrap）**：已在 GitHub Actions `ubuntu-latest` CI 真机验证通过（`.github/workflows/ci.yml` 实际安装 `bubblewrap`、开启非特权用户命名空间并实跑隔离与逃逸测试套件）；在 Linux / 容器环境下部署时请确保内核允许非特权用户命名空间。
 
 ---
 

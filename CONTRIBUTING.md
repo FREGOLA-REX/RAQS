@@ -61,4 +61,4 @@ We actively welcome RFCs and PRs in the following high-impact areas (check open 
 
 ## License
 
-By contributing to RAQS, you agree that your contributions will be licensed under the [Apache License 2.0](LICENSE).
+RAQS is dual-licensed under the [GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-only`) and commercial licenses as described in [NOTICE](NOTICE). By submitting a contribution (such as a pull request, patch, or issue attachment), you represent that you have the right to submit it and grant `FREGOLA-REX` a perpetual, worldwide, non-exclusive, royalty-free, irrevocable copyright and patent license to use, modify, reproduce, distribute, and sublicense your contribution under both `AGPL-3.0-only` and commercial license terms.
