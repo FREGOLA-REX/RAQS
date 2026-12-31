@@ -42,9 +42,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yyfmi-dot/RAQS"
-Repository = "https://github.com/yyfmi-dot/RAQS"
-Issues = "https://github.com/yyfmi-dot/RAQS/issues"
+Homepage = "https://github.com/FREGOLA-REX/RAQS"
+Repository = "https://github.com/FREGOLA-REX/RAQS"
+Issues = "https://github.com/FREGOLA-REX/RAQS/issues"
 
 [build-system]
 requires = ["setuptools>=75"]

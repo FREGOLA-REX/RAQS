@@ -104,7 +104,7 @@ Deep subsystem contracts — module ownership, Plan DAG & `InputBinding`, compac
 ### Clone, Seed a Deterministic Demo & Launch Studio
 
 ```sh
-git clone https://github.com/yyfmi-dot/RAQS.git
+git clone https://github.com/FREGOLA-REX/RAQS.git
 cd RAQS
 
 # 1. Install the Python quantitative engine

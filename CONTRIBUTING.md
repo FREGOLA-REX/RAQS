@@ -14,7 +14,7 @@ Before opening a pull request, keep RAQS's non-negotiable invariants in mind:
 ## Local Development Setup
 
 ```sh
-git clone https://github.com/yyfmi-dot/RAQS.git
+git clone https://github.com/FREGOLA-REX/RAQS.git
 cd RAQS
 
 # Python quantitative engine

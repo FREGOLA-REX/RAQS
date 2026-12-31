@@ -19,7 +19,7 @@ Please **do not** report security vulnerabilities (sandbox escapes, SSRF bypasse
 
 Instead, report them privately using GitHub Security Advisories:
 
-- Open a private report at <https://github.com/yyfmi-dot/RAQS/security/advisories/new>
+- Open a private report at <https://github.com/FREGOLA-REX/RAQS/security/advisories/new>
 
 Please include:
 1. Component affected (`raqs/` engine, OS sandbox, `studio/` gateway, or web UI)

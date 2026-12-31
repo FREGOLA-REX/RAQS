@@ -5,7 +5,7 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yyfmi-dot/RAQS.git"
+    "url": "https://github.com/FREGOLA-REX/RAQS.git"
   },
   "description": "RAQS — Reproducible Agentic Quantitative Studio: agent plane, durable orchestration, dual-layer RSI, and web UI.",
   "type": "module",

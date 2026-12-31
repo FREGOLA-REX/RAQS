@@ -104,7 +104,7 @@ RAQS 的每项核心能力均经过配对对照（Before → After）A/B 实测�
 ### 克隆、生成确定性示例并启动 Studio
 
 ```sh
-git clone https://github.com/yyfmi-dot/RAQS.git
+git clone https://github.com/FREGOLA-REX/RAQS.git
 cd RAQS
 
 # 1. 安装 Python 量化引擎依赖

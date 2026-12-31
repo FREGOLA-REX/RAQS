@@ -26,7 +26,7 @@ sudo apt update && sudo apt install -y bubblewrap
 ## 2. Clone, Install, and Launch
 
 ```sh
-git clone https://github.com/yyfmi-dot/RAQS.git
+git clone https://github.com/FREGOLA-REX/RAQS.git
 cd RAQS
 
 # 1. Install the Python quantitative engine

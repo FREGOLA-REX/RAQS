@@ -26,7 +26,7 @@ sudo apt update && sudo apt install -y bubblewrap
 ## 2. 克隆、安装并启动
 
 ```sh
-git clone https://github.com/yyfmi-dot/RAQS.git
+git clone https://github.com/FREGOLA-REX/RAQS.git
 cd RAQS
 
 # 1. 安装 Python 量化引擎依赖

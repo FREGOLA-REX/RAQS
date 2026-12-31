@@ -21,7 +21,7 @@ Examples of unacceptable behavior include:
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately to the project maintainers via <https://github.com/yyfmi-dot/RAQS/security/advisories/new>. All reports will be reviewed promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately to the project maintainers via <https://github.com/FREGOLA-REX/RAQS/security/advisories/new>. All reports will be reviewed promptly and fairly.
 
 ## Attribution
 
