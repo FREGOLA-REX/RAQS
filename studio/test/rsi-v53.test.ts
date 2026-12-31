@@ -10,6 +10,7 @@
 // Each step's real inputs and outputs are written to RSI_V53_OUT when it names a directory.
 
 import assert from "node:assert/strict";
+import { cpus } from "node:os";
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
@@ -120,7 +121,12 @@ async function settle(studio: Studio, key: string) {
   for (let tries = 0; tries < 400; tries++) {
     await studio.harness.waitForIdle(BG);
     const units = Object.values((await studio.harness.snapshot(WorkDoc, id, BG))?.units ?? {});
-    if (units.every((unit) => ["done", "blocked", "failed", "stopped", "timed_out", "cancelled"].includes(unit.status))) break;
+    if (
+      !studio.extensions.turnEnd.reading(id) &&
+      units.every((unit) => ["done", "blocked", "failed", "stopped", "timed_out", "cancelled"].includes(unit.status))
+    ) {
+      break;
+    }
     await delay(25);
   }
   await studio.harness.waitForIdle(BG);
@@ -158,7 +164,7 @@ const TASK = "Price these three A-share trades net of costs";
 const WITHOUT = "Priced net of 2.5 bps commission per side.";
 const WITH = "Priced net of 2.5 bps commission per side and stamp duty on sells.";
 
-describe("rsi-v53", { concurrency: 5 }, () => {
+describe("rsi-v53", { concurrency: Math.min(5, Math.max(2, cpus().length)) }, () => {
 test("an intermittent redo: the reruns' first divergence reaches the study's brief, and a diagnosis without its walk is refused", async () => {
   const record = kept();
   // The pricer's turns on the original task: the captured one, then the reruns, which differ in whether it reads the skill.

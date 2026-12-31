@@ -17,6 +17,7 @@ const projectDir = resolve(studioDir, "..");
 const python = process.env.RAQS_TEST_PYTHON ?? join(projectDir, ".venv", "bin", "python");
 const rawArgs = process.argv.slice(2);
 let cliConcurrency;
+let cliShard;
 const userArgs = [];
 for (let i = 0; i < rawArgs.length; i++) {
   const arg = rawArgs[i];
@@ -24,11 +25,16 @@ for (let i = 0; i < rawArgs.length; i++) {
     cliConcurrency = rawArgs[++i];
   } else if (arg.startsWith("--concurrency=")) {
     cliConcurrency = arg.slice("--concurrency=".length);
+  } else if (arg === "--shard" && rawArgs[i + 1]) {
+    cliShard = rawArgs[++i];
+  } else if (arg.startsWith("--shard=")) {
+    cliShard = arg.slice("--shard=".length);
   } else {
     userArgs.push(arg);
   }
 }
-const concurrency = cliConcurrency ?? process.env.RAQS_TEST_CONCURRENCY ?? "8";
+const defaultConcurrency = String(Math.min(8, Math.max(2, cpus().length)));
+const concurrency = cliConcurrency ?? process.env.RAQS_TEST_CONCURRENCY ?? defaultConcurrency;
 
 // Measured Top heavy-tail Studio test files (including all 12 previously missing slow files from v1.2 §2.1).
 // Serves as deterministic fail-closed fallback when no trust-validated timings-manifest.v2.json is present.
@@ -344,7 +350,17 @@ rmSync(join(root, "__seed_credentials__.json"), { force: true });
 
 async function runCli() {
   const discovered = readdirSync(join(studioDir, "test")).filter((name) => name.endsWith(".test.ts"));
-  const testFiles = userArgs.length ? userArgs : resolveDynamicOrder(discovered).map((name) => join("test", name));
+  let orderedFiles = userArgs.length ? userArgs : resolveDynamicOrder(discovered).map((name) => join("test", name));
+  const shardSpec = cliShard ?? process.env.RAQS_TEST_SHARD;
+  if (shardSpec && !userArgs.length) {
+    const [idxRaw, totalRaw] = shardSpec.split("/");
+    const idx = Number(idxRaw);
+    const total = Number(totalRaw);
+    if (Number.isInteger(idx) && Number.isInteger(total) && total > 0 && idx >= 0 && idx < total) {
+      orderedFiles = orderedFiles.filter((_, i) => i % total === idx);
+    }
+  }
+  const testFiles = orderedFiles;
   const sockDir = mkdtempSync(join(tmpdir(), "raqs-zygote-"));
   chmodSync(sockDir, 0o700);
   const engineSockPath = join(sockDir, "engine-zygote.sock");

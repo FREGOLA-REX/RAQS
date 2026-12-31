@@ -488,7 +488,7 @@ function runSandboxedProcess(
 }
 
 export const DARWIN_SANDBOX_SH = 'cpu="$1"; prof="$2"; shift 2; ulimit -t "$cpu"; exec /usr/bin/sandbox-exec -p "$prof" -- "$@"';
-export const LINUX_SANDBOX_SH = 'cpu="$1"; shift; ulimit -t "$cpu"; exec bwrap "$@"';
+export const LINUX_SANDBOX_SH = 'cpu="$1"; shift; ulimit -H -t $((cpu + 1)) 2>/dev/null || true; ulimit -S -t "$cpu"; exec bwrap "$@"';
 
 export class StudioVerifierRegistry {
   private readonly manifests = new Map<string, VerifierManifest>();

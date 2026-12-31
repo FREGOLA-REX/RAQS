@@ -135,7 +135,15 @@ except OSError as exc:
     reg.authorize("verifier-probe-net", authorized_by="test", expected_manifest_sha256=reg.register(m_net)["manifest_sha256"])
     res_net = reg.run("verifier-probe-net", {"target": "net"})
     assert res_net["verdict"] == "pass_no_veto", f"Expected OS sandbox to deny socket, got {res_net}"
-    assert res_net["details"]["errno"] in {1, 13, 61, 65, 101}  # EPERM / EACCES / EHOSTUNREACH
+    import errno as _errno
+
+    assert res_net["details"]["errno"] in {
+        _errno.EPERM,
+        _errno.EACCES,
+        _errno.ECONNREFUSED,
+        _errno.EHOSTUNREACH,
+        _errno.ENETUNREACH,
+    }
 
     # 2) External file read (outside isolated workdir) MUST be denied by OS kernel!
     read_src = """import json, sys

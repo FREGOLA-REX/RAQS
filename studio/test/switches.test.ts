@@ -20,7 +20,7 @@ import { CATALOG, type SwitchEntry } from "../src/runtime/catalog.ts";
 import { parseSwitchArgs, RuntimeControl } from "../src/runtime/control.ts";
 import { RevisionConflict, RuntimeStore } from "../src/runtime/store.ts";
 import { startGateway } from "../src/http/server.ts";
-import { recordLoss, call, type Fixture, openStudio, proposeBuild, retireTestAgents, say, scriptedModels, startEngine } from "./support.ts";
+import { recordLoss, call, type Fixture, openStudio, proposeBuild, retireTestAgents, say, scriptedModels, startEngine, waitForTurnEnd } from "./support.ts";
 
 let fixture: Fixture;
 before(async () => {
@@ -299,8 +299,10 @@ test("group_learning off: a defect at the group layer is judged and kept, but op
       const { id } = await studio.conversations.create();
       await studio.conversations.send(id, "Does momentum hold on the SSE 50?");
       await studio.harness.waitForIdle(BG);
+      await waitForTurnEnd(studio, id);
       await studio.conversations.send(id, "That's wrong: the check never looked at point-in-time membership.");
       await studio.harness.waitForIdle(BG);
+      await waitForTurnEnd(studio, id);
       for (let round = 0; round < 6 && (await studio.curator.checkOnce()); round++);
       const doc = await studio.harness.snapshot(CuratorDoc, BG);
       const judged = Object.values(doc?.judged ?? {}).find((item) => item.trigger === "feedback");

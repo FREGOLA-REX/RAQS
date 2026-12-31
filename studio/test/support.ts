@@ -315,6 +315,16 @@ export async function openStudio(fixture: Fixture, models: MutableModels, name =
   });
 }
 
+/** Wait until the asynchronous turn-end guard inspection for `key` finishes so `curator.checkOnce()` never races `goingOn()`. */
+export async function waitForTurnEnd(studio: Studio, key: string, timeoutMs = 10_000): Promise<void> {
+  const id = (await studio.conversations.conversation(key)).id;
+  const deadline = Date.now() + timeoutMs;
+  while (studio.extensions.turnEnd.reading(id)) {
+    if (Date.now() > deadline) throw new Error(`turnEnd.reading(${key}) did not settle`);
+    await new Promise((r) => setTimeout(r, 10));
+  }
+}
+
 /** A compact transcript for assertion messages: one line per message. */
 export function transcript(messages: readonly Message[]): string {
   return messages

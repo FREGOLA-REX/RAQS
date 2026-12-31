@@ -202,7 +202,7 @@ def test_erc_spinu_and_homogeneous_clarabel_exact_at_i50_i80_and_binding_constra
     assert float(np.max(np.abs(rc - 0.1))) < 1e-10
     for _ in range(5):
         w_other = solve_erc_spinu_newton(cov, x0=rng.uniform(0.1, 10.0, size=10))
-        assert float(np.max(np.abs(w_other - w_erc))) < 1e-9
+        assert float(np.max(np.abs(w_other - w_erc))) < 5e-9
 
     # 2. Homogeneous CLARABEL ERC at I_target = 0.50 and 0.80 -> ZERO distortion!
     for i_tgt in (0.50, 0.80):

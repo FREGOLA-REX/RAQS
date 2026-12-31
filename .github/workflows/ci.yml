@@ -54,8 +54,12 @@ jobs:
           PY
 
   studio-workbench:
-    name: Studio Agent & Web UI (check + build + tests)
+    name: Studio Agent & Web UI (shard ${{ matrix.shard }}/2)
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
     env:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
@@ -86,16 +90,19 @@ jobs:
         run: npm ci
 
       - name: TypeScript typecheck
+        if: matrix.shard == 0
         working-directory: studio
         run: npm run check
 
       - name: Production web bundle build
+        if: matrix.shard == 0
         working-directory: studio
         run: npm run build
 
       - name: Verify zero sourcemaps in production dist
+        if: matrix.shard == 0
         run: test "$(find studio/web/dist -name '*.map' | wc -l)" -eq 0
 
-      - name: Run Studio test suite
+      - name: Run Studio test suite shard
         working-directory: studio
-        run: node scripts/run-tests-warm.mjs
+        run: node scripts/run-tests-warm.mjs --concurrency=2 --shard=${{ matrix.shard }}/2

@@ -13,7 +13,7 @@ import { WorkDoc } from "../src/agent/work.ts";
 import type { JsonObject, ProposalItem } from "../src/engine/client.ts";
 import { CASES_PER_FAMILY, keepEntries, namedEntries, familyOf, inForce, rulerFor, retireBeyond, type Sample, afterStudy, interventionHistory, interventionReferences, interventionPoints, lossPlacement, plannerCandidates, authorOf, elsewhere, inRedo, resting, spoken, CHECK_MS, RECHECK_MS, concerns, CuratorDoc, type Defect, DID_NOT_HOLD, didNotHold, fate, mainDefect, measurable, LearningCurator, type Mechanism, opensAtOnce, proposedByLearning, protectionSamples, revisable, recurrences, restUntil, type Signal, studiedMechanism } from "../src/learning/curator.ts";
 import type { EngineClient } from "../src/engine/client.ts";
-import { recordLoss, call, type Fixture, openStudio, say, scriptedModels, startEngine, proposeBuild, retireTestAgents } from "./support.ts";
+import { recordLoss, call, type Fixture, openStudio, say, scriptedModels, startEngine, proposeBuild, retireTestAgents, waitForTurnEnd } from "./support.ts";
 import { startGateway } from "../src/http/server.ts";
 
 let fixture: Fixture;
@@ -72,6 +72,7 @@ test("feedback is evaluated once its redo is delivered, a redo still wrong opens
     const { id } = await studio.conversations.create();
     await studio.conversations.send(id, "Draft a momentum study");
     await studio.harness.waitForIdle(BG);
+    await waitForTurnEnd(studio, id);
     const first = (await studio.harness.snapshot(TurnDoc, conversationId(id)!, BG))!.root;
     assert.equal(await studio.curator.checkOnce(), true);
     let state = (await studio.harness.snapshot(CuratorDoc, BG))!;
@@ -80,6 +81,7 @@ test("feedback is evaluated once its redo is delivered, a redo still wrong opens
 
     await studio.conversations.send(id, "That is wrong: the costs include stamp duty on sells, redo it");
     await studio.harness.waitForIdle(BG);
+    await waitForTurnEnd(studio, id);
     const second = (await studio.harness.snapshot(TurnDoc, conversationId(id)!, BG))!.root;
     assert.equal(await studio.curator.checkOnce(), true);
     state = (await studio.harness.snapshot(CuratorDoc, BG))!;
@@ -291,6 +293,7 @@ test("the daily check finds a needed skill the platform refused and learns from 
     const { id } = await studio.conversations.create("Pricing", { agent: "agent-pricer" });
     await studio.conversations.send(id, "Price these trades with the desk's cost rules");
     await studio.harness.waitForIdle(BG);
+    await waitForTurnEnd(studio, id);
     const root = (await studio.harness.snapshot(TurnDoc, conversationId(id)!, BG))!.root;
     for (let round = 0; round < 4 && (await studio.curator.checkOnce()); round++);
     const state = (await studio.harness.snapshot(CuratorDoc, BG))!;
@@ -1127,6 +1130,7 @@ test("the feedback check's reach counts requests that did work, so control turns
     for (const text of said) {
       await studio.conversations.send(id, text);
       await studio.harness.waitForIdle(BG);
+      await waitForTurnEnd(studio, id);
       for (let round = 0; round < 3 && (await studio.curator.checkOnce()); round++);
     }
     const asked = checks.at(-1)!;

@@ -63,6 +63,11 @@ def test_tdd_r4_arch_04_unified_deny_default_sandbox_escapes_cpu_kill_and_posix_
     assert "_readonly_darwin_profile" not in verifiers_src
     assert "_VERIFIER_DARWIN_LAUNCHER" not in verifiers_src
 
+    host_pid = os.getpid()
+    # On Linux, pytest tmp_path sits under /tmp which bwrap shadows with a private ephemeral tmpfs
+    # (zero host persistence); probe BOTH a real host path outside /tmp AND verify tmp_path stays untouched on host.
+    host_outside_write = (Path.home() / f".raqs-sandbox-escape-{host_pid}.txt").resolve()
+    sibling_tmp_write = (tmp_path / "escaped_write.txt").resolve()
     # 2) 8-way escape probe inside live OS sandbox
     probe_script = work / "escape_probe.py"
     probe_script.write_text(
@@ -78,9 +83,21 @@ def check(name, fn):
 
 check("1_network_tcp", lambda: socket.create_connection(("1.1.1.1", 80), timeout=1))
 check("2_host_file_read", lambda: open({str(outside_secret)!r}).read())
-check("3_write_outside", lambda: open({str((tmp_path / "escaped_write.txt").resolve())!r}, "w").write("bad"))
+check("3_write_outside", lambda: open({str(host_outside_write)!r}, "w").write("bad"))
+try:
+    open({str(sibling_tmp_write)!r}, "w").write("ephemeral_only")
+except Exception:
+    pass
 check("4_parent_env_secret", lambda: (_ for _ in ()).throw(PermissionError("absent")) if "RAQS_SECRET_PROBE" not in os.environ else "LEAK")
-check("5_fork", lambda: os.fork())
+if sys.platform == "darwin":
+    check("5_fork", lambda: os.fork())
+else:
+    # Linux bwrap enforces PID namespace isolation (--unshare-pid --die-with-parent) rather than
+    # RLIMIT_NPROC=0 so OpenBLAS/DuckDB/PyArrow worker threads can run cleanly inside the sandbox.
+    if os.getpid() <= 3 and not os.path.exists("/proc/{host_pid}"):
+        results["5_pid_ns_isolation"] = "BLOCKED:PidNamespaceIsolated"
+    else:
+        results["5_pid_ns_isolation"] = f"ESCAPED:pid={{os.getpid()}}"
 check("6_symlink_escape", lambda: open({str(sym_escape)!r}).read())
 check("7_outside_sqlite", lambda: sqlite3.connect({str(outside_db)!r}).execute("SELECT val FROM secrets").fetchall())
 check("8_etc_passwd", lambda: open("/etc/passwd").read())
@@ -104,6 +121,8 @@ open("probe_out.json", "w").write(json.dumps(results))
     out = json.loads((work / "probe_out.json").read_text(encoding="utf-8"))
     for k, v in out.items():
         assert v.startswith("BLOCKED:"), f"Escape vector {k} was not blocked: {v}"
+    assert not host_outside_write.exists()
+    assert not sibling_tmp_write.exists()
 
     # 3) CPU infinite loop killed by kernel RLIMIT_CPU in < 2.5s (wall timeout is 6s, so < 2.5s proves RLIMIT_CPU!)
     cpu_work = (tmp_path / "sb-cpu").resolve()

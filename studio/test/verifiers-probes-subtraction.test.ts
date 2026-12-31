@@ -109,11 +109,21 @@ test("Track 3.1: Studio OS-sandboxed negative-guard verifier enforces manifest, 
     const resNet = await reg.run(mNet.id, { target: "net" });
     assert.equal(resNet.verdict, "pass_no_veto", `Expected OS sandbox to deny network, got ${JSON.stringify(resNet)}`);
 
+    // When Node itself is installed under /opt (e.g. GitHub Actions /opt/hostedtoolcache/node/...),
+    // bwrap creates /opt as an empty synthetic mountpoint parent for nodeBin; probe /root & /etc/passwd too.
+    const extraDenyPaths = [
+      "/private/var/tmp",
+      "/var/log",
+      "/Applications",
+      "/root",
+      "/etc/passwd",
+      ...(process.execPath.startsWith("/opt/") ? [] : ["/opt"]),
+    ];
     const readSrc = [
       'import { readdirSync, readFileSync } from "node:fs";',
       "const payload = JSON.parse(readFileSync(process.argv[2], 'utf8'));",
       "const denied = [];",
-      "for (const p of [payload.target, '/private/var/tmp', '/var/log', '/Applications', '/opt']) {",
+      `for (const p of [payload.target, ...${JSON.stringify(extraDenyPaths)}]) {`,
       "  try {",
       "    readdirSync(p);",
       "    process.stdout.write(JSON.stringify({ passed: false, violations: ['dir_escaped:' + p] }));",
