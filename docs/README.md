@@ -10,7 +10,7 @@ Complete English and Simplified Chinese documentation for **RAQS — Reproducibl
 
 | Topic | English | 简体中文 |
 | --- | --- | --- |
-| **Getting Started** — Prerequisites, 30-second demo, model setup & verification | [GETTING-STARTED.md](GETTING-STARTED.md) | [zh-CN/GETTING-STARTED.md](zh-CN/GETTING-STARTED.md) |
+| **Getting Started** — Prerequisites, zero-LLM-key example (~2–5 min first setup), model setup & verification | [GETTING-STARTED.md](GETTING-STARTED.md) | [zh-CN/GETTING-STARTED.md](zh-CN/GETTING-STARTED.md) |
 | **System Architecture** — Two-plane design, module map, compaction & dual-layer RSI | [ARCHITECTURE.md](ARCHITECTURE.md) | [zh-CN/ARCHITECTURE.md](zh-CN/ARCHITECTURE.md) |
 | **Quantitative Methodology** — Bitemporal PIT, causal replay, Qlib ↔ Cerebro & sealed OOS | [QUANT-METHODOLOGY.md](QUANT-METHODOLOGY.md) | [zh-CN/QUANT-METHODOLOGY.md](zh-CN/QUANT-METHODOLOGY.md) |
 | **Security Model** — 9-layer OS sandbox (`sandbox-exec` / `bwrap`) & 4-path sanitization | [SECURITY-MODEL.md](SECURITY-MODEL.md) | [zh-CN/SECURITY-MODEL.md](zh-CN/SECURITY-MODEL.md) |

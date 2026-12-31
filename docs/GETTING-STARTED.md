@@ -49,7 +49,7 @@ npm start -- --root ../.raqs-research --port 8781
 
 ---
 
-## 3. Try the Engine Without an LLM Key (30-Second Deterministic Demo)
+## 3. Try the Engine Without an LLM Key (Deterministic Example, ~2–5 Min First Setup)
 
 Before connecting any model provider, you can seed a deterministic bitemporal Point-in-Time (PIT) simulated market and inspect the engine catalog from the repository root:
 

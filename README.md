@@ -4,9 +4,9 @@
 
 # RAQS — Reproducible Agentic Quantitative Studio
 
-**Turn a trading hypothesis or broker PDF into auditable, lookahead-free backtests — locally on your own machine.**
+**Local-first quantitative research workbench pairing cloud/CLI LLM agents (OpenAI, Anthropic, Codex CLI) with a deterministic Python bitemporal PIT engine, dual-engine accounting checks, and a 9-layer OS sandbox.**
 
-*AI agents plan studies and read reports; a deterministic Python engine freezes every rule, sandboxes every line of code, verifies every fill across two backtesters, and locks your out-of-sample holdout.*
+*AI agents plan studies, run DuckDB SQL, and read long filings; a deterministic Python engine freezes every rule, sandboxes custom factor code, cross-checks Qlib against Backtrader Cerebro, and locks your out-of-sample holdout.*
 
 [**English**](README.md) · [**简体中文**](README.zh-CN.md) · [**Getting Started**](docs/GETTING-STARTED.md) · [**Architecture**](docs/ARCHITECTURE.md) · [**Benchmarks**](docs/BENCHMARKS.md) · [**Changelog**](CHANGELOG.md)
 
@@ -36,16 +36,16 @@ https://github.com/user-attachments/assets/112f17e6-55b1-4d7a-aec0-b79e5fb99ff0
 
 ## Why RAQS
 
-Most AI quant scripts chase flattering backtest curves while quietly leaking future data, ignoring transaction costs, or p-hacking through unlogged retries. **RAQS flips the contract:** agents propose hypotheses and synthesize findings, while a deterministic Python engine freezes every measurement rule and owns every calculation, trial record, and source receipt.
+Most LLM-written quant scripts produce unrealistic backtests by accident: leaking restated fundamentals, ignoring liquidity and market impact, or running unlogged retries until one curve looks good. **RAQS separates reasoning from accounting:** agents propose hypotheses and interpret evidence, while a deterministic Python engine freezes every rule and owns every calculation, trial record, and source receipt.
 
-> **Honest rejection is a first-class outcome.** Proving that a strategy fails after 1.5×–2× costs, relies on non-point-in-time data, or has no edge (`abstain_no_edge`) is delivered with the same rigor as a winning signal.
+> **Refuting a weak hypothesis matters as much as finding a strong one.** Proving that a strategy fails after 1.5×–2× costs, depends on non-PIT snapshots, or has no edge (`abstain_no_edge`) is recorded and delivered with full auditability.
 
-- **Zero Lookahead by Construction** — Every fundamental, restatement, and index change tracks both when it occurred and when it actually became tradable after market close. Custom factors are replayed day by day on strictly historical slices; anything that peeks ahead fails automatically.
-- **Two Independent Backtesters That Agree to `2.3e-8`** — Fast vectorized Qlib portfolio runs cross-check bar-by-bar against event-driven Backtrader Cerebro account fills, with 10 institutional portfolio allocators, stamp duty, square-root ADV market impact, volume caps, and full delisting/halt realism.
-- **Safe Custom Code Execution** — Every custom factor, custom allocator, and skill script runs inside a 9-layer fail-closed OS sandbox (macOS Seatbelt / Linux bubblewrap) with no network access and read-only mounts.
-- **Built-In Anti-p-Hacking & Sealed Out-of-Sample** — Every candidate variant is logged permanently to a tamper-evident trial ledger, stress-tested at 1.5×–2× costs, evaluated with Deflated Sharpe Ratio (DSR), Probability of Backtest Overfitting (PBO), and Holm-Bonferroni controls, and blocked from silently touching your once-only sealed holdout.
-- **Exact Quantitative Tables & Long-Filing Evidence** — Agents run exact analytical SQL (`DuckDB`) over bars and fills instead of mental math, and navigate 200K+ character SEC filings and broker PDFs locally using hybrid MLX retrieval and hierarchical section trees.
-- **Research Workflows That Improve Without Silently Breaking** — Separates **Strategy AutoResearch** (factors, models, portfolios) from **Agent Self-Improvement** (skills, playbooks, memory), requiring 4-arm ablation verification and explicit human approval before anything takes effect.
+- **Bitemporal PIT & Field-Level Eligibility:** Every fundamental, restatement, and index change tracks both `effective_at` and post-close `available_at`; static/non-PIT free feeds are automatically tagged and blocked from historical attribution or neutralization (fail-closed). Custom factors replay day-by-day on strictly historical slices so lookahead fails automatically.
+- **Two Independent Backtesters That Agree to `2.3e-8`:** Fast vectorized Qlib portfolio runs cross-check bar-by-bar against event-driven Backtrader Cerebro account fills across 10 portfolio allocators, stamp duty, square-root ADV market impact, volume caps, and delisting/halt rules (market-agnostic engine; full accounting methodology in `docs/BENCHMARKS.md`).
+- **Safe Custom Code Execution:** Every custom factor, custom allocator, and skill script runs inside a 9-layer deny-default OS sandbox (macOS Seatbelt / Linux bubblewrap) with no network access and read-only mounts.
+- **Built-In Anti-p-Hacking & Sealed Out-of-Sample:** Every candidate variant is logged permanently to a tamper-evident trial ledger, stress-tested at 1.5×–2× costs, evaluated with Deflated Sharpe Ratio (DSR), Probability of Backtest Overfitting (PBO), and Holm-Bonferroni controls, and blocked from silently touching your once-only sealed holdout.
+- **Exact Quantitative Tables & Long-Filing Evidence:** Agents run exact analytical SQL (`DuckDB`) over bars and fills instead of mental math, and navigate 200K+ character SEC filings and broker PDFs locally using hybrid MLX retrieval and hierarchical section trees.
+- **Research Workflows That Improve Without Silently Breaking:** Separates **Strategy AutoResearch** (factors, models, portfolios) from **Agent Self-Improvement** (skills, playbooks, memory), requiring 4-arm ablation verification and explicit human approval before anything takes effect.
 
 ---
 
@@ -54,10 +54,12 @@ Most AI quant scripts chase flattering backtest curves while quietly leaking fut
 | Platform / Stack | Bitemporal PIT & Causal Replay | Dual-Engine Parity (`Qlib ↔ Cerebro`) | OS Sandbox for Custom Code | Anti-p-Hacking (`trial_ledger` + Sealed OOS) | Multi-Agent Workbench + Dual-Layer RSI | Local-First & Open Source |
 | --- | --- | --- | --- | --- | --- | --- |
 | **RAQS** | **Built-in** (`effective_at` / `available_at` + day-by-day prefix replay) | **Built-in** (`2.3e-8` verified terminal NAV parity) | **9-layer fail-closed** (macOS Seatbelt / Linux `bwrap`) | **Built-in** (`trial_ledger`, DSR/PBO/Holm, once-only OOS fence) | **Built-in** (Durable DAG, L0–L4 Library, 4-arm RSI) | **100% local · Apache-2.0** |
-| **Qlib / Raw Python Scripts** | Manual per script | Vectorized only | None (runs in host process) | Manual spreadsheets / notebooks | None | Local · MIT |
-| **Backtrader / VectorBT** | Manual per script | Single engine only | None (runs in host process) | Manual | None | Local · Mixed / Paid Pro |
+| **AI Quant Frameworks (RD-Agent, TradingAgents)** | `RD-Agent`: Qlib factor/model loop; `TradingAgents`: multi-role LLM debate (no bitemporal PIT ledger) | Single vectorized engine (`RD-Agent`) or no fill reconciliation (`TradingAgents`) | `RD-Agent` supports Docker container isolation (no day-by-day causal prefix replay); `TradingAgents` runs in host process | No immutable `trial_ledger` or once-only sealed OOS lock | Automated factor loop or role debate; no separated 4-arm Agent RSI + L0–L4 filing library | Local · MIT / Apache-2.0 |
+| **Qlib / Backtrader / VectorBT** | Manual per script | Single engine only | None (runs in host process) | Manual spreadsheets / notebooks | None | Local · Mixed / Paid Pro |
 | **Generic AI Coding Agents** | None (frequent lookahead) | None | Optional shell sandbox, no causal check | None (silent retry p-hacking) | Single-loop chat, no quant ledger | Local or Cloud · Mixed |
-| **Cloud Quant Platforms** | Vendor-managed | Vendor black box | Cloud container | Limited / no sealed trial ledger | No local agent RSI or PDF library | Cloud lock-in · Proprietary |
+| **Cloud Quant Platforms** | Vendor-managed | Vendor black box | Cloud container | Limited / no sealed trial ledger | No local agent RSI or private filing library | Cloud lock-in · Proprietary |
+
+> **How RAQS differs from RD-Agent, TradingAgents, and classic engines:** Microsoft's `RD-Agent` focuses on automated Qlib factor/model loops (with optional Docker isolation), `TradingAgents` focuses on multi-role LLM analyst debates, and Qlib/Backtrader are proven underlying engines. **RAQS wires an end-to-end deterministic research loop around them**: hard two-plane separation so agents cannot touch metrics or sealed OOS (`holdout_uses = 0`), field-level PIT eligibility + day-by-day causal replay inside a 9-layer OS sandbox, bar-by-bar Qlib ↔ Cerebro cross-engine accounting parity (`2.3e-8`; market-agnostic engine), exact DuckDB SQL + long SEC filing evidence, and two-tier compaction (`-97.7%` / `-50.9%`, `18/18` exact recall).
 
 ---
 
@@ -74,10 +76,10 @@ Every core subsystem in RAQS is promoted only after paired before → after A/B 
 | Capability & Benchmark Setup | Baseline | RAQS Result | Key Measured Delta |
 | --- | --- | --- | --- |
 | **8-Year CSI 500 Institutional Panel** (`1,181` stocks × `1,189` trading days) | `39.7 s` cold panel build | **`18.0 s`** warm new-study rerun · **`4.5e-13`** Parquet Sidecar fidelity | **`-54.7%`** rerun wall time · **`21/21`** accounting reconciliation residuals `<= 1e-6` |
-| **Dual-Engine Quantitative Fidelity** (`Qlib ↔ Backtrader Cerebro` · `607`-stock dynamic A-share PIT panel) | Vectorized single-engine assumption | **`2.3e-8`** terminal NAV delta | Bar-by-bar parity across corporate actions, delistings, A-share stamp duty, `sqrt_adv` impact & participation caps |
-| **Analytical SQL over Quant Tables** (`L0 DuckDB` paired A/B · `4,680` bars + `307` fills · `0` tool hints) | `0/4` exact · `501.3s` · `3.15M` tokens | **`4/4 (100%)`** · **`163.4s`** · **`398K`** tokens | **`+100%`** exact accuracy · **`-67.4%`** wall · **`-87.4%`** tokens · `0` holdout leakage |
+| **Dual-Engine Accounting Parity** (`Qlib ↔ Backtrader Cerebro` · `607`-stock dynamic A-share PIT panel; market-agnostic engine) | Unverified single-engine vectorized accounting | **`2.3e-8`** terminal NAV delta | Bar-by-bar cross-engine accounting parity across corporate actions, delistings, stamp duty, `sqrt_adv` impact & volume caps |
+| **Analytical SQL over Quant Tables** (`L0 DuckDB` paired A/B · `4,680` bars + `307` fills · `0` tool hints) | `0/4` exact · `501.3s` · `3.15M` tokens | **`4/4 (100%)`** · **`163.4s`** · **`398K`** tokens | **`0/4 → 4/4`** exact (`N=4` paired tasks) · **`-67.4%`** wall · **`-87.4%`** tokens · `0` holdout leakage |
 | **Long Financial Filings** (`Hybrid+` local MLX + `PageIndex L1` · `4` real SEC Form 10-Q filings + `180` queries) | `R@5` `0.858 / 0.605` · `5/8` multi-section · `0/2` negatives | **`R@5` `0.975 / 0.944`** · **`13/13 (100%) Rank #1`** · **`8/8`** multi-section · **`2/2`** negatives | **`MRR` `0.681/0.485 → 0.936/0.879`** · **`-21.9%` to `-50.5%`** tokens · up to **`-51.4%`** wall |
-| **Dual-Layer RSI & Self-Improvement** (`80`-task held-out RSI design benchmark + live RAQS `300`-sample `sign_flip` & `484`-fill group replay) | `+0.010` single-edit revision (80-task design benchmark) | **`+0.098`** whole-package revision (`9.8×` design benchmark) · RAQS live **`0/300`** `sign_flip` mismatch & **`484`-fill** group replay | Missing specialist skill mount diagnosed, replayed & verified end-to-end under 4-bucket protection + OBF alpha-spending + 2×2 four-arm ablation |
+| **Dual-Layer RSI & Self-Improvement** (Live RAQS `300`-sample `sign_flip` & `484`-fill group replay; offline `80`-task design notes in `docs/BENCHMARKS.md`) | Unverified prompt tweaks without replay gates | **`0/300`** `sign_flip` mismatch & **`484`-fill** group replay verified live | Missing specialist skill mount diagnosed, replayed & verified end-to-end in RAQS under 4-bucket protection + OBF alpha-spending + 2×2 four-arm ablation |
 | **Adaptive Scoped Memory & Skill Routing** (`20` zero-overlap held-out queries + `20` live routing runs) | `11/16 (68.8%)` full-Value · `0/5` multi-memory · `1.00` noise · `92.3%` Top-1 | **`16/16 (100%)`** full-Value · **`5/5`** multi-memory · **`0.00`** noise · **`100%`** Top-1 (`8/8` Turn-1 `All@4`) | **`+31.2 pp`** memory coverage · **`0`** irrelevant noise · **`0`** false-positive reads & **`0`** version leaks |
 | **Context Compaction & Exact Historical Recall** (Long multi-turn sessions · micro + full `/compact` + Dual-QA) | Uncompacted `99.4K`-char payloads & `43.0K`-token history | **`-97.7%`** micro-compaction (`99.4K → 2.3K` chars) · **`-50.9%`** full `/compact` (`43.0K → 21.1K` tokens) | **`18/18 (100%)`** post-compaction exact recall (`7/7` summary handles + `11/11` archived verbatim episode via autonomous `episode_read` with line citations) · **`0`** handle loss · **`0`** withdrawn-memory resurrections |
 | **Hostile OS Sandbox & Sealed OOS** (Adversarial custom-factor & escape stress) | Host subprocess / unguarded holdout | **`1.2M`-NaN** hostile input & **8-way** escape suite blocked | Fail-closed OS sandbox verified live on **macOS Seatbelt** & **Linux `bwrap`** (no network, read-only mounts, kernel `RLIMIT_CPU` kill); once-only sealed OOS (`holdout_uses = 0`) |
@@ -92,7 +94,7 @@ Full methodology, exact reproduction commands, and automated test-suite scale (`
   <img src="docs/assets/how-it-works.svg" width="960" alt="RAQS End-to-End Quantitative Research and Trust Loop" />
 </div>
 
-Deep subsystem contracts — module ownership, Plan DAG & `InputBinding`, compaction episodes, and Dual-Layer RSI — live in [System Architecture](docs/ARCHITECTURE.md).
+Deep subsystem contracts (module ownership, Plan DAG & `InputBinding`, compaction episodes, and Dual-Layer RSI) live in [System Architecture](docs/ARCHITECTURE.md).
 
 ---
 
@@ -171,7 +173,7 @@ For full setup instructions (optional SearXNG + Jina Reader web snapshots, custo
 
 ## Roadmap
 
-We welcome design feedback, RFCs, and pull requests across the next milestones:
+Design feedback, RFCs, and pull requests are welcome across the next milestones:
 
 - [x] **v0.5.0** — Bitemporal PIT engine, Qlib ↔ Backtrader Cerebro parity (`2.3e-8`), 9-layer OS sandbox (Seatbelt & `bwrap`), L0–L4 filing library, compaction with `18/18` exact recall, sealed OOS & Dual-Layer RSI
 - [ ] **Pluggable Paper-Trading & Broker Connector Adapters** — Unified opt-in `ExecutionAdapter` interface for simulated live paper trading and external broker/exchange gateways (e.g., IBKR, Alpaca, Futu, QMT/CTP) *(RFC & PRs welcome)*
@@ -187,7 +189,7 @@ Want to shape or build one of these? Browse [`help wanted`](https://github.com/F
 
 | Guide | What You'll Learn |
 | --- | --- |
-| [Getting Started](docs/GETTING-STARTED.md) | Prerequisites, 30-second deterministic demo, model providers, optional SearXNG/Jina & test commands |
+| [Getting Started](docs/GETTING-STARTED.md) | Prerequisites, zero-LLM-key deterministic example (~2–5 min first setup), model providers, optional SearXNG/Jina & test commands |
 | [System Architecture](docs/ARCHITECTURE.md) | Two-plane separation, source layout, Plan/DAG lifecycle, compaction & Dual-Layer RSI |
 | [Quantitative Methodology](docs/QUANT-METHODOLOGY.md) | Bitemporal PIT, causal day-by-day replay, Qlib ↔ Cerebro parity, friction & sealed OOS |
 | [Security Model](docs/SECURITY-MODEL.md) | 9-layer OS sandbox (`sandbox-exec` / `bwrap`), 4-path secret sanitization & threat boundaries |
@@ -195,6 +197,12 @@ Want to shape or build one of these? Browse [`help wanted`](https://github.com/F
 | [Design System](DESIGN.md) | Refined Desk UI tokens, presets, typography & accessibility contracts ([DESIGN.md](DESIGN.md)) |
 | [Contributing & Security](CONTRIBUTING.md) | Contribution workflow ([CONTRIBUTING.md](CONTRIBUTING.md)), [SECURITY.md](SECURITY.md) & [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
 | [Documentation Index](docs/README.md) | Full bilingual index and release history ([CHANGELOG.md](CHANGELOG.md)) |
+
+---
+
+## Related Local-First Projects
+
+- [**Keelbay**](https://github.com/FREGOLA-REX/keelbay) — Local-first multi-agent coding workbench for Codex, Claude Code, and Antigravity with isolated Git worktrees, exact-byte SHA-256 blind review, and governed SQLite memory (MIT).
 
 ---
 
